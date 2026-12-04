@@ -142,6 +142,12 @@ body.hasbar{padding-bottom:84px}.mybar{position:fixed;left:50%;bottom:max(14px,e
 .modebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.modebar label{font-weight:700;font-size:14px;color:var(--soft)}
 .tl .who{font-size:13px;color:var(--purple);font-weight:700}
 details.wbox{margin-top:10px}details.wbox summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:center}
+.olinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ol{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.ol:hover{background:var(--ink);color:var(--bg)}.ol.buy{background:var(--mag);border-color:var(--mag);color:#fff}.ol.buy:hover{filter:brightness(.92)}
+.ol:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+footer .fl{margin:0 0 10px}footer .fl a{font-weight:700}
+@media(max-width:600px){.olinks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding:2px max(5vw,16px) 4px}.olinks::-webkit-scrollbar{display:none}.ol{flex:none;min-height:40px;padding:0 14px;font-size:14px}}
 .empty{font-weight:700;padding:20px 0;display:none}
 footer{border-top:3px solid var(--green);font-size:14px;color:var(--soft)}
 footer a{color:var(--ink)}
@@ -165,6 +171,7 @@ footer a{color:var(--ink)}
     </svg>
     <h1><span class="lat">EMERGE FEST 2027</span><br>浮現祭・冒險同盟鎮 陣容整理</h1>
     <div class="meta"><span>📅 2027/2/20（六）– 2/21（日）</span><span>📍 台中清水鰲峰山運動公園</span><span>🎟 雙日預售 NT$3,333｜單日 NT$1,999（早鳥已售完）</span></div>
+    <nav class="olinks" aria-label="官方連結"><a class="ol buy" href="https://kktix.link/ed2e57e1" target="_blank" rel="noopener">購票 KKTIX</a><a class="ol buy" href="https://s.klook.com/D1ZovNedyo" target="_blank" rel="noopener">購票 Klook</a><a class="ol" href="https://www.emerge.com.tw/?_activity_detail_0.RXAc&amp;nId=241" target="_blank" rel="noopener">官方活動頁</a><a class="ol" href="https://www.facebook.com/emergemusicfest/" target="_blank" rel="noopener">Facebook</a><a class="ol" href="https://www.instagram.com/emerge_fest/" target="_blank" rel="noopener">Instagram</a><a class="ol" href="https://linktr.ee/emergefest" target="_blank" rel="noopener">所有官方連結</a></nav>
     <div class="flags" id="flags"></div>
     <div class="note">整理時間：2026/12/4，已公布到第六波（12/1）。名單和國籍以浮現祭官方 Facebook 為準；官方名單沒標國籍的幾組暫列台灣。分級依 Spotify 每月聽眾（2026/12/4 抓取）自動計算，點綠點可以直接開藝人頁面。樂風依網路上的樂團介紹與報導整理，卡片上有細分曲風；標「？」的是查不到可靠資料、暫時分類的。串流數字不等於現場人氣：像血肉果汁機、拍謝少年的歌迷有很多在 KKBOX 和現場，在這裡會被低估。</div>
   </div>
@@ -217,12 +224,15 @@ footer a{color:var(--ink)}
 <button class="mybar" id="mybar" hidden>我的清單 <b id="mycount">0</b> 組・看行程 ↓</button>
 
 <footer class="band"><div class="wrap">
+  <p class="fl">官方連結：<a href="https://kktix.link/ed2e57e1" target="_blank" rel="noopener">購票 KKTIX</a>、<a href="https://s.klook.com/D1ZovNedyo" target="_blank" rel="noopener">購票 Klook</a>、<a href="https://www.emerge.com.tw/?_activity_detail_0.RXAc&amp;nId=241" target="_blank" rel="noopener">官方活動頁</a>、<a href="https://www.facebook.com/emergemusicfest/" target="_blank" rel="noopener">Facebook</a>、<a href="https://www.instagram.com/emerge_fest/" target="_blank" rel="noopener">Instagram</a>、<a href="https://linktr.ee/emergefest" target="_blank" rel="noopener">所有官方連結</a></p>
   <div>來源：浮現祭官方 KKTIX、Bella 儂儂、Blow 吹音樂、鏡週刊、NIUSNEWS、HouseFeel 等報導整理。主辦表示後續還會再公布更多卡司。</div>
   <button class="copy" id="copy">複製精簡名單</button> <span id="ok" aria-live="polite"></span>
 </div></footer>
 
-<script src="config.js"></script>
-<script src="data.js"></script>
+<script>
+// 避免快取：設定與資料檔每 5 分鐘換一次版本號，更新後最慢 5 分鐘就會生效
+(function(){var v=Math.floor(Date.now()/300000);document.write('<script src="config.js?v='+v+'"><\/script><script src="data.js?v='+v+'"><\/script>')})();
+</script>
 <script type="module">
 import * as F from "./firebase.js";
 {
