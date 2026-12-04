@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 浮現祭陣容整理</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=DM+Serif+Display&display=swap">
+<style>
+/*
+VOICE: 熱鬧但整齊，像官方節目手冊的延伸
+IDEA: 2027「冒險同盟鎮」園遊會：旗串、熱氣球、星星、雲朵
+PICTURE: 原創的旗串＋熱氣球＋雲朵天際線，用官方主視覺的配色
+COLOUR and TYPE: 奶油米地、奶油黃第一線卡、墨綠選取、紫與桃紅點綴、粉／黃／天藍輔色；DM Serif Display + Noto Sans TC 900
+LAYOUT: 天際線海報首屏 → 篩選列 → 依聽眾分級卡片牆 → 備註
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf5e3,#1d1236);--ink:light-dark(#0f3f2c,#fbf5e3);
+--green:light-dark(#0f8f5b,#2fcf8a);--purple:light-dark(#4a2a8f,#b79cff);--mag:light-dark(#d9146f,#ff5fa8);
+--pink:#f3a8cc;--butter:#f6d98a;--sky:#a8d8ec;
+--card:light-dark(#ffffff,#2a1c4b);--line:light-dark(#0f3f2c,#fbf5e3);--soft:light-dark(#4d5e55,#cfc3e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:hidden}body{margin:0;max-width:100%;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{padding-top:0;padding-bottom:clamp(20px,3vw,40px);background:linear-gradient(var(--bg),var(--bg))}
+.tent{display:block;overflow:hidden;width:100%;height:clamp(150px,24vw,260px)}
+.hero h1{font-weight:900;font-size:clamp(34px,6.4vw,64px);line-height:1.05;margin:clamp(14px,2vw,24px) 0 10px;text-wrap:balance;color:var(--ink)}
+.hero h1 .lat{font-family:"DM Serif Display",serif;font-weight:400;color:var(--green)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700;font-size:17px}
+.meta span{white-space:nowrap}
+.flags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px;max-width:780px}
+.flag{color:#fff;border-radius:18px 18px 4px 4px;padding:12px 14px;position:relative;overflow:hidden}
+.flag::after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:repeating-linear-gradient(90deg,#fff6 0 8px,transparent 8px 16px)}
+.flag b{display:block;font:400 clamp(34px,5.4vw,50px)/1 "DM Serif Display",serif}
+.flag small{font-size:14px;font-weight:700;opacity:.92}
+.flag.tw{background:var(--green)}.flag.jp{background:var(--mag)}.flag.kr{background:var(--purple)}.flag.ot{background:#2f7fa3}
+.flag{color:light-dark(#fff,#1d1236)}
+.note{background:light-dark(#fdf0c9,#2a1c4b);color:var(--ink);border-left:6px solid var(--mag);border-radius:14px;padding:14px 18px;margin-top:22px;font-size:15px;max-width:820px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-block:3px solid var(--ink);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar label{font-weight:700;font-size:14px;margin-inline-end:4px;color:var(--soft)}
+.chip{font:700 15px "Noto Sans TC",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip:focus-visible,.copy:focus-visible,#q:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+#q{font:16px "Noto Sans TC",sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);flex:1 1 180px;max-width:280px}
+.tier{margin-bottom:clamp(28px,4vw,48px)}
+.tier h2{font-size:clamp(24px,3.4vw,32px);font-weight:900;margin:0 0 4px;line-height:1.15;display:flex;align-items:center;gap:10px}
+.tier h2::before{content:"";width:22px;height:22px;flex:none;background:var(--mag);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.tier.top h2::before{background:var(--mag)}.tier.mid h2::before{background:var(--green)}.tier.grow h2::before{background:var(--mag)}.tier.small h2::before{background:var(--sky)}
+.tier p.sub{margin:0 0 16px;color:var(--soft);font-weight:700;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.a{background:var(--card);border:2px solid light-dark(#0f3f2c22,#fbf5e333);border-top:6px solid var(--sky);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.tier.mid .a{border-top-color:var(--green)}.tier.grow .a{border-top-color:var(--mag)}
+.a h3{margin:0;font-size:19px;font-weight:900;line-height:1.25}
+.a .tags{display:flex;flex-wrap:wrap;gap:6px}
+.t{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
+.t.TW{color:var(--green)}.t.JP{color:var(--mag)}.t.KR{color:var(--purple)}.t.MY,.t.TH,.t.HK{color:light-dark(#2f7fa3,#8fd0ea)}.t.w{color:var(--soft)}.t.nw{background:var(--mag);color:#fff;border-color:var(--mag)}
+.a p{margin:0;font-size:15px;color:var(--soft)}
+.tier.top .a{background:var(--butter);border-color:#e3bf5c;border-top-color:var(--mag);color:#0f3f2c}
+.tier.top .a p,.tier.top .sp,.tier.top .t.w{color:#0f3f2c}
+.tier.top .t.TW{color:#0b6b44}.tier.top .t.JP{color:#b0105a}.tier.top .t.KR{color:#4a2a8f}
+.tier.top .sp .dot{box-shadow:0 0 0 2px var(--butter)}
+.sp{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:4px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.sp:hover{text-decoration:underline}.sp b{font:400 18px "DM Serif Display",serif}
+.sp .dot{width:12px;height:12px;border-radius:50%;background:#1db954;flex:none;box-shadow:0 0 0 2px light-dark(#fff,#1d1236)}
+.spn{font-size:14px;color:var(--soft);margin:auto 0 0}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rank li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px 14px;border-left:6px solid var(--sky)}
+.rank li:nth-child(-n+3){border-left-color:var(--mag);background:light-dark(#fdf0c9,#3a2e2a)}
+.rank .no{font:400 26px "DM Serif Display",serif;text-align:center;color:var(--purple)}
+.rank .rh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.rank h3{margin:0;font-size:17px;font-weight:900}
+.bar2{height:10px;border-radius:99px;background:light-dark(#0f3f2c14,#ffffff1a);margin:8px 0 2px;overflow:hidden}
+.bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--purple) 60%,var(--mag));border-radius:99px}
+.bar2nd{position:static;border-top:0;padding-top:6px}
+.bar2nd .wrap{padding-bottom:4px}.bar2nd .chip,.bar2nd label{flex:none}
+.t.g{border-style:dashed}.g-rock{color:light-dark(#b0105a,#ff7fb8)}.g-punk{color:light-dark(#c2410c,#fb923c)}.g-post{color:light-dark(#4a2a8f,#b79cff)}.g-indie{color:light-dark(#2f7fa3,#8fd0ea)}.g-electro{color:light-dark(#0e7490,#67e8f9)}.g-groove{color:light-dark(#9a6a00,#f6d98a)}.g-metal{color:var(--ink)}.g-folk{color:var(--green)}.g-idol{color:light-dark(#c2569a,#f3a8cc)}
+.a .sub2{font-size:14px;font-weight:700;color:var(--ink);margin:0}
+.tier.top .a .sub2{color:#0f3f2c}
+.tier.top .t.g{color:#0f3f2c}
+.bar .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-width:600px){
+ .meta{font-size:15px}.meta span{white-space:normal}
+ .note{font-size:14px;padding:12px 14px}
+ .bar{padding:8px 0}.bar .wrap{gap:8px;padding:0}
+ .bar .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px max(5vw,16px) 4px;scroll-padding-inline:16px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ .bar .row::-webkit-scrollbar{display:none}
+ .bar .row>*{flex:none}
+ .chip{min-height:40px;padding:0 13px;font-size:14px}
+ #q{flex:1 1 100%;max-width:none;margin:0 max(5vw,16px)}
+ .bar2nd{padding-top:0}
+ .a h3{font-size:18px}
+ .rank li{grid-template-columns:34px minmax(0,1fr);padding:10px}
+ .rank .no{font-size:22px}
+}
+.pk{font:700 14px "Noto Sans TC",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--purple);background:transparent;color:var(--purple);cursor:pointer;align-self:flex-start;margin-top:4px}
+.pk[data-p="1"]{background:var(--purple);color:#fff}.pk[data-p="2"]{background:var(--mag);border-color:var(--mag);color:#fff}
+.pk:focus-visible,.ghost:focus-visible,.mybar:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.tier.top .pk{border-color:#4a2a8f;color:#4a2a8f}.tier.top .pk[data-p="1"]{background:#4a2a8f;color:#fff}.tier.top .pk[data-p="2"]{background:#d9146f;border-color:#d9146f;color:#fff}
+.t.fr{background:var(--sky);color:#0f3f2c;border-color:var(--sky)}
+.ghost{font:700 15px "Noto Sans TC",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.ghost[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.plan{border-top:3px solid var(--ink);background:light-dark(#fff8e6,#22163f)}
+.plan h2{font-size:clamp(26px,3.6vw,34px);font-weight:900;margin:0 0 4px}
+.planctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.planctl .copy{margin-top:0}
+#sharebox{margin:4px 0 12px}#sharebox label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+#shareurl{width:100%;font:15px "Noto Sans TC",sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink)}
+#planmsg{font-weight:700;color:var(--mag);min-height:1.2em;margin:0 0 8px}
+.demo{background:var(--butter);color:#0f3f2c;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px;margin-bottom:14px}
+.day{margin-bottom:26px}.day h3{font-size:22px;font-weight:900;margin:0 0 10px}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--purple);margin-left:8px}
+.tl li{position:relative;padding:6px 0 12px 18px}
+.tl li::before{content:"";position:absolute;left:-9px;top:12px;width:14px;height:14px;border-radius:50%;background:var(--purple);border:3px solid var(--bg)}
+.tl li.must::before{background:var(--mag)}
+.tl .tm{font:400 20px "DM Serif Display",serif;white-space:nowrap}
+.tl .nm{font-weight:900;font-size:17px}.tl .st{font-size:14px;color:var(--soft);font-weight:700}
+.tl li.mv,.tl li.gap{padding-top:0;padding-bottom:10px;font-size:14px;color:var(--soft);font-weight:700}
+.tl li.mv::before,.tl li.gap::before{width:8px;height:8px;left:-6px;top:6px;background:var(--soft);border:0}
+.tl li.gap{color:var(--green)}
+.clash{background:var(--card);border:2px dashed var(--mag);border-radius:12px;padding:10px 14px;margin:8px 0 0}
+.clash p{margin:4px 0;font-size:14px}.clash button{margin-top:4px}
+.picklist{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px;padding:0;list-style:none}
+.picklist li{background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.picklist li.must{background:var(--mag);color:#fff}
+.friendbar{padding-top:0;padding-bottom:0}.friendbar .wrap{background:var(--sky);color:#0f3f2c;border-radius:14px;padding:14px 16px;margin-top:16px}
+.friendbar p{margin:0 0 8px;font-weight:700}.friendbar .ghost{border-color:#0f3f2c;color:#0f3f2c;min-height:40px;margin:4px 6px 0 0}
+body.hasbar{padding-bottom:84px}.mybar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;font:700 15px "Noto Sans TC",sans-serif;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--purple);color:#fff;box-shadow:0 6px 18px #0004;cursor:pointer;white-space:nowrap}
+.mybar b{font:400 20px "DM Serif Display",serif}
+.grp{background:var(--card);border-radius:16px;padding:16px;margin:14px 0 6px;border:2px solid light-dark(#0f3f2c22,#fbf5e333)}
+.grp h3{margin:0 0 6px;font-size:20px;font-weight:900}.grp p{margin:6px 0}
+.grp .f{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.grp input,.grp select{font:16px "Noto Sans TC",sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);flex:1 1 160px;min-width:0}
+.grp .err{color:var(--mag);font-weight:700}
+.mem{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
+.mem li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 10px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;font-size:17px}
+.mem b{font-size:16px}.mem small{display:block;color:var(--soft);font-weight:700;font-size:13px}
+.mem .wh{color:var(--green);font-weight:700;font-size:14px}
+.t.gm{background:light-dark(#efe7fb,#3a2a63);color:var(--purple);border-color:transparent;white-space:normal}
+.modebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.modebar label{font-weight:700;font-size:14px;color:var(--soft)}
+.tl .who{font-size:13px;color:var(--purple);font-weight:700}
+details.wbox{margin-top:10px}details.wbox summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:center}
+.empty{font-weight:700;padding:20px 0;display:none}
+footer{border-top:3px solid var(--green);font-size:14px;color:var(--soft)}
+footer a{color:var(--ink)}
+.copy{font:700 15px "Noto Sans TC",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--mag);color:#fff;cursor:pointer;margin-top:12px}
+@media (prefers-reduced-motion:no-preference){.bal{animation:fl 5s ease-in-out infinite alternate}.bal.b2{animation-delay:-2.5s}@keyframes fl{from{transform:translateY(-6px)}to{transform:translateY(6px)}}}
+@media(max-width:600px){.flags{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.flag{padding:10px}.bar{position:static}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <svg class="tent" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M0 18Q600 34 1200 18" stroke="#0f3f2c" stroke-width="3" fill="none"/>
+      <path d="M0 18L44 18L22 62Z" fill="#0f8f5b"/><path d="M50 18L94 18L72 62Z" fill="#d9146f"/><path d="M100 18L144 18L122 62Z" fill="#f6d98a"/><path d="M150 18L194 18L172 62Z" fill="#4a2a8f"/><path d="M200 18L244 18L222 62Z" fill="#f3a8cc"/><path d="M250 18L294 18L272 62Z" fill="#a8d8ec"/><path d="M300 18L344 18L322 62Z" fill="#0f8f5b"/><path d="M350 18L394 18L372 62Z" fill="#d9146f"/><path d="M400 18L444 18L422 62Z" fill="#f6d98a"/><path d="M450 18L494 18L472 62Z" fill="#4a2a8f"/><path d="M500 18L544 18L522 62Z" fill="#f3a8cc"/><path d="M550 18L594 18L572 62Z" fill="#a8d8ec"/><path d="M600 18L644 18L622 62Z" fill="#0f8f5b"/><path d="M650 18L694 18L672 62Z" fill="#d9146f"/><path d="M700 18L744 18L722 62Z" fill="#f6d98a"/><path d="M750 18L794 18L772 62Z" fill="#4a2a8f"/><path d="M800 18L844 18L822 62Z" fill="#f3a8cc"/><path d="M850 18L894 18L872 62Z" fill="#a8d8ec"/><path d="M900 18L944 18L922 62Z" fill="#0f8f5b"/><path d="M950 18L994 18L972 62Z" fill="#d9146f"/><path d="M1000 18L1044 18L1022 62Z" fill="#f6d98a"/><path d="M1050 18L1094 18L1072 62Z" fill="#4a2a8f"/><path d="M1100 18L1144 18L1122 62Z" fill="#f3a8cc"/><path d="M1150 18L1194 18L1172 62Z" fill="#a8d8ec"/>
+      <circle cx="-20" cy="250" r="60" fill="#a8d8ec" opacity=".85"/><circle cx="75" cy="262" r="74" fill="#f3a8cc" opacity=".85"/><circle cx="170" cy="250" r="88" fill="#f6d98a" opacity=".85"/><circle cx="265" cy="262" r="60" fill="#a8d8ec" opacity=".85"/><circle cx="360" cy="250" r="74" fill="#f3a8cc" opacity=".85"/><circle cx="455" cy="262" r="88" fill="#f6d98a" opacity=".85"/><circle cx="550" cy="250" r="60" fill="#a8d8ec" opacity=".85"/><circle cx="645" cy="262" r="74" fill="#f3a8cc" opacity=".85"/><circle cx="740" cy="250" r="88" fill="#f6d98a" opacity=".85"/><circle cx="835" cy="262" r="60" fill="#a8d8ec" opacity=".85"/><circle cx="930" cy="250" r="74" fill="#f3a8cc" opacity=".85"/><circle cx="1025" cy="262" r="88" fill="#f6d98a" opacity=".85"/><circle cx="1120" cy="250" r="60" fill="#a8d8ec" opacity=".85"/><circle cx="1215" cy="262" r="74" fill="#f3a8cc" opacity=".85"/>
+      <g class="bal"><path d="M180 70c-34 0-56 26-56 56 0 34 40 60 56 74 16-14 56-40 56-74 0-30-22-56-56-56Z" fill="#d9146f"/><path d="M180 70c-14 0-22 26-22 56 0 34 14 60 22 74 8-14 22-40 22-74 0-30-8-56-22-56Z" fill="#f3a8cc"/><rect x="168" y="208" width="24" height="18" rx="3" fill="#4a2a8f"/></g>
+      <g class="bal b2"><path d="M1010 60c-30 0-50 23-50 50 0 30 36 54 50 66 14-12 50-36 50-66 0-27-20-50-50-50Z" fill="#4a2a8f"/><path d="M1010 60c-12 0-19 23-19 50 0 30 12 54 19 66 7-12 19-36 19-66 0-27-7-50-19-50Z" fill="#f6d98a"/><rect x="999" y="182" width="22" height="16" rx="3" fill="#0f8f5b"/></g>
+      <path transform="translate(400 110) scale(2.4)" d="M0-10 2.9-3.1 10.5-3.1 4.4 1.4 6.5 8.5 0 4.3-6.5 8.5-4.4 1.4-10.5-3.1-2.9-3.1Z" fill="#0f8f5b"/><path transform="translate(470 160) scale(1.4)" d="M0-10 2.9-3.1 10.5-3.1 4.4 1.4 6.5 8.5 0 4.3-6.5 8.5-4.4 1.4-10.5-3.1-2.9-3.1Z" fill="#d9146f"/><path transform="translate(760 100) scale(2)" d="M0-10 2.9-3.1 10.5-3.1 4.4 1.4 6.5 8.5 0 4.3-6.5 8.5-4.4 1.4-10.5-3.1-2.9-3.1Z" fill="#4a2a8f"/><path transform="translate(830 170) scale(1.5)" d="M0-10 2.9-3.1 10.5-3.1 4.4 1.4 6.5 8.5 0 4.3-6.5 8.5-4.4 1.4-10.5-3.1-2.9-3.1Z" fill="#0f8f5b"/><path transform="translate(620 140) scale(1.1)" d="M0-10 2.9-3.1 10.5-3.1 4.4 1.4 6.5 8.5 0 4.3-6.5 8.5-4.4 1.4-10.5-3.1-2.9-3.1Z" fill="#d9146f"/><path transform="translate(300 180) scale(1.2)" d="M0-10 2.9-3.1 10.5-3.1 4.4 1.4 6.5 8.5 0 4.3-6.5 8.5-4.4 1.4-10.5-3.1-2.9-3.1Z" fill="#4a2a8f"/><path transform="translate(900 120) scale(1.2)" d="M0-10 2.9-3.1 10.5-3.1 4.4 1.4 6.5 8.5 0 4.3-6.5 8.5-4.4 1.4-10.5-3.1-2.9-3.1Z" fill="#d9146f"/>
+      <circle cx="560" cy="95" r="14" fill="#f6d98a"/><circle cx="700" cy="190" r="9" fill="#a8d8ec"/>
+      <rect x="0" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="20" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="40" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="60" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="80" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="100" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="120" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="140" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="160" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="180" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="200" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="220" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="240" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="260" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="280" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="300" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="320" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="340" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="360" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="380" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="400" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="420" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="440" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="460" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="480" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="500" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="520" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="540" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="560" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="580" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="600" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="620" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="640" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="660" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="680" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="700" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="720" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="740" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="760" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="780" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="800" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="820" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="840" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="860" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="880" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="900" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="920" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="940" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="960" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="980" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="1000" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="1020" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="1040" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="1060" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="1080" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="1100" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="1120" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="1140" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="1160" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="1180" y="246" width="20" height="14" fill="#0f8f5b"/>
+    </svg>
+    <h1><span class="lat">EMERGE FEST 2027</span><br>浮現祭・冒險同盟鎮 陣容整理</h1>
+    <div class="meta"><span>📅 2027/2/20（六）– 2/21（日）</span><span>📍 台中清水鰲峰山運動公園</span><span>🎟 雙日預售 NT$3,333｜單日 NT$1,999（早鳥已售完）</span></div>
+    <div class="flags" id="flags"></div>
+    <div class="note">整理時間：2026/12/4，已公布到第六波（12/1）。名單和國籍以浮現祭官方 Facebook 為準；官方名單沒標國籍的幾組暫列台灣。分級依 Spotify 每月聽眾（2026/12/4 抓取）自動計算，點綠點可以直接開藝人頁面。樂風依網路上的樂團介紹與報導整理，卡片上有細分曲風；標「？」的是查不到可靠資料、暫時分類的。串流數字不等於現場人氣：像血肉果汁機、拍謝少年的歌迷有很多在 KKBOX 和現場，在這裡會被低估。</div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="篩選">
+  <div class="wrap">
+    <div class="row">
+    <label>國籍</label>
+    <button class="chip" data-f="ALL" aria-pressed="true">全部</button>
+    <button class="chip" data-f="TW" aria-pressed="false">台灣</button>
+    <button class="chip" data-f="JP" aria-pressed="false">日本</button>
+    <button class="chip" data-f="KR" aria-pressed="false">韓國</button>
+    <button class="chip" data-f="OT" aria-pressed="false">其他</button>
+    </div>
+    <div class="row">
+    <label>排列</label>
+    <button class="chip" data-v="tier" aria-pressed="true">依分級</button>
+    <button class="chip" data-v="rank" aria-pressed="false">依每月聽眾</button>
+    <button class="chip" id="mineOnly" aria-pressed="false">只看我的清單</button>
+    <button class="chip" id="grpOnly" aria-pressed="false" hidden>團體想看</button>
+    </div>
+    <input id="q" type="search" placeholder="搜尋藝人…" aria-label="搜尋藝人">
+  </div>
+</nav>
+<nav class="bar bar2nd" aria-label="樂風">
+  <div class="wrap"><div class="row" id="gbar"><label>樂風</label><button class="chip" data-g="ALL" aria-pressed="true">全部</button></div></div>
+</nav>
+
+<div class="band friendbar" id="friendbar" hidden><div class="wrap" id="friendbox"></div></div>
+<main class="band"><div class="wrap" id="list"></div><p class="empty" id="empty">沒有符合的藝人。</p></main>
+<section class="band plan" id="plan" aria-labelledby="planh"><div class="wrap">
+  <h2 id="planh">我的團體與行程</h2>
+  <p class="sub" id="plansub">在上面每張卡片按「想看」或「必看」，這裡會整理成你的清單；官方時程表公布後，會自動排出每天的路線。</p>
+  <div class="grp" id="grp" aria-live="polite"></div>
+  <div class="modebar" id="modebar" hidden><label>排行程依據</label>
+    <button class="chip" data-m="me" aria-pressed="true">我的清單</button>
+    <button class="chip" data-m="any" aria-pressed="false">團體任一人想看</button>
+    <button class="chip" data-m="half" aria-pressed="false">半數以上想看</button></div>
+  <div class="planctl">
+    <button class="copy" id="share">分享我的清單</button>
+    <button class="ghost" id="copyList">複製文字清單</button>
+    <button class="ghost" id="demo" aria-pressed="false">用示意時程表試玩</button>
+    <button class="ghost" id="clear">清空我的清單</button>
+  </div>
+  <div id="sharebox" hidden><label for="shareurl">把這個連結傳給朋友：</label><input id="shareurl" readonly></div>
+  <p id="planmsg" aria-live="polite"></p>
+  <div id="planout"></div>
+</div></section>
+<button class="mybar" id="mybar" hidden>我的清單 <b id="mycount">0</b> 組・看行程 ↓</button>
+
+<footer class="band"><div class="wrap">
+  <div>來源：浮現祭官方 KKTIX、Bella 儂儂、Blow 吹音樂、鏡週刊、NIUSNEWS、HouseFeel 等報導整理。主辦表示後續還會再公布更多卡司。</div>
+  <button class="copy" id="copy">複製精簡名單</button> <span id="ok" aria-live="polite"></span>
+</div></footer>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script type="module">
+import * as F from "./firebase.js";
+{
+// 分級依 Spotify 每月聽眾自動計算（門檻見 tierOf）
+const tiers=[
+ {id:'top',name:'第一線',sub:'Spotify 每月聽眾 20 萬以上'},
+ {id:'mid',name:'中堅',sub:'每月聽眾 5 萬～20 萬'},
+ {id:'grow',name:'成長中',sub:'每月聽眾 1 萬～5 萬'},
+ {id:'small',name:'小眾／新面孔',sub:'每月聽眾 1 萬以下，或 Spotify 上找不到。偶像團體多半在這區，主要靠現場和社群，不太經營串流'}
+];
+const {A,SP,GE,TT,STAGE_GEO,UPDATED}=window.DATA;
+// Spotify：[藝人 ID, 每月聽眾]，2026/12/4 從 Spotify 網頁版抓取；null＝找不到；第三個值 true＝配對待確認
+
+const fmt=n=>n>=10000?(n/10000).toFixed(n>=100000?0:1).replace(/\.0$/,'')+' 萬':n.toLocaleString('en-US');
+const lis=a=>SP[a[0]]?SP[a[0]][1]:-1;
+const tierOf=a=>{const n=lis(a);return n>=200000?'top':n>=50000?'mid':n>=10000?'grow':'small'};
+
+// 樂風：依網路上的樂團介紹與報導整理（2026/12/4）。值＝[大類, 細分曲風, 是否較不確定]
+const GN={rock:'搖滾',punk:'龐克／Emo',post:'後搖／數學／瞪鞋',indie:'獨立流行',electro:'電子／迷幻',groove:'R&B／放克／舞曲',metal:'金屬',folk:'民謠／融合',idol:'偶像／動漫'};
+
+const gOf=a=>{const g=GE[a[0]];return g?[g[0],!!g[2],g[1]]:(a[2]==='idol'?['idol',false,'']:[null,false,''])};
+const NAT={TW:'台灣',JP:'日本',KR:'韓國',MY:'馬來西亞',TH:'泰國',HK:'香港'};
+const MAIN=['TW','JP','KR'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cnt=k=>A.filter(a=>a[1]===k).length;
+document.getElementById('flags').innerHTML=[['tw','TW'],['jp','JP'],['kr','KR']].map(([c,k])=>`<div class="flag ${c}"><b>${cnt(k)}</b><small>${NAT[k]}（組）</small></div>`).join('')+`<div class="flag ot"><b>${A.filter(a=>!MAIN.includes(a[1])).length}</b><small>馬泰港（組）</small></div>`;
+const match=a=>f==='ALL'||(f==='OT'?!MAIN.includes(a[1]):a[1]===f);
+let f='ALL',q='';
+const list=document.getElementById('list'),empty=document.getElementById('empty');
+let view='tier',gf='ALL';
+const spLine=a=>{const s=SP[a[0]];if(!s)return `<p class="spn">Spotify 上找不到</p>`;
+ return `<a class="sp" href="https://open.spotify.com/artist/${esc(s[0])}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>每月 <b>${fmt(s[1])}</b> 名聽眾${s[2]?'（配對待確認）':''}</a>`};
+const tags=a=>{const [g,u]=gOf(a);return `<span class="t ${a[1]}">${NAT[a[1]]}</span>${g?`<span class="t g g-${g}">${GN[g]}${u?'？':''}</span>`:''}<span class="t w${a[3]===6?' nw':''}">${a[3]===6?'NEW・':''}第${a[3]}波</span>`};
+
+// ===== 想看清單、分享、行程規劃 =====
+// 官方時程表：公布後填入。格式 {stages:[舞台名...], walk:{'舞台A|舞台B':分鐘}, slots:[[藝人名(同 A), 日(1|2), 'HH:MM', 'HH:MM', 舞台名]]}
+const PUBLIC_URL=location.origin+location.pathname;
+const DAYS={1:'2/20（六）',2:'2/21（日）'};
+const code=s=>{let x=2166136261;for(const c of s){x^=c.codePointAt(0);x=Math.imul(x,16777619)>>>0}return x.toString(36).padStart(7,'0').slice(-5)};
+const BY={};A.forEach(a=>BY[code(a[0])]=a);
+const KEY='emf27-picks';
+let picks={};try{picks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){picks={}}
+for(const k in picks)if(!BY[k]||![1,2].includes(picks[k]))delete picks[k];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(picks))}catch(e){}};
+let friend=null,mine=false,both=false,useDemo=false,force={};
+const encode=p=>{const w=[],m=[];for(const k in p)(p[k]===2?m:w).push(k);return 'p-'+w.join('')+'-'+m.join('')};
+const decode=s=>{const mm=/^p-([0-9a-z]*)-([0-9a-z]*)$/.exec(s||'');if(!mm)return null;const o={};
+ for(const [str,v] of [[mm[1],1],[mm[2],2]])for(let i=0;i+5<=str.length;i+=5){const k=str.slice(i,i+5);if(BY[k])o[k]=v}return Object.keys(o).length?o:null};
+const P_LABEL=['＋ 想看','★ 想看','★★ 必看'];
+const pkBtn=a=>{const k=code(a[0]),p=picks[k]||0;return `<button class="pk" data-k="${k}" data-p="${p}" aria-label="${esc(a[0])}：${p===2?'必看':p===1?'想看':'加入清單'}">${P_LABEL[p]}</button>`};
+const frTag=a=>{if(!friend)return '';const v=friend[code(a[0])];return v?`<span class="t fr">朋友${v===2?'必看':'想看'}</span>`:''};
+const inMine=a=>{const k=code(a[0]);return both?(picks[k]&&friend&&friend[k]):!!picks[k]};
+
+// 示意時程表（非官方）：順序打散，只用來試玩
+function demoTT(){
+ const stages=['海風舞台','山城舞台','鰲峰舞台','偶像舞台'];
+ const walk={};for(const x of stages)for(const y of stages)if(x!==y)walk[x+'|'+y]=(x==='偶像舞台'||y==='偶像舞台')?6:(x==='海風舞台'&&y==='鰲峰舞台'||x==='鰲峰舞台'&&y==='海風舞台')?12:8;
+ const slots=[],band=A.filter(a=>a[2]!=='idol').sort((x,y)=>code(x[0])<code(y[0])?-1:1),idol=A.filter(a=>a[2]==='idol');
+ const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+ const cur={};band.forEach((a,i)=>{const day=i%2+1,st=stages[Math.floor(i/2)%3],key=day+st,len=lis(a)>=200000?60:lis(a)>=50000?50:40;
+  const t=cur[key]??(12*60+[0,45,25][Math.floor(i/2)%3]+(day-1)*30);slots.push([a[0],day,hm(t),hm(t+len),st]);cur[key]=t+len+25});
+ idol.forEach((a,i)=>{const day=i%2+1,key='i'+day,t=cur[key]??13*60;slots.push([a[0],day,hm(t),hm(t+25),'偶像舞台']);cur[key]=t+35});
+ return {stages,walk,slots};
+}
+const mins=s=>{const [a,b]=s.split(':').map(Number);return a*60+b};
+function plan(tt,pm){
+ const wk=(x,y)=>x===y?0:(tt.walk[x+'|'+y]??10);
+ const out={};
+ for(const d of [1,2]){
+  const items=tt.slots.filter(s=>s[1]===d&&pm[code(s[0])]).map(s=>({s,a:BY[code(s[0])],k:code(s[0]),st:s[4],b:mins(s[2]),e:mins(s[3]),p:pm[code(s[0])]}));
+  const order=[...items].sort((x,y)=>(force[y.k]?1:0)-(force[x.k]?1:0)||y.p-x.p||lis(y.a)-lis(x.a));
+  const ok=[],miss=[];
+  for(const it of order){const c=ok.find(o=>it.b<o.e+wk(o.st,it.st)&&o.b<it.e+wk(it.st,o.st));if(c)miss.push([it,c]);else ok.push(it)}
+  ok.sort((x,y)=>x.b-y.b);out[d]={ok,miss,wk};
+ }
+ return out;
+}
+function renderPlan(){
+ const n=Object.keys(picks).length;
+ document.getElementById('mycount').textContent=n;
+ document.getElementById('mybar').hidden=!n||planVisible;document.body.classList.toggle('hasbar',!!n);
+ const outEl=document.getElementById('planout');
+ const tt=TT||(useDemo?demoTT():null);
+ const listHtml=(v,lab)=>{const xs=A.filter(a=>picks[code(a[0])]===v);return xs.length?`<p class="sub">${lab}（${xs.length}）</p><ul class="picklist">${xs.map(a=>`<li class="${v===2?'must':''}">${esc(a[0])}</li>`).join('')}</ul>`:''};
+ if(!n&&mode==='me'){outEl.innerHTML='<p>還沒有勾選任何藝人。往上滑，在卡片上按「＋ 想看」，再按一次變成「必看」。</p>';return}
+ let html=listHtml(2,'必看')+listHtml(1,'想看');
+ if(!tt){outEl.innerHTML=html+'<p class="sub">官方時程表還沒公布。公布後這裡會自動排出每天的路線；想先看看效果，可以按「用示意時程表試玩」。</p>';return}
+ if(!TT)html+='<p class="demo">這是示意時程表（舞台、時間都是假的），只是讓你先試玩。官方時程表公布後會自動換成真的。</p>';
+ const pl=plan(tt,pmap());
+ for(const d of [1,2]){
+  const {ok,miss,wk}=pl[d];if(!ok.length&&!miss.length)continue;
+  let li='',prev=null;
+  for(const it of ok){
+   if(prev){const w=wk(prev.st,it.st),gap=it.b-prev.e;
+    if(w)li+=`<li class="mv">走到${esc(it.st)}約 ${w} 分鐘${gap-w<0?'（要提早 '+(w-gap)+' 分鐘離場）':''}</li>`;
+    if(gap-w>=40)li+=`<li class="gap">空檔約 ${gap-w} 分鐘：吃飯、補水、逛市集</li>`}
+   li+=`<li class="${it.p===2?'must':''}"><span class="tm">${it.s[2]}–${it.s[3]}</span> <span class="nm">${esc(it.a[0])}</span>${it.p===2?' <span class="t nw">必看</span>':''}<div class="st">${esc(it.st)}</div>${mode!=='me'?`<div class="who">${esc(wantBy(it.k).join('、'))}</div>`:''}</li>`;prev=it}
+  const cl=miss.map(([it,c])=>`<div class="clash"><p><b>${esc(it.a[0])}</b>（${it.s[2]}–${it.s[3]}・${esc(it.st)}）和 <b>${esc(c.a[0])}</b>（${c.s[2]}–${c.s[3]}・${esc(c.st)}）撞場，先排了${esc(c.a[0])}${c.p>it.p?'（必看優先）':''}。</p><button class="ghost" data-force="${it.k}">改看 ${esc(it.a[0])}</button></div>`).join('');
+  html+=`<div class="day"><h3>${DAYS[d]}</h3><ol class="tl">${li}</ol>${cl}</div>`;
+ }
+ const off=Object.keys(pmap()).filter(k=>!tt.slots.some(s=>code(s[0])===k));
+ if(off.length)html+=`<p class="sub">還沒出現在時程表上：${off.map(k=>esc(BY[k][0])).join('、')}</p>`;
+ outEl.innerHTML=html;
+}
+function renderFriend(){
+ const bar=document.getElementById('friendbar'),box=document.getElementById('friendbox');
+ if(!friend){bar.hidden=true;return}
+ const n=Object.keys(friend).length,common=Object.keys(friend).filter(k=>picks[k]).length;
+ bar.hidden=false;
+ box.innerHTML=`<p>你打開的是朋友分享的清單：${n} 組，其中 ${common} 組你也勾了。卡片上會標出「朋友想看／必看」。</p><button class="ghost" id="frAdd">把朋友的清單加進我的</button><button class="ghost" id="frBoth" aria-pressed="${both}">只看我們都想看的</button><button class="ghost" id="frClose">關閉</button>`;
+}
+function readHash(){friend=decode(decodeURIComponent(location.hash.slice(1)));if(!friend)both=false;renderFriend();render()}
+function refresh(){save();render();renderPlan();renderFriend();pushPicks()}
+
+// ===== 團體同步（Firebase） =====
+const CFG=window.FIREBASE_CONFIG;
+const GKEY='emf27-groups',NKEY='emf27-nick';
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let fb=null,uid=null,gid=null,gname='',members={},unsub=null,grpOnly=false,mode='me',gErr='',joined=false,watchId=null,lastAutoAt=0;
+let myGroups=ld(GKEY,[]),nick=ld(NKEY,'');
+const COLORS=['#d9146f','#4a2a8f','#0f8f5b','#2f7fa3','#c2410c','#9a6a00','#0e7490','#b0105a'];
+const colorOf=id=>{let x=0;for(const c of id)x=(x*31+c.charCodeAt(0))>>>0;return COLORS[x%COLORS.length]};
+const others=()=>Object.entries(members);
+const wantBy=k=>others().filter(([id,m])=>m.picks&&m.picks[k]).sort((x,y)=>(x[0]===uid?-1:y[0]===uid?1:0)).map(([id,m])=>id===uid?'我':m.name);
+const gmTag=a=>{if(!gid)return '';const w=wantBy(code(a[0]));return w.length?`<span class="t gm">${esc(w.join('、'))} 想看</span>`:''};
+function pmap(){
+ if(mode==='me'||!gid)return picks;
+ const o={},ms=others().map(([,m])=>m.picks||{}),need=mode==='half'?Math.ceil(ms.length/2):1;
+ const cnt={};ms.forEach(p=>{for(const k in p){if(!BY[k])continue;cnt[k]=(cnt[k]||0)+1;o[k]=Math.max(o[k]||0,p[k])}});
+ for(const k in o)if(cnt[k]<need)delete o[k];
+ return o;
+}
+const ago=t=>{if(!t||!t.toMillis)return '剛剛';const m=Math.round((Date.now()-t.toMillis())/60000);return m<1?'剛剛':m<60?m+' 分鐘前':Math.round(m/60)+' 小時前'};
+const rid=()=>{const b=new Uint8Array(15);crypto.getRandomValues(b);return Array.from(b,x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('')};
+const gref=g=>F.doc(fb.db,'groups',g),mref=(g,u)=>F.doc(fb.db,'groups',g,'members',u);
+function setUrl(){try{const u=new URL(location.href);if(gid)u.searchParams.set('g',gid);else u.searchParams.delete('g');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}}
+function remember(){myGroups=[{id:gid,name:gname},...myGroups.filter(g=>g.id!==gid)].slice(0,8);sv(GKEY,myGroups)}
+async function initFb(){
+ if(!CFG){renderGroup();return}
+ try{
+  const app=F.initializeApp(CFG),auth=F.getAuth(app),db=F.getFirestore(app);
+  if(window.FIREBASE_EMULATOR){F.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});F.connectFirestoreEmulator(db,'127.0.0.1',8080)}
+  fb={auth,db};renderGroup();
+  F.onAuthStateChanged(auth,u=>{if(!u||uid)return;uid=u.uid;const g=new URLSearchParams(location.search).get('g')||(myGroups[0]&&myGroups[0].id);if(g)openGroup(g);else renderGroup()});
+  await F.signInAnonymously(auth);
+ }catch(e){gErr='連不上團體伺服器，請稍後再試。';renderGroup()}
+}
+async function openGroup(g){
+ if(unsub){unsub();unsub=null}
+ gErr='';members={};joined=false;
+ try{const s=await F.getDoc(gref(g));if(!s.exists()){gErr='找不到這個團體，連結可能打錯了。';gid=null;myGroups=myGroups.filter(x=>x.id!==g);sv(GKEY,myGroups);setUrl();renderAll();return}
+  gid=g;gname=String(s.data().name||'我的團體');remember();setUrl();
+  unsub=F.onSnapshot(F.collection(fb.db,'groups',g,'members'),qs=>{members={};qs.forEach(d=>members[d.id]=d.data());joined=!!members[uid];renderAll()},()=>{gErr='同步中斷，重新整理頁面試試。';renderGroup()});
+ }catch(e){gErr='讀取團體失敗，請稍後再試。';renderGroup()}
+}
+async function createGroup(name,nk){
+ const g=rid();
+ await F.setDoc(gref(g),{name,owner:uid,createdAt:F.serverTimestamp()});
+ nick=nk;sv(NKEY,nick);
+ await F.setDoc(mref(g,uid),{name:nk,picks,where:null,updatedAt:F.serverTimestamp()});
+ await openGroup(g);
+}
+async function joinGroup(nk){nick=nk;sv(NKEY,nick);await F.setDoc(mref(gid,uid),{name:nk,picks,where:null,updatedAt:F.serverTimestamp()})}
+let pushT=null;
+function pushPicks(){if(!gid||!joined||!fb)return;clearTimeout(pushT);pushT=setTimeout(()=>F.updateDoc(mref(gid,uid),{picks,updatedAt:F.serverTimestamp()}).catch(()=>{gErr='清單同步失敗，檢查一下網路。';renderGroup()}),700)}
+async function setWhere(w){if(!gid||!joined)return;await F.updateDoc(mref(gid,uid),{where:w?{...w,at:F.serverTimestamp()}:null,updatedAt:F.serverTimestamp()})}
+async function leaveGroup(){if(!gid)return;const g=gid;if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}
+ try{if(joined)await F.deleteDoc(mref(g,uid))}catch(e){}
+ if(unsub){unsub();unsub=null}myGroups=myGroups.filter(x=>x.id!==g);sv(GKEY,myGroups);gid=null;members={};joined=false;mode='me';setUrl();
+ if(myGroups[0])openGroup(myGroups[0].id);else renderAll()}
+function curTT(){return TT||(useDemo?demoTT():null)}
+function nowPlaying(stage){const tt=curTT();if(!tt)return null;const d=new Date(),day=d.getMonth()===1&&d.getDate()===21?2:1,m=d.getHours()*60+d.getMinutes();
+ const s=tt.slots.find(s=>s[4]===stage&&s[1]===day&&mins(s[2])<=m&&m<mins(s[3]));return s?s[0]:null}
+function distM(a,b,c,d){const R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r*Math.cos((a+c)/2*r);return Math.sqrt(x*x+y*y)*R}
+function locate(once){
+ const msg=t=>{gErr=t;renderGroup()};
+ if(!STAGE_GEO){msg('官方場地圖還沒公布，暫時沒有舞台座標，先用手動選擇。');return}
+ if(!navigator.geolocation){msg('這支手機的瀏覽器不支援定位。');return}
+ const onPos=p=>{const {latitude:la,longitude:lo,accuracy:ac}=p.coords;let best=null;
+  for(const s of STAGE_GEO){const dd=distM(la,lo,s.lat,s.lng);if(dd<=(s.r||60)+Math.min(ac,80)&&(!best||dd<best.d))best={s,d:dd}}
+  if(!best){if(once)msg('你目前不在任何舞台附近。');return}
+  const st=best.s.stage,mine=members[uid]&&members[uid].where;
+  if(!once&&mine&&mine.stage===st&&Date.now()-lastAutoAt<5*60000)return;
+  lastAutoAt=Date.now();gErr='';setWhere({stage:st,artist:nowPlaying(st)||'',auto:true}).catch(()=>{})};
+ const onErr=e=>msg(e.code===1?'沒有定位權限，請在瀏覽器設定允許定位。':'暫時抓不到定位，稍後再試。');
+ if(once)navigator.geolocation.getCurrentPosition(onPos,onErr,{enableHighAccuracy:true,timeout:15000});
+ else watchId=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:60000});
+}
+function renderGroup(){
+ const el=document.getElementById('grp');
+ document.getElementById('modebar').hidden=!gid;
+ document.getElementById('grpOnly').hidden=!gid;
+ document.querySelectorAll('.chip[data-m]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===mode));
+ const err=gErr?`<p class="err">${esc(gErr)}</p>`:'';
+ if(!CFG){el.innerHTML='<h3>團體</h3><p>團體功能需要部署到網站後才能使用。</p>';return}
+ if(!fb||!uid){el.innerHTML='<h3>團體</h3><p>連線中…</p>'+err;return}
+ const switcher=myGroups.length>1?`<div class="f"><select id="gSwitch" aria-label="切換團體">${myGroups.map(g=>`<option value="${esc(g.id)}"${g.id===gid?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div>`:'';
+ if(!gid){el.innerHTML=`<h3>建立團體</h3><p>建立後把邀請連結傳到群組，朋友點開輸入暱稱就加入，大家的勾選會即時同步。</p>${err}
+  <form class="f" id="gNew"><input id="gName" maxlength="30" placeholder="團體名稱，例如：浮現祭衝衝衝" required aria-label="團體名稱"><input id="gNick" maxlength="20" placeholder="你的暱稱" value="${esc(nick)}" required aria-label="你的暱稱"><button class="copy" style="margin:0">建立團體</button></form>${switcher}`;return}
+ if(!joined){el.innerHTML=`<h3>加入「${esc(gname)}」</h3><p>目前 ${others().length} 位成員。輸入暱稱就能加入，你的勾選會分享給團體。</p>${err}
+  <form class="f" id="gJoin"><input id="jNick" maxlength="20" placeholder="你的暱稱" value="${esc(nick)}" required aria-label="你的暱稱"><button class="copy" style="margin:0">加入團體</button></form>${switcher}`;return}
+ const tt=curTT(),stages=tt?tt.stages:[];
+ const me=members[uid]||{},w=me.where;
+ const list=others().sort((a,b)=>(a[0]===uid?-1:b[0]===uid?1:0)).map(([id,m])=>{const n=Object.keys(m.picks||{}).length,wh=m.where;
+  return `<li><span class="av" style="background:${colorOf(id)}">${esc(String(m.name||'?').slice(0,1))}</span><div><b>${esc(m.name)}${id===uid?'（我）':''}</b><small>勾了 ${n} 組</small>${wh&&wh.stage?`<div class="wh">在 ${esc(wh.stage)}${wh.artist?' · 看 '+esc(wh.artist):''} · ${ago(wh.at)}${wh.auto?'（定位）':''}</div>`:''}</div></li>`}).join('');
+ el.innerHTML=`<h3>${esc(gname)}</h3>${err}
+  <div class="f"><input id="gLink" readonly value="${esc(PUBLIC_URL+'?g='+gid)}" aria-label="邀請連結"><button class="ghost" id="gCopy">複製邀請連結</button></div>
+  <ul class="mem">${list}</ul>
+  <details class="wbox"${w&&w.stage?' open':''}><summary>演出當天：我在哪</summary>
+   ${stages.length?`<div class="f"><select id="wStage" aria-label="選擇舞台"><option value="">選擇舞台</option>${stages.map(s=>`<option${w&&w.stage===s?' selected':''}>${esc(s)}</option>`).join('')}</select><button class="ghost" id="wSet">更新我在這</button></div>`:'<p>官方時程表公布後，這裡可以選舞台；現在可以先按「用示意時程表試玩」看看。</p>'}
+   <div class="f"><button class="ghost" id="wGeo">用定位判斷舞台</button><button class="ghost" id="wWatch" aria-pressed="${watchId!=null}">${watchId!=null?'停止自動更新位置':'頁面開著時自動更新位置'}</button><button class="ghost" id="wClear">清除我的位置</button></div>
+  </details>
+  <div class="f"><input id="myNick" maxlength="20" value="${esc(me.name||nick)}" aria-label="我的暱稱"><button class="ghost" id="nickSave">改暱稱</button><button class="ghost" id="gLeave">退出這個團體</button></div>
+  ${switcher}<p class="sub"><button class="ghost" id="gNewBtn">另外建立新團體</button></p>`;
+}
+function renderAll(){render();renderPlan();renderGroup()}
+document.getElementById('grp').addEventListener('submit',async e=>{e.preventDefault();const t=e.target;
+ try{if(t.id==='gNew'){const n=t.querySelector('#gName').value.trim().slice(0,30),k=t.querySelector('#gNick').value.trim().slice(0,20);if(!n||!k)return;await createGroup(n,k)}
+  if(t.id==='gJoin'){const k=t.querySelector('#jNick').value.trim().slice(0,20);if(!k)return;await joinGroup(k)}}
+ catch(err){gErr='操作失敗，請稍後再試。';renderGroup()}});
+document.getElementById('grp').addEventListener('change',e=>{if(e.target.id==='gSwitch')openGroup(e.target.value)});
+document.getElementById('grp').addEventListener('click',async e=>{const id=e.target.id;if(!id)return;
+ try{
+ if(id==='gCopy'){const v=document.getElementById('gLink').value;try{await navigator.clipboard.writeText(v);gErr='';e.target.textContent='已複製！'}catch(err){document.getElementById('gLink').select()}}
+ if(id==='wSet'){const s=document.getElementById('wStage').value;if(s)await setWhere({stage:s,artist:nowPlaying(s)||'',auto:false})}
+ if(id==='wClear')await setWhere(null);
+ if(id==='wGeo')locate(true);
+ if(id==='wWatch'){if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null;renderGroup()}else{locate(false);renderGroup()}}
+ if(id==='nickSave'){const k=document.getElementById('myNick').value.trim().slice(0,20);if(k){nick=k;sv(NKEY,k);await F.updateDoc(mref(gid,uid),{name:k,updatedAt:F.serverTimestamp()})}}
+ if(id==='gLeave'){if(e.target.dataset.c!=='1'){e.target.dataset.c='1';e.target.textContent='再按一次確認退出';return}await leaveGroup()}
+ if(id==='gNewBtn'){if(unsub){unsub();unsub=null}gid=null;members={};joined=false;mode='me';setUrl();renderAll()}
+ }catch(err){gErr='操作失敗，請稍後再試。';renderGroup()}});
+document.querySelectorAll('.chip[data-m]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;renderPlan();renderGroup()}));
+document.getElementById('grpOnly').addEventListener('click',e=>{grpOnly=!grpOnly;e.currentTarget.setAttribute('aria-pressed',grpOnly);render()});
+const max=Math.max(...A.map(lis));
+function render(){
+ const pick=a=>match(a)&&(!(mine||both)||inMine(a))&&(!grpOnly||wantBy(code(a[0])).length>0)&&(gf==='ALL'||gOf(a)[0]===gf)&&(!q||a[0].toLowerCase().includes(q));
+ let total=0;
+ if(view==='rank'){
+  const xs=A.filter(pick).sort((x,y)=>lis(y)-lis(x));total=xs.length;
+  list.innerHTML=xs.length?`<section class="tier"><h2>依 Spotify 每月聽眾排行</h2><p class="sub">長條是相對於第一名的比例；數字是 2026/12/4 從 Spotify 網頁版抓的</p><ol class="rank">${xs.map((a,i)=>{const n=lis(a);return `<li><span class="no">${i+1}</span><div class="rb"><div class="rh"><h3>${esc(a[0])}</h3><div class="tags">${tags(a)}${frTag(a)}${gmTag(a)}</div>${pkBtn(a)}</div><div class="bar2"><i style="width:${n>0?Math.max(.6,n/max*100):0}%"></i></div>${spLine(a)}</div></li>`}).join('')}</ol></section>`:'';
+ }else{
+  list.innerHTML=tiers.map(t=>{
+   const xs=A.filter(a=>tierOf(a)===t.id&&pick(a)).sort((x,y)=>lis(y)-lis(x));
+   total+=xs.length;
+   if(!xs.length)return '';
+   return `<section class="tier ${t.id}"><h2>${esc(t.name)}（${xs.length}）</h2><p class="sub">${esc(t.sub)}</p><div class="grid">${xs.map(a=>`<article class="a"><h3>${esc(a[0])}</h3><div class="tags">${tags(a)}${frTag(a)}${gmTag(a)}</div>${gOf(a)[2]?`<p class="sub2">${esc(gOf(a)[2])}</p>`:''}${a[4]?`<p>${esc(a[4])}</p>`:''}${spLine(a)}${pkBtn(a)}</article>`).join('')}</div></section>`;
+  }).join('');
+ }
+ empty.style.display=total?'none':'block';
+}
+document.querySelectorAll('.chip[data-f]').forEach(b=>b.addEventListener('click',()=>{
+ f=b.dataset.f;document.querySelectorAll('.chip[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render();
+}));
+document.querySelectorAll('.chip[data-v]').forEach(b=>b.addEventListener('click',()=>{
+ view=b.dataset.v;document.querySelectorAll('.chip[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));render();
+}));
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+document.getElementById('copy').addEventListener('click',async()=>{
+ const txt='浮現祭 2027 陣容（2/20–2/21 台中清水）\n'+tiers.map(t=>`【${t.name}】\n`+A.filter(a=>tierOf(a)===t.id).sort((x,y)=>lis(y)-lis(x)).map(a=>`${a[0]}（${NAT[a[1]]}${gOf(a)[0]?'，'+GN[gOf(a)[0]]:''}${lis(a)>=0?'，'+fmt(lis(a))+'聽眾':''}）`).join('、')).join('\n');
+ const ok=document.getElementById('ok');
+ try{await navigator.clipboard.writeText(txt);ok.textContent='已複製！'}catch(e){ok.textContent='無法複製，請手動選取'}
+});
+document.getElementById('gbar').insertAdjacentHTML('beforeend',Object.keys(GN).map(k=>`<button class="chip" data-g="${k}" aria-pressed="false">${GN[k]}（${A.filter(a=>gOf(a)[0]===k).length}）</button>`).join(''));
+document.querySelectorAll('.chip[data-g]').forEach(b=>b.addEventListener('click',()=>{
+ gf=b.dataset.g;document.querySelectorAll('.chip[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));render();
+}));
+list.addEventListener('click',e=>{const b=e.target.closest('.pk');if(!b)return;const k=b.dataset.k;const v=((picks[k]||0)+1)%3;if(v)picks[k]=v;else delete picks[k];refresh();
+ const nb=list.querySelector(`.pk[data-k="${k}"]`);if(nb)nb.focus()});
+document.getElementById('mineOnly').addEventListener('click',e=>{mine=!mine;e.currentTarget.setAttribute('aria-pressed',mine);render()});
+document.getElementById('mybar').addEventListener('click',()=>document.getElementById('plan').scrollIntoView({behavior:'smooth'}));
+document.getElementById('share').addEventListener('click',async()=>{
+ const msg=document.getElementById('planmsg');if(!Object.keys(picks).length){msg.textContent='先勾選幾組想看的藝人再分享。';return}
+ const url=PUBLIC_URL+'#'+encode(picks);const box=document.getElementById('sharebox'),inp=document.getElementById('shareurl');box.hidden=false;inp.value=url;
+ try{await navigator.clipboard.writeText(url);msg.textContent='連結已複製，貼給朋友就行了！'}catch(err){inp.select();msg.textContent='請長按或手動複製下面的連結。'}});
+document.getElementById('copyList').addEventListener('click',async()=>{
+ const msg=document.getElementById('planmsg');const m=A.filter(a=>picks[code(a[0])]===2).map(a=>a[0]),w=A.filter(a=>picks[code(a[0])]===1).map(a=>a[0]);
+ if(!m.length&&!w.length){msg.textContent='清單是空的。';return}
+ const txt='我的浮現祭 2027 清單\n'+(m.length?'必看：'+m.join('、')+'\n':'')+(w.length?'想看：'+w.join('、'):'');
+ try{await navigator.clipboard.writeText(txt);msg.textContent='已複製文字清單！'}catch(err){msg.textContent='無法複製，請手動選取。'}});
+document.getElementById('demo').addEventListener('click',e=>{useDemo=!useDemo;e.currentTarget.setAttribute('aria-pressed',useDemo);renderPlan();renderGroup()});
+document.getElementById('clear').addEventListener('click',()=>{const msg=document.getElementById('planmsg');
+ if(msg.dataset.c!=='1'){msg.dataset.c='1';msg.textContent='再按一次「清空我的清單」確認清空。';return}
+ msg.dataset.c='';picks={};force={};msg.textContent='已清空。';refresh()});
+document.getElementById('planout').addEventListener('click',e=>{const b=e.target.closest('[data-force]');if(!b)return;force={};force[b.dataset.force]=1;renderPlan()});
+document.getElementById('friendbox').addEventListener('click',e=>{const id=e.target.id;
+ if(id==='frAdd'){for(const k in friend)picks[k]=Math.max(picks[k]||0,friend[k]);refresh()}
+ else if(id==='frBoth'){both=!both;refresh()}
+ else if(id==='frClose'){friend=null;both=false;try{history.replaceState(null,'',location.pathname+location.search)}catch(err){location.hash=''}refresh()}});
+let planVisible=false;try{const io=new IntersectionObserver(es=>{planVisible=es[0].isIntersecting;document.getElementById('mybar').hidden=!Object.keys(picks).length||planVisible});io.observe(document.getElementById('plan'))}catch(err){}
+window.addEventListener('hashchange',readHash);
+readHash();renderPlan();initFb();
+}
+</script>
+</body>
+</html>

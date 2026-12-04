@@ -1,0 +1,60 @@
+rules_version = '2';
+
+// 浮現祭團體同步的安全規則
+// - 必須先匿名登入（網頁會自動處理，使用者看不到登入畫面）
+// - 不能列出所有團體，只能用邀請連結裡的團體代碼讀取
+// - 每個人只能新增／修改／刪除自己的成員資料
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /groups/{gid} {
+      allow get: if request.auth != null;
+      allow list: if false;
+
+      allow create: if request.auth != null
+        && gid.size() >= 12 && gid.size() <= 40
+        && request.resource.data.keys().hasOnly(['name', 'owner', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 30
+        && request.resource.data.owner == request.auth.uid;
+
+      allow update: if request.auth != null
+        && request.auth.uid == resource.data.owner
+        && request.resource.data.keys().hasOnly(['name', 'owner', 'createdAt'])
+        && request.resource.data.owner == resource.data.owner
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 30;
+
+      allow delete: if false;
+
+      match /members/{uid} {
+        allow read: if request.auth != null
+          && exists(/databases/$(database)/documents/groups/$(gid));
+
+        allow create, update: if request.auth != null
+          && request.auth.uid == uid
+          && exists(/databases/$(database)/documents/groups/$(gid))
+          && validMember(request.resource.data);
+
+        allow delete: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+  }
+
+  function validMember(d) {
+    return d.keys().hasOnly(['name', 'picks', 'where', 'updatedAt'])
+      && d.name is string && d.name.size() >= 1 && d.name.size() <= 20
+      && d.picks is map && d.picks.size() <= 300
+      && (d.where == null || validWhere(d.where));
+  }
+
+  function validWhere(w) {
+    return w is map
+      && w.keys().hasOnly(['stage', 'artist', 'at', 'auto'])
+      && w.stage is string && w.stage.size() <= 40
+      && (!('artist' in w) || (w.artist is string && w.artist.size() <= 80))
+      && (!('auto' in w) || w.auto is bool);
+  }
+}
