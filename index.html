@@ -137,6 +137,11 @@ body.hasbar{padding-bottom:84px}.mybar{position:fixed;left:50%;bottom:max(14px,e
 .mem li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 10px}
 .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;font-size:17px}
 .mem b{font-size:16px}.mem small{display:block;color:var(--soft);font-weight:700;font-size:13px}
+.mem li.k{grid-template-columns:40px minmax(0,1fr) auto}
+.mem .kick{min-height:40px;padding:0 12px;font-size:14px}
+.own{display:inline-block;font-size:12px;font-weight:900;background:var(--ink);color:var(--bg);border-radius:999px;padding:1px 8px;vertical-align:2px}
+.ban{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}.ban li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:10px;padding:6px 10px}
+.ghost.danger{border-color:var(--mag);color:var(--mag)}
 .mem .wh{color:var(--green);font-weight:700;font-size:14px}
 .t.gm{background:light-dark(#efe7fb,#3a2a63);color:var(--purple);border-color:transparent;white-space:normal}
 .modebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.modebar label{font-weight:700;font-size:14px;color:var(--soft)}
@@ -352,7 +357,7 @@ const CFG=window.FIREBASE_CONFIG;
 const GKEY='emf27-groups',NKEY='emf27-nick';
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let fb=null,uid=null,gid=null,gname='',members={},unsub=null,grpOnly=false,mode='me',gErr='',joined=false,watchId=null,lastAutoAt=0;
+let admOpen=false,fb=null,uid=null,gid=null,gname='',gowner='',gbanned={},gunsub=null,members={},unsub=null,grpOnly=false,mode='me',gErr='',joined=false,watchId=null,lastAutoAt=0;
 let myGroups=ld(GKEY,[]),nick=ld(NKEY,'');
 const COLORS=['#d9146f','#4a2a8f','#0f8f5b','#2f7fa3','#c2410c','#9a6a00','#0e7490','#b0105a'];
 const colorOf=id=>{let x=0;for(const c of id)x=(x*31+c.charCodeAt(0))>>>0;return COLORS[x%COLORS.length]};
@@ -381,12 +386,18 @@ async function initFb(){
   await F.signInAnonymously(auth);
  }catch(e){gErr='連不上團體伺服器，請稍後再試。';renderGroup()}
 }
+function stopSubs(){if(unsub){unsub();unsub=null}if(gunsub){gunsub();gunsub=null}}
+function forget(g,msg){stopSubs();myGroups=myGroups.filter(x=>x.id!==g);sv(GKEY,myGroups);
+ if(gid===g){gid=null;gowner='';gbanned={};members={};joined=false;mode='me';setUrl()}
+ if(myGroups[0])openGroup(myGroups[0].id).then(()=>{if(msg){gErr=msg;renderGroup()}});else{gErr=msg||'';renderAll()}}
 async function openGroup(g){
- if(unsub){unsub();unsub=null}
- gErr='';members={};joined=false;
+ stopSubs();
+ gErr='';members={};joined=false;gowner='';gbanned={};
  try{const s=await F.getDoc(gref(g));if(!s.exists()){gErr='找不到這個團體，連結可能打錯了。';gid=null;myGroups=myGroups.filter(x=>x.id!==g);sv(GKEY,myGroups);setUrl();renderAll();return}
-  gid=g;gname=String(s.data().name||'我的團體');remember();setUrl();
-  unsub=F.onSnapshot(F.collection(fb.db,'groups',g,'members'),qs=>{members={};qs.forEach(d=>members[d.id]=d.data());joined=!!members[uid];renderAll()},()=>{gErr='同步中斷，重新整理頁面試試。';renderGroup()});
+  gid=g;gname=String(s.data().name||'我的團體');gowner=s.data().owner||'';gbanned=s.data().banned||{};remember();setUrl();
+  gunsub=F.onSnapshot(gref(g),d=>{if(gid!==g)return;if(!d.exists()){forget(g,'「'+gname+'」已被建立者刪除。');return}
+   const x=d.data();gname=String(x.name||'我的團體');gowner=x.owner||'';gbanned=x.banned||{};remember();renderGroup()},()=>{});
+  unsub=F.onSnapshot(F.collection(fb.db,'groups',g,'members'),qs=>{members={};qs.forEach(d=>members[d.id]=d.data());joined=!!members[uid];renderAll()},()=>{if(gid!==g)return;gErr='同步中斷，重新整理頁面試試。';renderGroup()});
  }catch(e){gErr='讀取團體失敗，請稍後再試。';renderGroup()}
 }
 async function createGroup(name,nk){
@@ -402,8 +413,19 @@ function pushPicks(){if(!gid||!joined||!fb)return;clearTimeout(pushT);pushT=setT
 async function setWhere(w){if(!gid||!joined)return;await F.updateDoc(mref(gid,uid),{where:w?{...w,at:F.serverTimestamp()}:null,updatedAt:F.serverTimestamp()})}
 async function leaveGroup(){if(!gid)return;const g=gid;if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}
  try{if(joined)await F.deleteDoc(mref(g,uid))}catch(e){}
- if(unsub){unsub();unsub=null}myGroups=myGroups.filter(x=>x.id!==g);sv(GKEY,myGroups);gid=null;members={};joined=false;mode='me';setUrl();
- if(myGroups[0])openGroup(myGroups[0].id);else renderAll()}
+ forget(g)}
+const isOwner=()=>!!gid&&!!uid&&gowner===uid;
+async function kickMember(id){const m=members[id];if(!isOwner()||id===uid)return;
+ await F.updateDoc(gref(gid),{banned:{...gbanned,[id]:String((m&&m.name)||'?').slice(0,20)}});
+ await F.deleteDoc(mref(gid,id))}
+async function unban(id){if(!isOwner())return;const b={...gbanned};delete b[id];await F.updateDoc(gref(gid),{banned:b})}
+async function renameGroup(n){if(!isOwner()||!n)return;await F.updateDoc(gref(gid),{name:n})}
+async function deleteGroup(){if(!isOwner())return;const g=gid;if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}
+ stopSubs();
+ await Promise.all(Object.keys(members).filter(id=>id!==uid).map(id=>F.deleteDoc(mref(g,id))));
+ await F.deleteDoc(mref(g,uid)).catch(()=>{});
+ await F.deleteDoc(gref(g));
+ forget(g,'已刪除團體。')}
 function curTT(){return TT||(useDemo?demoTT():null)}
 function nowPlaying(stage){const tt=curTT();if(!tt)return null;const d=new Date(),day=d.getMonth()===1&&d.getDate()===21?2:1,m=d.getHours()*60+d.getMinutes();
  const s=tt.slots.find(s=>s[4]===stage&&s[1]===day&&mins(s[2])<=m&&m<mins(s[3]));return s?s[0]:null}
@@ -423,7 +445,11 @@ function locate(once){
  else watchId=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:60000});
 }
 function renderGroup(){
- const el=document.getElementById('grp');
+ const el=document.getElementById('grp'),ae=document.activeElement,keep=ae&&el.contains(ae)&&ae.tagName==='INPUT'&&ae.id?{id:ae.id,v:ae.value,s:ae.selectionStart}:null;
+ renderGroupInner(el);
+ if(keep){const n=document.getElementById(keep.id);if(n){n.value=keep.v;n.focus();try{n.setSelectionRange(keep.s,keep.s)}catch(e){}}}
+}
+function renderGroupInner(el){
  document.getElementById('modebar').hidden=!gid;
  document.getElementById('grpOnly').hidden=!gid;
  document.querySelectorAll('.chip[data-m]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===mode));
@@ -433,19 +459,28 @@ function renderGroup(){
  const switcher=myGroups.length>1?`<div class="f"><select id="gSwitch" aria-label="切換團體">${myGroups.map(g=>`<option value="${esc(g.id)}"${g.id===gid?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div>`:'';
  if(!gid){el.innerHTML=`<h3>建立團體</h3><p>建立後把邀請連結傳到群組，朋友點開輸入暱稱就加入，大家的勾選會即時同步。</p>${err}
   <form class="f" id="gNew"><input id="gName" maxlength="30" placeholder="團體名稱，例如：浮現祭衝衝衝" required aria-label="團體名稱"><input id="gNick" maxlength="20" placeholder="你的暱稱" value="${esc(nick)}" required aria-label="你的暱稱"><button class="copy" style="margin:0">建立團體</button></form>${switcher}`;return}
+ if(!joined&&gbanned[uid]){el.innerHTML=`<h3>${esc(gname)}</h3><p>你已被建立者移出這個團體，無法再加入。</p>${err}<div class="f"><button class="ghost" id="gLeave" data-c="1">從我的清單移除</button></div>${switcher}`;return}
  if(!joined){el.innerHTML=`<h3>加入「${esc(gname)}」</h3><p>目前 ${others().length} 位成員。輸入暱稱就能加入，你的勾選會分享給團體。</p>${err}
   <form class="f" id="gJoin"><input id="jNick" maxlength="20" placeholder="你的暱稱" value="${esc(nick)}" required aria-label="你的暱稱"><button class="copy" style="margin:0">加入團體</button></form>${switcher}`;return}
  const tt=curTT(),stages=tt?tt.stages:[];
  const me=members[uid]||{},w=me.where;
+ const own=isOwner();
  const list=others().sort((a,b)=>(a[0]===uid?-1:b[0]===uid?1:0)).map(([id,m])=>{const n=Object.keys(m.picks||{}).length,wh=m.where;
-  return `<li><span class="av" style="background:${colorOf(id)}">${esc(String(m.name||'?').slice(0,1))}</span><div><b>${esc(m.name)}${id===uid?'（我）':''}</b><small>勾了 ${n} 組</small>${wh&&wh.stage?`<div class="wh">在 ${esc(wh.stage)}${wh.artist?' · 看 '+esc(wh.artist):''} · ${ago(wh.at)}${wh.auto?'（定位）':''}</div>`:''}</div></li>`}).join('');
+  return `<li${own&&id!==uid?' class="k"':''}><span class="av" style="background:${colorOf(id)}">${esc(String(m.name||'?').slice(0,1))}</span><div><b>${esc(m.name)}${id===uid?'（我）':''}${id===gowner?' <span class="own">建立者</span>':''}</b><small>勾了 ${n} 組</small>${wh&&wh.stage?`<div class="wh">在 ${esc(wh.stage)}${wh.artist?' · 看 '+esc(wh.artist):''} · ${ago(wh.at)}${wh.auto?'（定位）':''}</div>`:''}</div>${own&&id!==uid?`<button class="ghost kick" data-kick="${esc(id)}" aria-label="移除 ${esc(m.name)}">移除</button>`:''}</li>`}).join('');
+ const bl=Object.entries(gbanned);
+ const admin=own?`<details class="wbox adm"${admOpen?' open':''}><summary>管理團體（只有建立者看得到）</summary>
+   <div class="f"><input id="gRename" maxlength="30" value="${esc(gname)}" aria-label="團體名稱"><button class="ghost" id="gRenameBtn">改團體名稱</button></div>
+   <p class="sub">被「移除」的成員會一併封鎖，不能再用邀請連結加入。</p>
+   ${bl.length?`<ul class="ban">${bl.map(([id,n])=>`<li><span>${esc(n)}</span><button class="ghost" data-unban="${esc(id)}">解除封鎖</button></li>`).join('')}</ul>`:''}
+   <div class="f"><button class="ghost danger" id="gDelete">刪除整個團體</button></div>
+  </details>`:'';
  el.innerHTML=`<h3>${esc(gname)}</h3>${err}
   <div class="f"><input id="gLink" readonly value="${esc(PUBLIC_URL+'?g='+gid)}" aria-label="邀請連結"><button class="ghost" id="gCopy">複製邀請連結</button></div>
   <ul class="mem">${list}</ul>
   <details class="wbox"${w&&w.stage?' open':''}><summary>演出當天：我在哪</summary>
    ${stages.length?`<div class="f"><select id="wStage" aria-label="選擇舞台"><option value="">選擇舞台</option>${stages.map(s=>`<option${w&&w.stage===s?' selected':''}>${esc(s)}</option>`).join('')}</select><button class="ghost" id="wSet">更新我在這</button></div>`:'<p>官方時程表公布後，這裡可以選舞台；現在可以先按「用示意時程表試玩」看看。</p>'}
    <div class="f"><button class="ghost" id="wGeo">用定位判斷舞台</button><button class="ghost" id="wWatch" aria-pressed="${watchId!=null}">${watchId!=null?'停止自動更新位置':'頁面開著時自動更新位置'}</button><button class="ghost" id="wClear">清除我的位置</button></div>
-  </details>
+  </details>${admin}
   <div class="f"><input id="myNick" maxlength="20" value="${esc(me.name||nick)}" aria-label="我的暱稱"><button class="ghost" id="nickSave">改暱稱</button><button class="ghost" id="gLeave">退出這個團體</button></div>
   ${switcher}<p class="sub"><button class="ghost" id="gNewBtn">另外建立新團體</button></p>`;
 }
@@ -454,9 +489,16 @@ document.getElementById('grp').addEventListener('submit',async e=>{e.preventDefa
  try{if(t.id==='gNew'){const n=t.querySelector('#gName').value.trim().slice(0,30),k=t.querySelector('#gNick').value.trim().slice(0,20);if(!n||!k)return;await createGroup(n,k)}
   if(t.id==='gJoin'){const k=t.querySelector('#jNick').value.trim().slice(0,20);if(!k)return;await joinGroup(k)}}
  catch(err){gErr='操作失敗，請稍後再試。';renderGroup()}});
+document.getElementById('grp').addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('adm'))admOpen=e.target.open},true);
 document.getElementById('grp').addEventListener('change',e=>{if(e.target.id==='gSwitch')openGroup(e.target.value)});
-document.getElementById('grp').addEventListener('click',async e=>{const id=e.target.id;if(!id)return;
+document.getElementById('grp').addEventListener('click',async e=>{const id=e.target.id,ds=e.target.dataset||{};
+ if(ds.kick){const b=e.target;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='確認移除';return}
+  try{b.disabled=true;await kickMember(ds.kick)}catch(err){gErr='移除失敗，請稍後再試。';renderGroup()}return}
+ if(ds.unban){try{await unban(ds.unban)}catch(err){gErr='解除封鎖失敗，請稍後再試。';renderGroup()}return}
+ if(!id)return;
  try{
+ if(id==='gRenameBtn'){const n=document.getElementById('gRename').value.trim().slice(0,30);if(n&&n!==gname)await renameGroup(n)}
+ if(id==='gDelete'){if(e.target.dataset.c!=='1'){e.target.dataset.c='1';e.target.textContent='確定刪除？所有成員資料都會消失，再按一次';return}e.target.disabled=true;await deleteGroup()}
  if(id==='gCopy'){const v=document.getElementById('gLink').value;try{await navigator.clipboard.writeText(v);gErr='';e.target.textContent='已複製！'}catch(err){document.getElementById('gLink').select()}}
  if(id==='wSet'){const s=document.getElementById('wStage').value;if(s)await setWhere({stage:s,artist:nowPlaying(s)||'',auto:false})}
  if(id==='wClear')await setWhere(null);
@@ -464,7 +506,7 @@ document.getElementById('grp').addEventListener('click',async e=>{const id=e.tar
  if(id==='wWatch'){if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null;renderGroup()}else{locate(false);renderGroup()}}
  if(id==='nickSave'){const k=document.getElementById('myNick').value.trim().slice(0,20);if(k){nick=k;sv(NKEY,k);await F.updateDoc(mref(gid,uid),{name:k,updatedAt:F.serverTimestamp()})}}
  if(id==='gLeave'){if(e.target.dataset.c!=='1'){e.target.dataset.c='1';e.target.textContent='再按一次確認退出';return}await leaveGroup()}
- if(id==='gNewBtn'){if(unsub){unsub();unsub=null}gid=null;members={};joined=false;mode='me';setUrl();renderAll()}
+ if(id==='gNewBtn'){stopSubs();gid=null;gowner='';gbanned={};members={};joined=false;mode='me';setUrl();renderAll()}
  }catch(err){gErr='操作失敗，請稍後再試。';renderGroup()}});
 document.querySelectorAll('.chip[data-m]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;renderPlan();renderGroup()}));
 document.getElementById('grpOnly').addEventListener('click',e=>{grpOnly=!grpOnly;e.currentTarget.setAttribute('aria-pressed',grpOnly);render()});

@@ -63,3 +63,16 @@ firebase emulators:start --only auth,firestore --project demo-emerge
 python3 -m http.server 5173
 ```
 本機測試時，在 `config.js` 加上 `window.FIREBASE_EMULATOR = true;` 就會連到模擬器。
+
+## 團體管理（建立者）
+
+建立團體的人在團體區塊會看到「管理團體」：
+
+- **移除成員**：按成員旁的「移除」再按一次確認。被移除的人同時被封鎖，不能再用邀請連結加入；可在管理區「解除封鎖」。
+- **改團體名稱**
+- **刪除整個團體**：所有成員資料一併刪除，其他成員頁面會顯示團體已被刪除。
+
+建立者身分綁在建立時那支手機／瀏覽器的匿名帳號上；清除瀏覽器資料或換裝置就會失去管理權。
+
+> 更新 `firestore.rules` 後，記得到 Firebase 主控台 Firestore「規則」分頁重新貼上並「發布」，GitHub 推送不會自動更新規則。
+

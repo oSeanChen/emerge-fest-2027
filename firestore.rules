@@ -4,6 +4,7 @@ rules_version = '2';
 // - 必須先匿名登入（網頁會自動處理，使用者看不到登入畫面）
 // - 不能列出所有團體，只能用邀請連結裡的團體代碼讀取
 // - 每個人只能新增／修改／刪除自己的成員資料
+// - 建立者可以改團體名稱、移除成員（同時封鎖，不能再用連結加入）、解除封鎖、刪除整個團體
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -21,13 +22,16 @@ service cloud.firestore {
 
       allow update: if request.auth != null
         && request.auth.uid == resource.data.owner
-        && request.resource.data.keys().hasOnly(['name', 'owner', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['name', 'owner', 'createdAt', 'banned'])
         && request.resource.data.owner == resource.data.owner
+        && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 1
-        && request.resource.data.name.size() <= 30;
+        && request.resource.data.name.size() <= 30
+        && (!('banned' in request.resource.data)
+            || (request.resource.data.banned is map && request.resource.data.banned.size() <= 200));
 
-      allow delete: if false;
+      allow delete: if request.auth != null && request.auth.uid == resource.data.owner;
 
       match /members/{uid} {
         allow read: if request.auth != null
@@ -36,10 +40,23 @@ service cloud.firestore {
         allow create, update: if request.auth != null
           && request.auth.uid == uid
           && exists(/databases/$(database)/documents/groups/$(gid))
+          && notBanned(gid)
           && validMember(request.resource.data);
 
-        allow delete: if request.auth != null && request.auth.uid == uid;
+        // 自己退出，或建立者移除成員
+        allow delete: if request.auth != null
+          && (request.auth.uid == uid || isOwner(gid));
       }
+    }
+
+    function groupDoc(gid) {
+      return get(/databases/$(database)/documents/groups/$(gid)).data;
+    }
+    function isOwner(gid) {
+      return groupDoc(gid).owner == request.auth.uid;
+    }
+    function notBanned(gid) {
+      return !(request.auth.uid in groupDoc(gid).get('banned', {}));
     }
   }
 
