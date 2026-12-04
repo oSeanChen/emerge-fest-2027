@@ -142,6 +142,14 @@ body.hasbar{padding-bottom:84px}.mybar{position:fixed;left:50%;bottom:max(14px,e
 .own{display:inline-block;font-size:12px;font-weight:900;background:var(--ink);color:var(--bg);border-radius:999px;padding:1px 8px;vertical-align:2px}
 .ban{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}.ban li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:10px;padding:6px 10px}
 .ghost.danger{border-color:var(--mag);color:var(--mag)}
+.a .meta{font-size:14px;font-weight:700;color:var(--soft);align-self:center}
+.tier.top .a .meta{color:#4d5e55}
+.gmr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1.5px dashed color-mix(in srgb,currentColor 30%,transparent);padding-top:8px;margin-top:2px}
+.avs{display:flex;gap:4px;flex-wrap:wrap}
+.av.sm{width:28px;height:28px;font-size:13px;position:relative;flex:none}
+.av.sm em{position:absolute;right:-5px;top:-6px;width:16px;height:16px;border-radius:50%;background:#fff;color:#d9146f;border:1.5px solid #d9146f;font:900 10px/13px sans-serif;text-align:center;font-style:normal}
+.gmt{font-size:14px;font-weight:700;line-height:1.5}.gmt i{font-style:normal;opacity:.6}.gmt .mu{color:var(--mag);font-weight:900}
+.tier.top .gmt .mu{color:#b0105a}
 .mem .wh{color:var(--green);font-weight:700;font-size:14px}
 .t.gm{background:light-dark(#efe7fb,#3a2a63);color:var(--purple);border-color:transparent;white-space:normal}
 .modebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.modebar label{font-weight:700;font-size:14px;color:var(--soft)}
@@ -270,7 +278,7 @@ const list=document.getElementById('list'),empty=document.getElementById('empty'
 let view='tier',gf='ALL';
 const spLine=a=>{const s=SP[a[0]];if(!s)return `<p class="spn">Spotify 上找不到</p>`;
  return `<a class="sp" href="https://open.spotify.com/artist/${esc(s[0])}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>每月 <b>${fmt(s[1])}</b> 名聽眾${s[2]?'（配對待確認）':''}</a>`};
-const tags=a=>{const [g,u]=gOf(a);return `<span class="t ${a[1]}">${NAT[a[1]]}</span>${g?`<span class="t g g-${g}">${GN[g]}${u?'？':''}</span>`:''}<span class="t w${a[3]===6?' nw':''}">${a[3]===6?'NEW・':''}第${a[3]}波</span>`};
+const tags=a=>{const [g,u]=gOf(a);return `<span class="meta">${[NAT[a[1]],g?GN[g]+(u?'？':''):'','第'+a[3]+'波'].filter(Boolean).join(' · ')}</span>${a[3]===6?'<span class="t nw">NEW</span>':''}`};
 
 // ===== 想看清單、分享、行程規劃 =====
 // 官方時程表：公布後填入。格式 {stages:[舞台名...], walk:{'舞台A|舞台B':分鐘}, slots:[[藝人名(同 A), 日(1|2), 'HH:MM', 'HH:MM', 舞台名]]}
@@ -359,11 +367,18 @@ const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){retu
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let admOpen=false,fb=null,uid=null,gid=null,gname='',gowner='',gbanned={},gunsub=null,members={},unsub=null,grpOnly=false,mode='me',gErr='',joined=false,watchId=null,lastAutoAt=0;
 let myGroups=ld(GKEY,[]),nick=ld(NKEY,'');
-const COLORS=['#d9146f','#4a2a8f','#0f8f5b','#2f7fa3','#c2410c','#9a6a00','#0e7490','#b0105a'];
-const colorOf=id=>{let x=0;for(const c of id)x=(x*31+c.charCodeAt(0))>>>0;return COLORS[x%COLORS.length]};
+const COLORS=['#4a2a8f','#0f8f5b','#c2410c','#1d6fa5','#8a6a00','#c2569a','#0e7490','#475569'];
+const colorOf=id=>{const ids=Object.keys(members).sort(),i=ids.indexOf(id);if(i>=0)return COLORS[i%COLORS.length];let x=0;for(const c of id)x=(x*31+c.charCodeAt(0))>>>0;return COLORS[x%COLORS.length]};
 const others=()=>Object.entries(members);
 const wantBy=k=>others().filter(([id,m])=>m.picks&&m.picks[k]).sort((x,y)=>(x[0]===uid?-1:y[0]===uid?1:0)).map(([id,m])=>id===uid?'我':m.name);
-const gmTag=a=>{if(!gid)return '';const w=wantBy(code(a[0]));return w.length?`<span class="t gm">${esc(w.join('、'))} 想看</span>`:''};
+const gmTag=()=>'';
+const gmRow=a=>{if(!gid)return '';const k=code(a[0]);
+ const ws=others().filter(([,m])=>m.picks&&m.picks[k]).map(([id,m])=>({id,n:id===uid?'我':String(m.name||'?'),v:m.picks[k]}))
+  .sort((x,y)=>(x.id===uid?-1:y.id===uid?1:0)||(y.v-x.v));
+ if(!ws.length)return '';
+ const must=ws.filter(w=>w.v===2).map(w=>w.n),want=ws.filter(w=>w.v!==2).map(w=>w.n);
+ const txt=[must.length?`<b class="mu">${esc(must.join('、'))} 必看</b>`:'',want.length?`<span>${esc(want.join('、'))} 想看</span>`:''].filter(Boolean).join('<i> · </i>');
+ return `<div class="gmr" aria-label="團體：${esc([must.length?must.join('、')+' 必看':'',want.length?want.join('、')+' 想看':''].filter(Boolean).join('，'))}"><span class="avs" aria-hidden="true">${ws.map(w=>`<span class="av sm" style="background:${colorOf(w.id)}">${esc(w.n.slice(0,1))}${w.v===2?'<em>★</em>':''}</span>`).join('')}</span><span class="gmt">${txt}</span></div>`};
 function pmap(){
  if(mode==='me'||!gid)return picks;
  const o={},ms=others().map(([,m])=>m.picks||{}),need=mode==='half'?Math.ceil(ms.length/2):1;
@@ -516,13 +531,13 @@ function render(){
  let total=0;
  if(view==='rank'){
   const xs=A.filter(pick).sort((x,y)=>lis(y)-lis(x));total=xs.length;
-  list.innerHTML=xs.length?`<section class="tier"><h2>依 Spotify 每月聽眾排行</h2><p class="sub">長條是相對於第一名的比例；數字是 2026/12/4 從 Spotify 網頁版抓的</p><ol class="rank">${xs.map((a,i)=>{const n=lis(a);return `<li><span class="no">${i+1}</span><div class="rb"><div class="rh"><h3>${esc(a[0])}</h3><div class="tags">${tags(a)}${frTag(a)}${gmTag(a)}</div>${pkBtn(a)}</div><div class="bar2"><i style="width:${n>0?Math.max(.6,n/max*100):0}%"></i></div>${spLine(a)}</div></li>`}).join('')}</ol></section>`:'';
+  list.innerHTML=xs.length?`<section class="tier"><h2>依 Spotify 每月聽眾排行</h2><p class="sub">長條是相對於第一名的比例；數字是 2026/12/4 從 Spotify 網頁版抓的</p><ol class="rank">${xs.map((a,i)=>{const n=lis(a);return `<li><span class="no">${i+1}</span><div class="rb"><div class="rh"><h3>${esc(a[0])}</h3><div class="tags">${tags(a)}${frTag(a)}${gmTag(a)}</div>${pkBtn(a)}</div><div class="bar2"><i style="width:${n>0?Math.max(.6,n/max*100):0}%"></i></div>${spLine(a)}${gmRow(a)}</div></li>`}).join('')}</ol></section>`:'';
  }else{
   list.innerHTML=tiers.map(t=>{
    const xs=A.filter(a=>tierOf(a)===t.id&&pick(a)).sort((x,y)=>lis(y)-lis(x));
    total+=xs.length;
    if(!xs.length)return '';
-   return `<section class="tier ${t.id}"><h2>${esc(t.name)}（${xs.length}）</h2><p class="sub">${esc(t.sub)}</p><div class="grid">${xs.map(a=>`<article class="a"><h3>${esc(a[0])}</h3><div class="tags">${tags(a)}${frTag(a)}${gmTag(a)}</div>${gOf(a)[2]?`<p class="sub2">${esc(gOf(a)[2])}</p>`:''}${a[4]?`<p>${esc(a[4])}</p>`:''}${spLine(a)}${pkBtn(a)}</article>`).join('')}</div></section>`;
+   return `<section class="tier ${t.id}"><h2>${esc(t.name)}（${xs.length}）</h2><p class="sub">${esc(t.sub)}</p><div class="grid">${xs.map(a=>`<article class="a"><h3>${esc(a[0])}</h3><div class="tags">${tags(a)}${frTag(a)}${gmTag(a)}</div>${gOf(a)[2]?`<p class="sub2">${esc(gOf(a)[2])}</p>`:''}${a[4]?`<p>${esc(a[4])}</p>`:''}${spLine(a)}${gmRow(a)}${pkBtn(a)}</article>`).join('')}</div></section>`;
   }).join('');
  }
  empty.style.display=total?'none':'block';
