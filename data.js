@@ -1,7 +1,7 @@
 // 浮現祭 2027 陣容資料（每週更新只需要改這個檔案）
 // 注意：A 裡的藝人名稱不要改動，使用者的清單是用名稱算出的代碼辨識藝人。
 (function(){
-const UPDATED='2026/12/4';
+const UPDATED='2026/12/9';
 // A：[名稱, 國籍代碼, 類型('idol'＝偶像), 第幾波, 簡介]
 const A=[
  ['拍謝少年 Sorry Youth','TW','top',6,'台語搖滾代表團，金曲常勝軍'],
@@ -42,6 +42,13 @@ const A=[
  ['A_Root 同根生','TW','new',4,''],
  ['PompadollS','JP','new',4,''],
  ['Blue Mash','JP','new',4,''],
+ ['GX 鼓鼓呂思緯 蕭秉治 x Tilly Birds','TH','top',7,'GX（鼓鼓＋蕭秉治）與泰國破億神曲樂團 Tilly Birds 合體，合作單曲〈All I Need Is Your Love〉'],
+ ['公館青少年','TW','mid',7,'青春抒情獨立樂團，代表作〈終於可以說晚安〉'],
+ ['JOYCE就以斯','TW','mid',7,'甜系流行／R&B 創作女聲，代表作〈你說話的聲音好細〉'],
+ ['震樂堂','TW','new',7,'北管、陣頭廟會音樂融合饒舌與搖滾，畫神將臉譜上台，曾登捷克 Colours of Ostrava'],
+ ['秋波愛麗','TW','new',7,'建成公園起家的四人搖滾樂團，2024 年發行首張 EP《愛麗》'],
+ ['RIKI feat. 小尾巴','TW','new',7,'台式迪斯可樂團 RIKI，攜迷因音樂 YouTuber 小尾巴同台'],
+ ['TRACK15','JP','new',7,'日本青春流行搖滾樂團，代表作〈夏色日記〉'],
  ...['yosugala (Band Set)','Quubi with 九尾Band','衛星とカラテア','HIBANA'].map(n=>[n,'JP','idol',5,'']),
  ['AKIRA KURØ','TH','idol',5,''],
  ['Maru Z','HK','idol',5,''],
@@ -66,7 +73,10 @@ const SP={
  'AKIRA KURØ':['0cOYHUFa2s7VRfOaPntwBR',238],'Maru Z':['56yW41HbRhGxGb3RGIFVsa',101],'Ruka Banana':['6Bzb5Bl73sv4RiTF6dMQGi',198],
  'Pure makeR':['0XrlESmCbYn81Opfx0wFP4',62],'月宵◇クレシェンテ':['6QX3ZJDqpvk7xBmqGxN1PP',19],'木苺FRUCTOSE':['40WoonwozLzj9wWRvFTTRP',256],
  'Primulav':['5oWu18ReqZ0qaAmRbMIbVp',104],'THEΔRAREz':['6KLbj79t0R5tlCtNWCyf39',291],'天国地獄':['3g5NRPAL7jGTAXOGFw0THM',166],
- '幻獣':['0UJhbGSjibyegyfK9FB0fZ',92],'Happy Holiday!!':['5twfaBad19jdQftaj9mkCi',75],'Immerse':['2RfbkDWPcCNF8cLCo5wsKC',63]
+ '幻獣':['0UJhbGSjibyegyfK9FB0fZ',92],'Happy Holiday!!':['5twfaBad19jdQftaj9mkCi',75],'Immerse':['2RfbkDWPcCNF8cLCo5wsKC',63],
+ 'GX 鼓鼓呂思緯 蕭秉治 x Tilly Birds':['4esoPgrgPKbWa6gwU8EGmH',1600000,true],'公館青少年':['70tzNPv1y3Ft17QI4KLdSp',217200],'JOYCE就以斯':['2rnMTHqTdSXZ9h9drhPanv',231100],
+ '震樂堂':['7JdvpeT6SiyVpfQDp9QmBi',3000],'秋波愛麗':['6p1vdG8rS3mMuGb0G62yWV',660,true],'RIKI feat. 小尾巴':['03sz3uNFikpSX6YtwtXz1z',16800],
+ 'TRACK15':['2yBeBpGsS9sgRa4rlJldIT',96900]
 };
 // GE：樂風 [大類, 細分曲風, 不確定?]
 const GE={
@@ -83,7 +93,10 @@ const GE={
  '莉莉周她說 Lily Chou-Chou Lied':['electro','冷調電子'],'FCO.':['electro','Dream Pop／迷幻搖滾'],
  'luv':['groove','Neo Soul／R&B'],'Ochunism':['groove','Funk／Soul／Hip-Hop'],'P!SCO':['groove','跳舞搖滾'],
  '血肉果汁機 Flesh Juicer':['metal','重金屬'],'異族亡魂 Alien Avenge':['metal','旋律死亡金屬'],'薄暮 EVENFALL':['metal','Metalcore'],
- 'A_Root 同根生':['folk','民俗／電子／另類搖滾融合']
+ 'A_Root 同根生':['folk','民俗／電子／另類搖滾融合'],
+ 'GX 鼓鼓呂思緯 蕭秉治 x Tilly Birds':['rock','泰式流行搖滾 × 華語嘻哈流行',true],'公館青少年':['indie','青春獨立流行／搖滾'],'JOYCE就以斯':['groove','R&B／甜系流行',true],
+ '震樂堂':['folk','北管廟會音樂 × 饒舌／搖滾／電子'],'秋波愛麗':['rock','獨立搖滾',true],'RIKI feat. 小尾巴':['groove','台式迪斯可／復古電子流行'],
+ 'TRACK15':['rock','青春流行搖滾']
 };
 // TT：官方時程表，公布前為 null。
 // 格式 {stages:['舞台名',...], walk:{'舞台A|舞台B':步行分鐘}, slots:[['藝人名',日(1|2),'HH:MM','HH:MM','舞台名'],...]}
