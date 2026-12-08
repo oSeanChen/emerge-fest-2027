@@ -186,7 +186,7 @@ footer a{color:var(--ink)}
     <div class="meta"><span>📅 2027/2/20（六）– 2/21（日）</span><span>📍 台中清水鰲峰山運動公園</span><span>🎟 雙日預售 NT$3,333｜單日 NT$1,999（早鳥已售完）</span></div>
     <nav class="olinks" aria-label="官方連結"><a class="ol buy" href="https://kktix.link/ed2e57e1" target="_blank" rel="noopener">購票 KKTIX</a><a class="ol buy" href="https://s.klook.com/D1ZovNedyo" target="_blank" rel="noopener">購票 Klook</a><a class="ol" href="https://www.emerge.com.tw/?_activity_detail_0.RXAc&amp;nId=241" target="_blank" rel="noopener">官方活動頁</a><a class="ol" href="https://www.facebook.com/emergemusicfest/" target="_blank" rel="noopener">Facebook</a><a class="ol" href="https://www.instagram.com/emerge_fest/" target="_blank" rel="noopener">Instagram</a><a class="ol" href="https://linktr.ee/emergefest" target="_blank" rel="noopener">所有官方連結</a></nav>
     <div class="flags" id="flags"></div>
-    <div class="note">整理時間：2026/12/4，已公布到第六波（12/1）。名單和國籍以浮現祭官方 Facebook 為準；官方名單沒標國籍的幾組暫列台灣。分級依 Spotify 每月聽眾（2026/12/4 抓取）自動計算，點綠點可以直接開藝人頁面。樂風依網路上的樂團介紹與報導整理，卡片上有細分曲風；標「？」的是查不到可靠資料、暫時分類的。串流數字不等於現場人氣：像血肉果汁機、拍謝少年的歌迷有很多在 KKBOX 和現場，在這裡會被低估。</div>
+    <div class="note">整理時間：<span id="upd">2026/12/9</span>，已公布到<span id="wv">第七波</span>。名單和國籍以浮現祭官方 Facebook 為準；官方名單沒標國籍的幾組暫列台灣。分級依 Spotify 每月聽眾（<span class="upd">2026/12/9</span> 抓取）自動計算，點綠點可以直接開藝人頁面。樂風依網路上的樂團介紹與報導整理，卡片上有細分曲風；標「？」的是查不到可靠資料、暫時分類的。串流數字不等於現場人氣：像血肉果汁機、拍謝少年的歌迷有很多在 KKBOX 和現場，在這裡會被低估。</div>
   </div>
 </header>
 
@@ -257,6 +257,9 @@ const tiers=[
  {id:'small',name:'小眾／新面孔',sub:'每月聽眾 1 萬以下，或 Spotify 上找不到。偶像團體多半在這區，主要靠現場和社群，不太經營串流'}
 ];
 const {A,SP,GE,TT,STAGE_GEO,UPDATED}=window.DATA;
+// 最新一波＝A 裡最大的波次，NEW 標籤與說明文字自動跟著 data.js 更新
+const LATEST=Math.max(...A.map(a=>a[3]));
+{const cn='零一二三四五六七八九十';const w=LATEST<=10?cn[LATEST]:LATEST<20?'十'+cn[LATEST-10]:String(LATEST);const e=document.getElementById('wv');if(e)e.textContent='第'+w+'波';document.querySelectorAll('#upd,.upd').forEach(x=>x.textContent=UPDATED)}
 // Spotify：[藝人 ID, 每月聽眾]，2026/12/4 從 Spotify 網頁版抓取；null＝找不到；第三個值 true＝配對待確認
 
 const fmt=n=>n>=10000?(n/10000).toFixed(n>=100000?0:1).replace(/\.0$/,'')+' 萬':n.toLocaleString('en-US');
@@ -278,7 +281,7 @@ const list=document.getElementById('list'),empty=document.getElementById('empty'
 let view='tier',gf='ALL';
 const spLine=a=>{const s=SP[a[0]];if(!s)return `<p class="spn">Spotify 上找不到</p>`;
  return `<a class="sp" href="https://open.spotify.com/artist/${esc(s[0])}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>每月 <b>${fmt(s[1])}</b> 名聽眾${s[2]?'（配對待確認）':''}</a>`};
-const tags=a=>{const [g,u]=gOf(a);return `<span class="meta">${[NAT[a[1]],g?GN[g]+(u?'？':''):'','第'+a[3]+'波'].filter(Boolean).join(' · ')}</span>${a[3]===6?'<span class="t nw">NEW</span>':''}`};
+const tags=a=>{const [g,u]=gOf(a);return `<span class="meta">${[NAT[a[1]],g?GN[g]+(u?'？':''):'','第'+a[3]+'波'].filter(Boolean).join(' · ')}</span>${a[3]===LATEST?'<span class="t nw">NEW</span>':''}`};
 
 // ===== 想看清單、分享、行程規劃 =====
 // 官方時程表：公布後填入。格式 {stages:[舞台名...], walk:{'舞台A|舞台B':分鐘}, slots:[[藝人名(同 A), 日(1|2), 'HH:MM', 'HH:MM', 舞台名]]}
@@ -531,7 +534,7 @@ function render(){
  let total=0;
  if(view==='rank'){
   const xs=A.filter(pick).sort((x,y)=>lis(y)-lis(x));total=xs.length;
-  list.innerHTML=xs.length?`<section class="tier"><h2>依 Spotify 每月聽眾排行</h2><p class="sub">長條是相對於第一名的比例；數字是 2026/12/4 從 Spotify 網頁版抓的</p><ol class="rank">${xs.map((a,i)=>{const n=lis(a);return `<li><span class="no">${i+1}</span><div class="rb"><div class="rh"><h3>${esc(a[0])}</h3><div class="tags">${tags(a)}${frTag(a)}${gmTag(a)}</div>${pkBtn(a)}</div><div class="bar2"><i style="width:${n>0?Math.max(.6,n/max*100):0}%"></i></div>${spLine(a)}${gmRow(a)}</div></li>`}).join('')}</ol></section>`:'';
+  list.innerHTML=xs.length?`<section class="tier"><h2>依 Spotify 每月聽眾排行</h2><p class="sub">長條是相對於第一名的比例；數字是 ${UPDATED} 從 Spotify 網頁版抓的</p><ol class="rank">${xs.map((a,i)=>{const n=lis(a);return `<li><span class="no">${i+1}</span><div class="rb"><div class="rh"><h3>${esc(a[0])}</h3><div class="tags">${tags(a)}${frTag(a)}${gmTag(a)}</div>${pkBtn(a)}</div><div class="bar2"><i style="width:${n>0?Math.max(.6,n/max*100):0}%"></i></div>${spLine(a)}${gmRow(a)}</div></li>`}).join('')}</ol></section>`:'';
  }else{
   list.innerHTML=tiers.map(t=>{
    const xs=A.filter(a=>tierOf(a)===t.id&&pick(a)).sort((x,y)=>lis(y)-lis(x));
