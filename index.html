@@ -563,21 +563,25 @@ document.querySelectorAll('.chip[data-g]').forEach(b=>b.addEventListener('click'
 }));
 list.addEventListener('click',e=>{const b=e.target.closest('.pk');if(!b)return;const k=b.dataset.k;const v=((picks[k]||0)+1)%3;if(v)picks[k]=v;else delete picks[k];refresh();
  const nb=list.querySelector(`.pk[data-k="${k}"]`);if(nb)nb.focus()});
-// Spotify 連結：手機有裝 App 就直接開 App，沒裝則開網頁版；電腦與 Android 內建瀏覽器（LINE、IG 等）維持網頁連結
+// Spotify 連結：手機與電腦都先嘗試開 App，沒裝則提供網頁版；Android 內建瀏覽器（LINE、IG 等）維持網頁連結
 const UA=navigator.userAgent,isAndroid=/Android/i.test(UA),isIOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
 const isAndroidWebView=isAndroid&&/; wv\)|\bLine\/|FBAN|FBAV|Instagram/i.test(UA);
 let spTip=null,spTimer=0;
 const hideSpTip=()=>{clearTimeout(spTimer);if(spTip){spTip.remove();spTip=null}};
-// iOS 無法偵測是否有裝 App，跳轉後若仍停在本頁，就顯示網頁版連結（不自動跳轉，避免蓋掉系統的「要打開 Spotify 嗎」提示）
+// iOS 與電腦無法偵測是否有裝 App，跳轉後若仍停在本頁，就顯示網頁版連結（不自動跳轉，避免蓋掉系統的「要打開 Spotify 嗎」提示）
 const showSpTip=url=>{hideSpTip();spTip=document.createElement('div');spTip.setAttribute('role','status');
  spTip.style.cssText='position:fixed;left:16px;right:16px;bottom:84px;z-index:999;margin:auto;max-width:420px;padding:12px 16px;border-radius:12px;background:#222;color:#fff;font-size:15px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.3)';
  spTip.append('沒有跳到 Spotify App？');const l=document.createElement('a');l.href=url;l.target='_blank';l.rel='noopener';l.textContent='開網頁版';l.style.cssText='color:#5fe08d;font-weight:700;padding:8px';l.onclick=hideSpTip;
  spTip.append(l);document.body.append(spTip);spTimer=setTimeout(hideSpTip,8000)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hideSpTip()});
-list.addEventListener('click',e=>{const l=e.target.closest('a.sp');if(!l||!(isIOS||isAndroid)||isAndroidWebView)return;
+// 視窗失焦代表 App 或系統提示已開啟，取消等待中的提示（已顯示的不收，方便點選）
+window.addEventListener('blur',()=>{if(!spTip)clearTimeout(spTimer)});
+// Firefox 沒有對應 App 時直接跳轉可能離開本頁，改用隱藏 iframe
+const openScheme=u=>{if(!/Firefox\//.test(UA)){location.href=u;return}const f=document.createElement('iframe');f.hidden=true;f.src=u;document.body.append(f);setTimeout(()=>f.remove(),3000)};
+list.addEventListener('click',e=>{const l=e.target.closest('a.sp');if(!l||isAndroidWebView||e.ctrlKey||e.metaKey||e.shiftKey)return;
  const id=l.href.split('/artist/')[1];if(!id)return;e.preventDefault();
  if(isAndroid){location.href=`intent://open.spotify.com/artist/${id}#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url=${encodeURIComponent(l.href)};end`;return}
- hideSpTip();location.href='spotify:artist:'+id;spTimer=setTimeout(()=>{if(!document.hidden)showSpTip(l.href)},1800)});
+ hideSpTip();openScheme('spotify:artist:'+id);spTimer=setTimeout(()=>{if(!document.hidden)showSpTip(l.href)},1800)});
 document.getElementById('mineOnly').addEventListener('click',e=>{mine=!mine;e.currentTarget.setAttribute('aria-pressed',mine);render()});
 document.getElementById('mybar').addEventListener('click',()=>document.getElementById('plan').scrollIntoView({behavior:'smooth'}));
 document.getElementById('share').addEventListener('click',async()=>{
