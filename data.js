@@ -51,7 +51,8 @@ const A=[
  ['TRACK15','JP','new',7,'日本青春流行搖滾樂團，代表作〈夏色日記〉'],
  ['怕胖團 PAPUN BAND','TW','top',8,'熱血流行龐克樂團，代表作〈魚〉'],
  ['粗大Band','TW','mid',8,'2014 年台北成軍，受西洋龐克與滑板文化影響，2026 年登上大阪 RUSH BALL'],
- ['Suming 舒米恩・ana','TW','mid',8,'阿美族金曲歌手、阿米斯音樂節創辦人舒米恩，與 ana 同台'],
+ ['Suming 舒米恩','TW','mid',8,'阿美族金曲歌手、阿米斯音樂節創辦人'],
+ ['ana','TW','new',8,'客語創作歌手，自稱「晶晶體女孩」，首張專輯《Final Girl》入圍金曲獎最佳客語歌手與客語專輯'],
  ['KORLUX feat. 茗伃','TW','new',8,'代表作〈睡衣派對〉，與茗伃同台'],
  ['Rol3ert','JP','top',8,'2005 年生的創作歌手，以英語演唱為主，曾登 FUJI ROCK ’25'],
  ['クレイジーウォウウォ!!','JP','top',8,'2024 年成軍的四人樂團，〈トンツカタンタン〉在 TikTok 爆紅'],
@@ -84,7 +85,7 @@ const SP={
  'GX 鼓鼓呂思緯 蕭秉治 x Tilly Birds':['4esoPgrgPKbWa6gwU8EGmH',1595208,true],'公館青少年':['70tzNPv1y3Ft17QI4KLdSp',212778],'JOYCE就以斯':['2rnMTHqTdSXZ9h9drhPanv',230756],
  '震樂堂':['7JdvpeT6SiyVpfQDp9QmBi',2949],'秋波愛麗':['6p1vdG8rS3mMuGb0G62yWV',655,true],'RIKI feat. 小尾巴':['03sz3uNFikpSX6YtwtXz1z',16153],
  'TRACK15':['2yBeBpGsS9sgRa4rlJldIT',94806],
- '怕胖團 PAPUN BAND':['0jz8mea3EKbqvOxZY6skBz',250424],'粗大Band':['3Y5AMY2fQMtIcI0oquKJWi',50592],'Suming 舒米恩・ana':['3jV6Ro12GySf82kJiksE7D',13651],
+ '怕胖團 PAPUN BAND':['0jz8mea3EKbqvOxZY6skBz',250424],'粗大Band':['3Y5AMY2fQMtIcI0oquKJWi',50592],'Suming 舒米恩':['3jV6Ro12GySf82kJiksE7D',13651],'ana':['4FltjZrBvXgVkoN591o4jR',718],
  'KORLUX feat. 茗伃':['5nEEn89RjwjpTOrAJrU8PV',17,true],'Rol3ert':['3fJfvyieATQfDE47J42H2E',276441],'クレイジーウォウウォ!!':['7GSqiihDPb6AjoK8lh40fh',258259],
  'CORNBOI':['1OgywX1Q6OWOoGNmChavLi',261954]
 };
@@ -107,7 +108,7 @@ const GE={
  'GX 鼓鼓呂思緯 蕭秉治 x Tilly Birds':['rock','泰式流行搖滾 × 華語嘻哈流行',true],'公館青少年':['indie','青春獨立流行／搖滾'],'JOYCE就以斯':['groove','R&B／甜系流行',true],
  '震樂堂':['folk','北管廟會音樂 × 饒舌／搖滾／電子'],'秋波愛麗':['rock','獨立搖滾',true],'RIKI feat. 小尾巴':['groove','台式迪斯可／復古電子流行'],
  'TRACK15':['rock','青春流行搖滾'],
- '怕胖團 PAPUN BAND':['punk','流行龐克／熱血搖滾',true],'粗大Band':['punk','流行龐克'],'Suming 舒米恩・ana':['folk','阿美語民謠搖滾／電子'],
+ '怕胖團 PAPUN BAND':['punk','流行龐克／熱血搖滾',true],'粗大Band':['punk','流行龐克'],'Suming 舒米恩':['folk','阿美語民謠搖滾／電子'],'ana':['electro','客語舞曲龐克／合成器流行'],
  'Rol3ert':['indie','英語流行／獨立流行'],'クレイジーウォウウォ!!':['rock','流行搖滾／吉他搖滾'],'CORNBOI':['indie','泰式獨立流行']
 };
 // TT：官方時程表，公布前為 null。
