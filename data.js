@@ -111,8 +111,11 @@ const GE={
  '怕胖團 PAPUN BAND':['punk','流行龐克／熱血搖滾',true],'粗大Band':['punk','流行龐克'],'Suming 舒米恩':['folk','阿美語民謠搖滾／電子'],'ana':['electro','客語舞曲龐克／合成器流行'],
  'Rol3ert':['indie','英語流行／獨立流行'],'クレイジーウォウウォ!!':['rock','流行搖滾／吉他搖滾'],'CORNBOI':['indie','泰式獨立流行']
 };
-// IG：官方 Instagram 帳號（取自官方活動頁 lineup.html 每組卡片的連結）
+// IG：官方 Instagram 帳號（取自官方活動頁 lineup.html 每組卡片的連結）；合作演出可用陣列列出多個帳號
 const IG={
+ 'GX 鼓鼓呂思緯 蕭秉治 x Tilly Birds':['tillybirds','gboyswag_official','xiao_bingchih'],
+ 'RIKI feat. 小尾巴':['changriki','tiest0913'],
+ 'KORLUX feat. 茗伃':['korlux.official_omo','_mingfish.77'],
  '上山':'ott_officials',
  '天国地獄':'paradisehell.cmip',
  '幻獣':'genjuu0809',

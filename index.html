@@ -25,6 +25,9 @@ LAYOUT: 天際線海報首屏 → 篩選列 → 依聽眾分級卡片牆 → 備
 .play,.ig{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;font:700 13px "Noto Sans TC",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
 .play{border:0;background:#1db954;color:#0b2a17}.play:hover{filter:brightness(1.08)}.play[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .ig{border:2px solid var(--mag);color:var(--mag);background:transparent}.ig:hover{background:var(--mag);color:#fff}
+.igm{position:relative}.igm summary{list-style:none}.igm summary::-webkit-details-marker{display:none}
+.igl{position:absolute;z-index:4;left:0;bottom:calc(100% + 6px);display:flex;flex-direction:column;min-width:190px;padding:6px;background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.igl a{display:block;padding:9px 10px;border-radius:8px;color:var(--ink);font:700 14px "Noto Sans TC",sans-serif;text-decoration:none;white-space:nowrap}.igl a:hover,.igl a:focus-visible{background:var(--mag);color:#fff;outline:0}
 .tier.top .ig{border-color:#b0105a;color:#b0105a}.tier.top .ig:hover{background:#b0105a;color:#fff}.tier.top .play[aria-pressed=true]{background:#0f3f2c;color:#fff}
 .play:focus-visible,.ig:focus-visible,.dock button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
 .dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:10;width:min(480px,calc(100% - 32px));background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:8px 8px 4px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
@@ -307,7 +310,9 @@ const match=a=>f==='ALL'||(f==='OT'?!MAIN.includes(a[1]):a[1]===f);
 let f='ALL',q='';
 const list=document.getElementById('list'),empty=document.getElementById('empty');
 let view='tier',gf='ALL';
-const igLink=a=>IG[a[0]]?`<a class="ig" href="https://www.instagram.com/${esc(IG[a[0]])}/" target="_blank" rel="noopener" aria-label="${esc(a[0])} 的 Instagram（另開視窗）">IG</a>`:'';
+const igLink=a=>{const v=IG[a[0]];if(!v)return '';const hs=[].concat(v),u=h=>`https://www.instagram.com/${esc(h)}/`;
+ if(hs.length===1)return `<a class="ig" href="${u(hs[0])}" target="_blank" rel="noopener" aria-label="${esc(a[0])} 的 Instagram（另開視窗）">IG</a>`;
+ return `<details class="igm"><summary class="ig" aria-label="${esc(a[0])} 的 Instagram（${hs.length} 個帳號）">IG ${hs.length} ▾</summary><div class="igl">${hs.map(h=>`<a href="${u(h)}" target="_blank" rel="noopener">@${esc(h)}</a>`).join('')}</div></details>`};
 const spLine=a=>{const s=SP[a[0]];if(!s)return `<div class="spr"><p class="spn">Spotify 上找不到</p>${igLink(a)}</div>`;
  return `<div class="spr"><a class="sp" href="https://open.spotify.com/artist/${esc(s[0])}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>每月 <b>${fmt(s[1])}</b> 名聽眾${s[2]?'（配對待確認）':''}</a><span class="acts"><button class="play" type="button" data-sp="${esc(s[0])}" data-n="${esc(a[0])}" aria-label="試聽 ${esc(a[0])}">▶ 試聽</button>${igLink(a)}</span></div>`};
 const tags=a=>{const [g,u]=gOf(a);return `<span class="meta">${[NAT[a[1]],g?GN[g]+(u?'？':''):'','第'+a[3]+'波'].filter(Boolean).join(' · ')}</span>${a[3]===LATEST?'<span class="t nw">NEW</span>':''}`};
@@ -619,6 +624,9 @@ list.addEventListener('click',e=>{const l=e.target.closest('a.sp');if(!l||isAndr
   cur=b.dataset.sp;F.src='https://open.spotify.com/embed/artist/'+encodeURIComponent(cur)+'?utm_source=generator';N.textContent='▶ '+b.dataset.n;dock.hidden=false;document.body.classList.add('hasdock');mark()});
  document.getElementById('dockX').addEventListener('click',close);
  new MutationObserver(mark).observe(list,{childList:true})}
+// IG 多帳號選單：點外面或按 Esc 收起，一次只開一個
+document.addEventListener('click',e=>{document.querySelectorAll('details.igm[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.igm[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})});
 // 頁首三角旗擺動
 document.querySelectorAll('svg.tent path').forEach((p,i)=>{if(/^M\d+ 18L/.test(p.getAttribute('d')||'')){p.classList.add('flagp');p.style.animationDelay=(-(i*.37)%2.8)+'s'}});
 // 倒數計時（台灣時間 2027/2/20 開幕）
