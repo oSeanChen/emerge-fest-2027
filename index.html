@@ -17,7 +17,7 @@ LAYOUT: 天際線海報首屏 → 篩選列 → 依聽眾分級卡片牆 → 備
 :root{color-scheme:light dark;
 --bg:light-dark(#fbf5e3,#1d1236);--ink:light-dark(#0f3f2c,#fbf5e3);
 --green:light-dark(#0f8f5b,#2fcf8a);--purple:light-dark(#4a2a8f,#b79cff);--mag:light-dark(#d9146f,#ff5fa8);
---pink:#f3a8cc;--butter:#f6d98a;--sky:#a8d8ec;
+--orange:light-dark(#d9662f,#ff9a66);--pink:#f3a8cc;--butter:#f6d98a;--sky:#a8d8ec;
 --card:light-dark(#ffffff,#2a1c4b);--line:light-dark(#0f3f2c,#fbf5e3);--soft:light-dark(#4d5e55,#cfc3e6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -48,11 +48,11 @@ html{overflow-x:hidden}body{margin:0;max-width:100%;background:var(--bg);color:v
 .tier{margin-bottom:clamp(28px,4vw,48px)}
 .tier h2{font-size:clamp(24px,3.4vw,32px);font-weight:900;margin:0 0 4px;line-height:1.15;display:flex;align-items:center;gap:10px}
 .tier h2::before{content:"";width:22px;height:22px;flex:none;background:var(--mag);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
-.tier.top h2::before{background:var(--mag)}.tier.mid h2::before{background:var(--green)}.tier.grow h2::before{background:var(--mag)}.tier.small h2::before{background:var(--sky)}
+.tier.top h2::before{background:var(--mag)}.tier.mid h2::before{background:var(--green)}.tier.grow h2::before{background:var(--orange)}.tier.small h2::before{background:var(--sky)}
 .tier p.sub{margin:0 0 16px;color:var(--soft);font-weight:700;font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
 .a{background:var(--card);border:2px solid light-dark(#0f3f2c22,#fbf5e333);border-top:6px solid var(--sky);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
-.tier.mid .a{border-top-color:var(--green)}.tier.grow .a{border-top-color:var(--mag)}
+.tier.mid .a{border-top-color:var(--green)}.tier.grow .a{border-top-color:var(--orange)}
 .a h3{margin:0;font-size:19px;font-weight:900;line-height:1.25}
 .a .tags{display:flex;flex-wrap:wrap;gap:6px}
 .t{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
