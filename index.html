@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 浮現祭陣容整理</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#fefcf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1236" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=DM+Serif+Display&display=swap">
 <script>(function(){try{var t=localStorage.getItem('emerge27-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();</script>
@@ -95,16 +100,18 @@ details.note p{margin:10px 0 0}
 .shf{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.shf .pk{margin:0}
 body.noscroll{overflow:hidden}
 @media(max-width:600px){
- #list .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .grid .a{padding:12px 12px;gap:6px;border-top-width:5px}
- .grid .a .ah{flex-direction:column;gap:8px}.grid .a h3{font-size:16px}
- .grid .a .ah .pk{min-height:32px;padding:0 10px;font-size:12px}
- .grid .a .tags .meta{font-size:12px}.grid .a .sub2{font-size:12px}
- .grid .a .spr{gap:6px}.grid .a .spr .acts{margin-left:0}
- .grid .a .sp b{font-size:16px}.grid .a .spl{font-size:11px}
- .grid .a .play{min-height:30px;padding:0 10px;font-size:12px}
- .grid .a .t.nw{font-size:11px;padding:1px 7px}
+ /* 手機：單欄精簡列，國籍・波次・樂風併成一行 */
+ #list .grid{grid-template-columns:1fr;gap:10px}
+ .grid .a{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:6px;padding:12px 14px;border-top-width:5px}
+ .grid .a .ah{flex:1 1 100%}.grid .a h3{font-size:17px}
+ .grid .a .ah .pk{min-height:34px;padding:0 12px;font-size:13px}
+ .grid .a .tags{flex:none}.grid .a .tags .meta{font-size:13px}
+ .grid .a .sub2{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--soft)}
+ .grid .a .sub2::before{content:"· "}
+ .grid .a .spr{flex:1 1 100%;border-top:0;padding-top:2px!important}
+ .grid .a .gmr{flex:1 1 100%}
 }
+
 body.noscroll .dock{bottom:max(14px,env(safe-area-inset-bottom))}.sheet .spr .acts{margin-left:0;width:100%}
 body.hasdock .shbg{padding-bottom:236px}body.hasdock .sheet{max-height:calc(100dvh - 290px)}
 .dock{z-index:30}
