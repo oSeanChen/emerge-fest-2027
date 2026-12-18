@@ -130,7 +130,10 @@ html{overflow-x:hidden}body{margin:0;max-width:100%;background:var(--bg);color:v
 .hero h1 .lat{font-family:"DM Serif Display",serif;font-weight:400;color:var(--green)}
 .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700;font-size:17px}
 .meta span{white-space:nowrap}
-.flags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px;max-width:780px}
+.flags{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:22px;max-width:1000px}
+button.flag{border:0;font:inherit;text-align:left;cursor:pointer;transition:transform .15s,box-shadow .15s}button.flag:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.18)}button.flag:focus-visible{outline:3px solid var(--ink);outline-offset:2px}button.flag[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.flag.n-TW{background:var(--green)}.flag.n-JP{background:var(--mag)}.flag.n-KR{background:var(--purple)}.flag.n-TH{background:var(--orange)}.flag.n-HK{background:#2f7fa3}.flag.n-MY{background:light-dark(#0e7490,#67e8f9)}
+.chips{display:contents}
 .flag{color:#fff;border-radius:18px 18px 4px 4px;padding:12px 14px;position:relative;overflow:hidden}
 .flag::after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:repeating-linear-gradient(90deg,#fff6 0 8px,transparent 8px 16px)}
 .flag b{display:block;font:400 clamp(34px,5.4vw,50px)/1 "DM Serif Display",serif}
@@ -156,7 +159,7 @@ html{overflow-x:hidden}body{margin:0;max-width:100%;background:var(--bg);color:v
 .a h3{margin:0;font-size:19px;font-weight:900;line-height:1.25}
 .a .tags{display:flex;flex-wrap:wrap;gap:6px}
 .t{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
-.t.TW{color:var(--green)}.t.JP{color:var(--mag)}.t.KR{color:var(--purple)}.t.MY,.t.TH,.t.HK{color:light-dark(#2f7fa3,#8fd0ea)}.t.w{color:var(--soft)}.t.nw{background:var(--mag);color:#fff;border-color:var(--mag)}
+.t.TW{color:var(--green)}.t.JP{color:var(--mag)}.t.KR{color:var(--purple)}.t.MY{color:light-dark(#0e7490,#67e8f9)}.t.TH{color:var(--orange)}.t.HK{color:light-dark(#2f7fa3,#8fd0ea)}.t.w{color:var(--soft)}.t.nw{background:var(--mag);color:#fff;border-color:var(--mag)}
 .a p{margin:0;font-size:15px;color:var(--soft)}
 .tier.top .a{background:var(--butter);border-color:#e3bf5c;border-top-color:var(--mag);color:#0f3f2c}
 .tier.top .a p,.tier.top .sp,.tier.top .t.w{color:#0f3f2c}
@@ -266,7 +269,7 @@ footer{border-top:3px solid var(--green);font-size:14px;color:var(--soft)}
 footer a{color:var(--ink)}
 .copy{font:700 15px "Noto Sans TC",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--mag);color:#fff;cursor:pointer;margin-top:12px}
 @media (prefers-reduced-motion:no-preference){.bal{animation:fl 5s ease-in-out infinite alternate}.bal.b2{animation-delay:-2.5s}@keyframes fl{from{transform:translateY(-6px)}to{transform:translateY(6px)}}}
-@media(max-width:600px){.flags{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.flag{padding:10px}.bar{padding:8px 0}}
+@media(max-width:600px){.flags{gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}.flag{padding:10px}.bar{padding:8px 0}}
 </style>
 </head>
 <body>
@@ -295,14 +298,7 @@ footer a{color:var(--ink)}
   <div class="wrap">
     <div class="brow"><input id="q" type="search" placeholder="搜尋藝人…" aria-label="搜尋藝人"><button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="fpanel">篩選・排列<span class="fcount" id="fcount" hidden></span><span aria-hidden="true" class="car">▾</span></button><button class="fclr" id="fclr" type="button" hidden>清除</button></div>
     <div class="fpanel" id="fpanel" hidden>
-    <div class="row">
-    <label>國籍</label>
-    <button class="chip" data-f="ALL" aria-pressed="true">全部</button>
-    <button class="chip" data-f="TW" aria-pressed="false">台灣</button>
-    <button class="chip" data-f="JP" aria-pressed="false">日本</button>
-    <button class="chip" data-f="KR" aria-pressed="false">韓國</button>
-    <button class="chip" data-f="OT" aria-pressed="false">其他</button>
-    </div>
+    <div class="row"><label>國籍</label><span class="chips" id="natChips"></span></div>
     <div class="row">
     <label>排列</label>
     <button class="chip" data-v="tier" aria-pressed="true">依分級</button>
@@ -379,8 +375,11 @@ const NAT={TW:'台灣',JP:'日本',KR:'韓國',MY:'馬來西亞',TH:'泰國',HK:
 const MAIN=['TW','JP','KR'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cnt=k=>A.filter(a=>a[1]===k).length;
-document.getElementById('flags').innerHTML=[['tw','TW'],['jp','JP'],['kr','KR']].map(([c,k])=>`<div class="flag ${c}"><b>${cnt(k)}</b><small>${NAT[k]}（組）</small></div>`).join('')+`<div class="flag ot"><b>${A.filter(a=>!MAIN.includes(a[1])).length}</b><small>馬泰港（組）</small></div>`;
-const match=a=>f==='ALL'||(f==='OT'?!MAIN.includes(a[1]):a[1]===f);
+// 國籍依組數排序，各國分開顯示；點國籍卡片可直接篩選
+const NATS=[...new Set(A.map(a=>a[1]))].sort((x,y)=>cnt(y)-cnt(x));
+document.getElementById('flags').innerHTML=NATS.map(k=>`<button type="button" class="flag n-${k}" data-nat="${k}" aria-label="只看${NAT[k]||k}（${cnt(k)} 組）"><b>${cnt(k)}</b><small>${esc(NAT[k]||k)}</small></button>`).join('');
+document.getElementById('natChips').innerHTML=`<button class="chip" data-f="ALL" aria-pressed="true">全部</button>`+NATS.map(k=>`<button class="chip" data-f="${k}" aria-pressed="false">${esc(NAT[k]||k)}（${cnt(k)}）</button>`).join('');
+const match=a=>f==='ALL'||a[1]===f;
 let f='ALL',q='';
 const list=document.getElementById('list'),empty=document.getElementById('empty');
 let view='tier',gf='ALL';
@@ -653,8 +652,10 @@ function render(){
  }
  empty.style.display=total?'none':'block';
 }
+document.getElementById('flags').addEventListener('click',e=>{const fl=e.target.closest('.flag[data-nat]');if(!fl)return;const k=fl.dataset.nat;
+ const c=document.querySelector(`.chip[data-f="${f===k?'ALL':k}"]`);if(c)c.click();document.getElementById('list').scrollIntoView({behavior:'smooth',block:'start'})});
 document.querySelectorAll('.chip[data-f]').forEach(b=>b.addEventListener('click',()=>{
- f=b.dataset.f;document.querySelectorAll('.chip[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render();
+ f=b.dataset.f;document.querySelectorAll('.chip[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.flag[data-nat]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.nat===f));render();
 }));
 document.querySelectorAll('.chip[data-v]').forEach(b=>b.addEventListener('click',()=>{
  view=b.dataset.v;document.querySelectorAll('.chip[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));render();
