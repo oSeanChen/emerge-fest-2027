@@ -6,6 +6,7 @@
 <title>2027 浮現祭陣容整理</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=DM+Serif+Display&display=swap">
+<script>(function(){try{var t=localStorage.getItem('emerge27-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();</script>
 <style>
 /*
 VOICE: 熱鬧但整齊，像官方節目手冊的延伸
@@ -15,10 +16,13 @@ COLOUR and TYPE: 奶油米地、奶油黃第一線卡、墨綠選取、紫與桃
 LAYOUT: 天際線海報首屏 → 篩選列 → 依聽眾分級卡片牆 → 備註
 */
 :root{color-scheme:light dark;
---bg:light-dark(#fbf5e3,#1d1236);--ink:light-dark(#0f3f2c,#fbf5e3);
+--bg:light-dark(#fefcf0,#1d1236);--ink:light-dark(#0f3f2c,#fbf5e3);
 --green:light-dark(#0f8f5b,#2fcf8a);--purple:light-dark(#4a2a8f,#b79cff);--mag:light-dark(#d9146f,#ff5fa8);
 --orange:light-dark(#d9662f,#ff9a66);--pink:#f3a8cc;--butter:#f6d98a;--sky:#a8d8ec;
 --card:light-dark(#ffffff,#2a1c4b);--line:light-dark(#0f3f2c,#fbf5e3);--soft:light-dark(#4d5e55,#cfc3e6)}
+.hero{position:relative}
+.themebtn{position:absolute;top:12px;right:max(5vw,16px);z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 14px "Noto Sans TC",sans-serif;cursor:pointer}
+.themebtn:hover{background:var(--ink);color:var(--bg)}.themebtn:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:hidden}body{margin:0;max-width:100%;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
@@ -48,11 +52,11 @@ html{overflow-x:hidden}body{margin:0;max-width:100%;background:var(--bg);color:v
 .tier{margin-bottom:clamp(28px,4vw,48px)}
 .tier h2{font-size:clamp(24px,3.4vw,32px);font-weight:900;margin:0 0 4px;line-height:1.15;display:flex;align-items:center;gap:10px}
 .tier h2::before{content:"";width:22px;height:22px;flex:none;background:var(--mag);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
-.tier.top h2::before{background:var(--mag)}.tier.mid h2::before{background:var(--green)}.tier.grow h2::before{background:var(--orange)}.tier.small h2::before{background:var(--sky)}
+.tier.top h2::before{background:var(--mag)}.tier.up h2::before{background:var(--purple)}.tier.mid h2::before{background:var(--green)}.tier.grow h2::before{background:var(--orange)}.tier.small h2::before{background:var(--sky)}
 .tier p.sub{margin:0 0 16px;color:var(--soft);font-weight:700;font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
 .a{background:var(--card);border:2px solid light-dark(#0f3f2c22,#fbf5e333);border-top:6px solid var(--sky);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
-.tier.mid .a{border-top-color:var(--green)}.tier.grow .a{border-top-color:var(--orange)}
+.tier.up .a{border-top-color:var(--purple)}.tier.mid .a{border-top-color:var(--green)}.tier.grow .a{border-top-color:var(--orange)}
 .a h3{margin:0;font-size:19px;font-weight:900;line-height:1.25}
 .a .tags{display:flex;flex-wrap:wrap;gap:6px}
 .t{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
@@ -171,6 +175,7 @@ footer a{color:var(--ink)}
 </head>
 <body>
 <header class="band hero">
+  <button class="themebtn" id="themeBtn" type="button"></button>
   <div class="wrap">
     <svg class="tent" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <path d="M0 18Q600 34 1200 18" stroke="#0f3f2c" stroke-width="3" fill="none"/>
@@ -252,7 +257,8 @@ import * as F from "./firebase.js";
 // 分級依 Spotify 每月聽眾自動計算（門檻見 tierOf）
 const tiers=[
  {id:'top',name:'第一線',sub:'Spotify 每月聽眾 20 萬以上'},
- {id:'mid',name:'中堅',sub:'每月聽眾 5 萬～20 萬'},
+ {id:'up',name:'準一線',sub:'每月聽眾 10 萬～20 萬'},
+ {id:'mid',name:'中堅',sub:'每月聽眾 5 萬～10 萬'},
  {id:'grow',name:'成長中',sub:'每月聽眾 1 萬～5 萬'},
  {id:'small',name:'小眾／新面孔',sub:'每月聽眾 1 萬以下，或 Spotify 上找不到。偶像團體多半在這區，主要靠現場和社群，不太經營串流'}
 ];
@@ -262,9 +268,9 @@ const LATEST=Math.max(...A.map(a=>a[3]));
 {const cn='零一二三四五六七八九十';const w=LATEST<=10?cn[LATEST]:LATEST<20?'十'+cn[LATEST-10]:String(LATEST);const e=document.getElementById('wv');if(e)e.textContent='第'+w+'波';document.querySelectorAll('#upd,.upd').forEach(x=>x.textContent=UPDATED)}
 // Spotify：[藝人 ID, 每月聽眾]，2026/12/4 從 Spotify 網頁版抓取；null＝找不到；第三個值 true＝配對待確認
 
-const fmt=n=>n>=10000?(n/10000).toFixed(n>=100000?0:1).replace(/\.0$/,'')+' 萬':n.toLocaleString('en-US');
+const fmt=n=>n>=10000?(n/10000).toFixed(n>=1000000?0:1).replace(/\.0$/,'')+' 萬':n.toLocaleString('en-US');
 const lis=a=>SP[a[0]]?SP[a[0]][1]:-1;
-const tierOf=a=>{const n=lis(a);return n>=200000?'top':n>=50000?'mid':n>=10000?'grow':'small'};
+const tierOf=a=>{const n=lis(a);return n>=200000?'top':n>=100000?'up':n>=50000?'mid':n>=10000?'grow':'small'};
 
 // 樂風：依網路上的樂團介紹與報導整理（2026/12/4）。值＝[大類, 細分曲風, 是否較不確定]
 const GN={rock:'搖滾',punk:'龐克／Emo',post:'後搖／數學／瞪鞋',indie:'獨立流行',electro:'電子／迷幻',groove:'R&B／放克／舞曲',metal:'金屬',folk:'民謠／融合',idol:'偶像／動漫'};
@@ -582,6 +588,12 @@ list.addEventListener('click',e=>{const l=e.target.closest('a.sp');if(!l||isAndr
  const id=l.href.split('/artist/')[1];if(!id)return;e.preventDefault();
  if(isAndroid){location.href=`intent://open.spotify.com/artist/${id}#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url=${encodeURIComponent(l.href)};end`;return}
  hideSpTip();openScheme('spotify:artist:'+id);spTimer=setTimeout(()=>{if(!document.hidden)showSpTip(l.href)},1800)});
+// 淺色／深色切換：預設跟隨系統，按下後記住選擇
+{const btn=document.getElementById('themeBtn'),root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+ const cur=()=>root.dataset.theme||(mq.matches?'dark':'light');
+ const paint=()=>{const d=cur()==='dark';btn.textContent=d?'☀️ 淺色':'🌙 深色';btn.setAttribute('aria-label',d?'切換為淺色模式':'切換為深色模式')};
+ btn.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('emerge27-theme',n)}catch(e){}paint()});
+ mq.addEventListener?.('change',paint);paint()}
 document.getElementById('mineOnly').addEventListener('click',e=>{mine=!mine;e.currentTarget.setAttribute('aria-pressed',mine);render()});
 document.getElementById('mybar').addEventListener('click',()=>document.getElementById('plan').scrollIntoView({behavior:'smooth'}));
 document.getElementById('share').addEventListener('click',async()=>{
