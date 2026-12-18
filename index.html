@@ -72,6 +72,43 @@ details.note summary{cursor:pointer;font-weight:700;list-style:none}details.note
 details.note summary::after{content:" ▾";opacity:.6}details.note[open] summary::after{content:" ▴"}
 details.note p{margin:10px 0 0}
 @media(max-width:600px){.brow{padding:0 max(5vw,16px)}.fbtn,.fclr{min-height:40px;padding:0 12px;font-size:14px}.fpanel{padding:10px max(5vw,16px) 4px}.fpanel .row{padding:0!important}.fpanel .row label{width:100%}}
+
+/* 精簡卡片＋介紹視窗 */
+#list .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.a{cursor:pointer}
+.nm{all:unset;cursor:pointer;font:inherit;color:inherit;border-radius:6px}
+.nm:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.nm:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.nm::after{content:" ›";font-weight:400;opacity:.45}
+.shbg{position:fixed;inset:0;z-index:20;background:rgba(15,20,30,.45);display:grid;place-items:center;padding:16px}
+.shbg[hidden]{display:none}
+.sheet{width:min(560px,100%);max-height:min(86vh,720px);overflow:auto;background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.35);outline:0}
+.shh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.shh h2{margin:0 0 6px;font-size:clamp(22px,4vw,28px);font-weight:900;line-height:1.2}
+.shh .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.shx{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:16px;cursor:pointer}
+.shx:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.sheet .desc{margin:0;font-size:16px;line-height:1.7;color:var(--ink)}
+.sheet .sub2{font-size:15px;font-weight:700;margin:0}
+.sheet .spr{border-top:1.5px dashed light-dark(#0f3f2c33,#fbf5e333);padding-top:12px!important}
+.sheet .acts{flex-wrap:wrap}
+.shf{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.shf .pk{margin:0}
+body.noscroll{overflow:hidden}
+@media(max-width:600px){
+ #list .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .grid .a{padding:12px 12px;gap:6px;border-top-width:5px}
+ .grid .a .ah{flex-direction:column;gap:8px}.grid .a h3{font-size:16px}
+ .grid .a .ah .pk{min-height:32px;padding:0 10px;font-size:12px}
+ .grid .a .tags .meta{font-size:12px}.grid .a .sub2{font-size:12px}
+ .grid .a .spr{gap:6px}.grid .a .spr .acts{margin-left:0}
+ .grid .a .sp b{font-size:16px}.grid .a .spl{font-size:11px}
+ .grid .a .play{min-height:30px;padding:0 10px;font-size:12px}
+ .grid .a .t.nw{font-size:11px;padding:1px 7px}
+}
+body.noscroll .dock{bottom:max(14px,env(safe-area-inset-bottom))}.sheet .spr .acts{margin-left:0;width:100%}
+body.hasdock .shbg{padding-bottom:236px}body.hasdock .sheet{max-height:calc(100dvh - 290px)}
+.dock{z-index:30}
+@media(max-width:600px){.shbg{place-items:end center;padding:0}body.hasdock .shbg{padding-bottom:226px}.sheet{width:100%;max-height:85vh;border-radius:18px 18px 0 0;border-width:3px 0 0;padding-bottom:max(20px,env(safe-area-inset-bottom))}}
 .hero{position:relative}
 .themebtn{position:absolute;top:12px;right:max(5vw,16px);z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 14px "Noto Sans TC",sans-serif;cursor:pointer}
 .themebtn:hover{background:var(--ink);color:var(--bg)}.themebtn:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
@@ -292,6 +329,7 @@ footer a{color:var(--ink)}
   <p id="planmsg" aria-live="polite"></p>
   <div id="planout"></div>
 </div></section>
+<div class="shbg" id="shbg" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" tabindex="-1"></div></div>
 <div class="dock" id="dock" hidden role="region" aria-label="Spotify 試聽"><div class="dockh"><b id="dockN"></b><button type="button" id="dockX">✕ 關閉</button></div><iframe id="dockF" title="Spotify 試聽" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
 <button class="mybar" id="mybar" hidden>我的清單 <b id="mycount">0</b> 組・看行程 ↓</button>
 
@@ -339,11 +377,10 @@ const match=a=>f==='ALL'||(f==='OT'?!MAIN.includes(a[1]):a[1]===f);
 let f='ALL',q='';
 const list=document.getElementById('list'),empty=document.getElementById('empty');
 let view='tier',gf='ALL';
-const igLink=a=>{const v=IG[a[0]];if(!v)return '';const hs=[].concat(v),u=h=>`https://www.instagram.com/${esc(h)}/`;
- if(hs.length===1)return `<a class="ig" href="${u(hs[0])}" target="_blank" rel="noopener" aria-label="${esc(a[0])} 的 Instagram（另開視窗）">IG</a>`;
- return `<details class="igm"><summary class="ig" aria-label="${esc(a[0])} 的 Instagram（${hs.length} 個帳號）">IG ${hs.length} ▾</summary><div class="igl">${hs.map(h=>`<a href="${u(h)}" target="_blank" rel="noopener">@${esc(h)}</a>`).join('')}</div></details>`};
-const spLine=a=>{const s=SP[a[0]];if(!s)return `<div class="spr"><p class="spn">Spotify 上找不到</p>${igLink(a)}</div>`;
- return `<div class="spr"><a class="sp" href="https://open.spotify.com/artist/${esc(s[0])}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><b>${fmt(s[1])}</b><span class="spl">每月聽眾${s[2]?'・待確認':''}</span></a><span class="acts">${(SPX[a[0]]||[[null,'artist',s[0]]]).map(([l,t,id])=>`<button class="play" type="button" data-sp="${esc(id)}" data-t="${t==='track'?'track':'artist'}" data-n="${esc(l?l+'｜'+a[0]:a[0])}" aria-label="試聽 ${esc(l||a[0])}">▶ ${l?esc(l):'試聽'}</button>`).join('')}${igLink(a)}</span></div>`};
+const igLink=a=>{const v=IG[a[0]];if(!v)return '';return [].concat(v).map(h=>`<a class="ig" href="https://www.instagram.com/${esc(h)}/" target="_blank" rel="noopener" aria-label="${esc(a[0])} 的 Instagram @${esc(h)}（另開視窗）">IG${[].concat(v).length>1?' @'+esc(h):''}</a>`).join('')};
+const playBtns=a=>{const s=SP[a[0]];if(!s)return '';return (SPX[a[0]]||[[null,'artist',s[0]]]).map(([l,t,id])=>`<button class="play" type="button" data-sp="${esc(id)}" data-t="${t==='track'?'track':'artist'}" data-n="${esc(l?l+'｜'+a[0]:a[0])}" aria-label="試聽 ${esc(l||a[0])}">▶ ${l?esc(l):'試聽'}</button>`).join('')};
+const spLine=(a,withIG)=>{const s=SP[a[0]];if(!s)return withIG&&IG[a[0]]?`<div class="spr"><span class="acts">${igLink(a)}</span></div>`:'';
+ return `<div class="spr"><a class="sp" href="https://open.spotify.com/artist/${esc(s[0])}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><b>${fmt(s[1])}</b><span class="spl">每月聽眾${s[2]?'・待確認':''}</span></a><span class="acts">${playBtns(a)}${withIG?igLink(a):''}</span></div>`};
 const genreLine=a=>{const [g,u,d]=gOf(a);const t=d||(g?GN[g]:'');return t?`<p class="sub2">${esc(t)}${u?' <span class="unc" title="資料不足，暫時分類">？</span>':''}</p>`:''};
 const tags=(a,withG)=>{const [g,u]=gOf(a);return `<span class="meta">${[NAT[a[1]],withG&&g?GN[g]+(u?'？':''):'','第'+a[3]+'波'].filter(Boolean).join(' · ')}</span>${a[3]===LATEST?'<span class="t nw">NEW</span>':''}`};
 
@@ -598,13 +635,13 @@ function render(){
  let total=0;
  if(view==='rank'){
   const xs=A.filter(pick).sort((x,y)=>lis(y)-lis(x));total=xs.length;
-  list.innerHTML=xs.length?`<section class="tier"><h2>依 Spotify 每月聽眾排行</h2><p class="sub">長條是相對於第一名的比例；數字是 ${UPDATED} 從 Spotify 網頁版抓的</p><ol class="rank">${xs.map((a,i)=>{const n=lis(a);return `<li><span class="no">${i+1}</span><div class="rb"><div class="rh"><h3>${esc(a[0])}</h3><div class="tags">${tags(a,1)}${frTag(a)}${gmTag(a)}</div>${pkBtn(a)}</div><div class="bar2"><i style="width:${n>0?Math.max(.6,n/max*100):0}%"></i></div>${spLine(a)}${gmRow(a)}</div></li>`}).join('')}</ol></section>`:'';
+  list.innerHTML=xs.length?`<section class="tier"><h2>依 Spotify 每月聽眾排行</h2><p class="sub">長條是相對於第一名的比例；數字是 ${UPDATED} 從 Spotify 網頁版抓的</p><ol class="rank">${xs.map((a,i)=>{const n=lis(a);return `<li data-i="${A.indexOf(a)}"><span class="no">${i+1}</span><div class="rb"><div class="rh"><h3><button class="nm" type="button" aria-haspopup="dialog">${esc(a[0])}</button></h3><div class="tags">${tags(a,1)}${frTag(a)}${gmTag(a)}</div>${pkBtn(a)}</div><div class="bar2"><i style="width:${n>0?Math.max(.6,n/max*100):0}%"></i></div>${spLine(a)}${gmRow(a)}</div></li>`}).join('')}</ol></section>`:'';
  }else{
   list.innerHTML=tiers.map(t=>{
    const xs=A.filter(a=>tierOf(a)===t.id&&pick(a)).sort((x,y)=>lis(y)-lis(x));
    total+=xs.length;
    if(!xs.length)return '';
-   return `<section class="tier ${t.id}"><h2>${esc(t.name)}（${xs.length}）</h2><p class="sub">${esc(t.sub)}</p><div class="grid">${xs.map(a=>`<article class="a"><div class="ah"><h3>${esc(a[0])}</h3>${pkBtn(a)}</div><div class="tags">${tags(a)}${frTag(a)}${gmTag(a)}</div>${genreLine(a)}${a[4]?`<p class="desc">${esc(a[4])}</p>`:''}${spLine(a)}${gmRow(a)}</article>`).join('')}</div></section>`;
+   return `<section class="tier ${t.id}"><h2>${esc(t.name)}（${xs.length}）</h2><p class="sub">${esc(t.sub)}</p><div class="grid">${xs.map(a=>`<article class="a" data-i="${A.indexOf(a)}"><div class="ah"><h3><button class="nm" type="button" aria-haspopup="dialog">${esc(a[0])}</button></h3>${pkBtn(a)}</div><div class="tags">${tags(a)}${frTag(a)}${gmTag(a)}</div>${genreLine(a)}${spLine(a)}${gmRow(a)}</article>`).join('')}</div></section>`;
   }).join('');
  }
  empty.style.display=total?'none':'block';
@@ -625,8 +662,8 @@ document.getElementById('gbar').insertAdjacentHTML('beforeend',Object.keys(GN).m
 document.querySelectorAll('.chip[data-g]').forEach(b=>b.addEventListener('click',()=>{
  gf=b.dataset.g;document.querySelectorAll('.chip[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));render();
 }));
-list.addEventListener('click',e=>{const b=e.target.closest('.pk');if(!b)return;const k=b.dataset.k;const v=((picks[k]||0)+1)%3;if(v)picks[k]=v;else delete picks[k];refresh();
- const nb=list.querySelector(`.pk[data-k="${k}"]`);if(nb)nb.focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('#list .pk, #sheet .pk');if(!b)return;const k=b.dataset.k;const v=((picks[k]||0)+1)%3;if(v)picks[k]=v;else delete picks[k];refresh();
+ if(window.reSheet)reSheet();const nb=(b.closest('#sheet')?document.getElementById('sheet'):list).querySelector(`.pk[data-k="${k}"]`);if(nb)nb.focus()});
 // Spotify 連結：手機與電腦都先嘗試開 App，沒裝則提供網頁版；Android 內建瀏覽器（LINE、IG 等）維持網頁連結
 const UA=navigator.userAgent,isAndroid=/Android/i.test(UA),isIOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
 const isAndroidWebView=isAndroid&&/; wv\)|\bLine\/|FBAN|FBAV|Instagram/i.test(UA);
@@ -642,7 +679,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)hideSpTip()
 window.addEventListener('blur',()=>{if(!spTip)clearTimeout(spTimer)});
 // Firefox 沒有對應 App 時直接跳轉可能離開本頁，改用隱藏 iframe
 const openScheme=u=>{if(!/Firefox\//.test(UA)){location.href=u;return}const f=document.createElement('iframe');f.hidden=true;f.src=u;document.body.append(f);setTimeout(()=>f.remove(),3000)};
-list.addEventListener('click',e=>{const l=e.target.closest('a.sp');if(!l||isAndroidWebView||e.ctrlKey||e.metaKey||e.shiftKey)return;
+document.addEventListener('click',e=>{const l=e.target.closest('#list a.sp, #sheet a.sp');if(!l||isAndroidWebView||e.ctrlKey||e.metaKey||e.shiftKey)return;
  const id=l.href.split('/artist/')[1];if(!id)return;e.preventDefault();
  if(isAndroid){location.href=`intent://open.spotify.com/artist/${id}#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url=${encodeURIComponent(l.href)};end`;return}
  hideSpTip();openScheme('spotify:artist:'+id);spTimer=setTimeout(()=>{if(!document.hidden)showSpTip(l.href)},1800)});
@@ -658,15 +695,24 @@ list.addEventListener('click',e=>{const l=e.target.closest('a.sp');if(!l||isAndr
  fx.addEventListener('click',()=>{active().forEach(b=>b.click());['.chip[data-f="ALL"]','.chip[data-g="ALL"]','.chip[data-v="tier"]'].forEach(q=>{const b=fp.querySelector(q);if(b&&b.getAttribute('aria-pressed')!=='true')b.click()})})}
 // 試聽：底部固定播放器，重新排列清單時不會中斷播放
 {const dock=document.getElementById('dock'),F=document.getElementById('dockF'),N=document.getElementById('dockN');let cur='';
- const mark=()=>list.querySelectorAll('.play').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===cur));
+ const mark=()=>document.querySelectorAll('.play').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===cur));
  const close=()=>{cur='';dock.hidden=true;F.removeAttribute('src');document.body.classList.remove('hasdock');mark()};
- list.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;if(b.dataset.sp===cur){close();return}
+ document.addEventListener('click',e=>{const b=e.target.closest('#list .play, #sheet .play');if(!b)return;if(b.dataset.sp===cur){close();return}
   cur=b.dataset.sp;F.src='https://open.spotify.com/embed/'+(b.dataset.t==='track'?'track':'artist')+'/'+encodeURIComponent(cur)+'?utm_source=generator';N.textContent='▶ '+b.dataset.n;dock.hidden=false;document.body.classList.add('hasdock');mark()});
  document.getElementById('dockX').addEventListener('click',close);
- new MutationObserver(mark).observe(list,{childList:true})}
-// IG 多帳號選單：點外面或按 Esc 收起，一次只開一個
-document.addEventListener('click',e=>{document.querySelectorAll('details.igm[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.igm[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})});
+ new MutationObserver(mark).observe(list,{childList:true});document.addEventListener('sheetopen',mark)}
+// 藝人介紹視窗：點卡片打開，Esc／點背景／✕ 關閉
+{const bg=document.getElementById('shbg'),sh=document.getElementById('sheet');let cur=-1,back=null;
+ const TN=Object.fromEntries(tiers.map(t=>[t.id,t.name]));
+ const html=a=>{const s=SP[a[0]];return `<div class="shh"><div><h2 id="shT">${esc(a[0])}</h2><div class="tags">${tags(a)}<span class="t w">${esc(TN[tierOf(a)]||'')}</span></div></div><button class="shx" type="button" aria-label="關閉">✕</button></div>${genreLine(a)}${a[4]?`<p class="desc">${esc(a[4])}</p>`:''}${spLine(a,1)}<div class="shf">${pkBtn(a)}${gmRow(a)}</div>`};
+ const open=i=>{cur=i;back=document.activeElement;sh.innerHTML=html(A[i]);bg.hidden=false;document.body.classList.add('noscroll');document.dispatchEvent(new Event('sheetopen'));sh.focus()};
+ const close=()=>{if(bg.hidden)return;bg.hidden=true;cur=-1;document.body.classList.remove('noscroll');if(back&&back.isConnected)back.focus()};
+ window.reSheet=()=>{if(cur>=0){sh.innerHTML=html(A[cur]);document.dispatchEvent(new Event('sheetopen'))}};
+ list.addEventListener('click',e=>{if(e.target.closest('.pk,.play,a,.gmr,input'))return;const c=e.target.closest('[data-i]');if(c)open(+c.dataset.i)});
+ bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('.shx'))close()});
+ document.addEventListener('keydown',e=>{if(bg.hidden)return;if(e.key==='Escape'){close();return}
+  if(e.key==='Tab'){const f=[...sh.querySelectorAll('button,a[href]')];if(!f.length)return;const fi=f[0],la=f[f.length-1];if(e.shiftKey&&(document.activeElement===fi||document.activeElement===sh)){e.preventDefault();la.focus()}else if(!e.shiftKey&&document.activeElement===la){e.preventDefault();fi.focus()}}});
+}
 // 頁首三角旗擺動
 document.querySelectorAll('svg.tent path').forEach((p,i)=>{if(/^M\d+ 18L/.test(p.getAttribute('d')||'')){p.classList.add('flagp');p.style.animationDelay=(-(i*.37)%2.8)+'s'}});
 // 倒數計時（台灣時間 2027/2/20 開幕）
