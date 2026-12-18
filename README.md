@@ -7,7 +7,7 @@
 | 檔案 | 用途 |
 |---|---|
 | `index.html` | 頁面與程式 |
-| `data.js` | 陣容、Spotify 聽眾、樂風、官方時程表、舞台座標（**每週更新只改這個檔案**） |
+| `data.js` | 陣容、Spotify 聽眾、樂風、官方 IG 帳號、官方時程表、舞台座標（**每週更新只改這個檔案**） |
 | `config.js` | Firebase 網頁設定（部署前要填） |
 | `firebase.js` | 打包好的 Firebase SDK（不用動） |
 | `firestore.rules` | 資料庫安全規則（貼到 Firebase 主控台） |

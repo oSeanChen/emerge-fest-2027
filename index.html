@@ -20,6 +20,27 @@ LAYOUT: 天際線海報首屏 → 篩選列 → 依聽眾分級卡片牆 → 備
 --green:light-dark(#0f8f5b,#2fcf8a);--purple:light-dark(#4a2a8f,#b79cff);--mag:light-dark(#d9146f,#ff5fa8);
 --orange:light-dark(#d9662f,#ff9a66);--pink:#f3a8cc;--butter:#f6d98a;--sky:#a8d8ec;
 --card:light-dark(#ffffff,#2a1c4b);--line:light-dark(#0f3f2c,#fbf5e3);--soft:light-dark(#4d5e55,#cfc3e6)}
+.spr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:auto;padding-top:4px}.spr .sp,.spr .spn{margin:0;padding:0}.spr .sp{white-space:normal;flex-wrap:wrap}
+.acts{display:inline-flex;gap:6px}
+.play,.ig{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;font:700 13px "Noto Sans TC",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.play{border:0;background:#1db954;color:#0b2a17}.play:hover{filter:brightness(1.08)}.play[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ig{border:2px solid var(--mag);color:var(--mag);background:transparent}.ig:hover{background:var(--mag);color:#fff}
+.tier.top .ig{border-color:#b0105a;color:#b0105a}.tier.top .ig:hover{background:#b0105a;color:#fff}.tier.top .play[aria-pressed=true]{background:#0f3f2c;color:#fff}
+.play:focus-visible,.ig:focus-visible,.dock button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:10;width:min(480px,calc(100% - 32px));background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:8px 8px 4px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+body.hasbar .dock{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 58px)}body.hasdock{padding-bottom:300px}
+.dockh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 6px;font-size:14px}.dockh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dock button{min-height:36px;padding:0 12px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 13px "Noto Sans TC",sans-serif;cursor:pointer;flex:none}
+.dock iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
+.a{position:relative}
+.a::after{content:"";position:absolute;top:10px;right:10px;width:18px;height:18px;background:var(--mag);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);opacity:0;transform:scale(.3) rotate(-40deg);pointer-events:none}
+.tier.up .a::after{background:var(--purple)}.tier.mid .a::after{background:var(--green)}.tier.grow .a::after{background:var(--orange)}.tier.small .a::after{background:#2f7fa3}
+@media (hover:hover){.a:hover{box-shadow:0 10px 24px light-dark(#0f3f2c26,#00000066);border-top-width:10px}.a:hover::after{opacity:1;transform:none}}
+.a:active{box-shadow:0 4px 12px light-dark(#0f3f2c26,#00000066)}
+@media (prefers-reduced-motion:no-preference){.a{transition:transform .2s ease,box-shadow .2s ease,border-top-width .15s ease}.a::after{transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+ @media (hover:hover){.a:hover{transform:translateY(-4px) rotate(-.4deg)}}.a:active{transform:scale(.985)}
+ .flagp{transform-box:fill-box;transform-origin:50% 0;animation:sway 2.8s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}}
+.cd b{color:var(--mag)}
 .hero{position:relative}
 .themebtn{position:absolute;top:12px;right:max(5vw,16px);z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 14px "Noto Sans TC",sans-serif;cursor:pointer}
 .themebtn:hover{background:var(--ink);color:var(--bg)}.themebtn:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
@@ -188,7 +209,7 @@ footer a{color:var(--ink)}
       <rect x="0" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="20" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="40" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="60" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="80" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="100" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="120" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="140" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="160" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="180" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="200" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="220" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="240" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="260" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="280" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="300" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="320" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="340" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="360" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="380" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="400" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="420" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="440" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="460" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="480" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="500" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="520" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="540" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="560" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="580" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="600" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="620" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="640" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="660" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="680" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="700" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="720" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="740" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="760" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="780" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="800" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="820" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="840" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="860" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="880" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="900" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="920" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="940" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="960" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="980" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="1000" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="1020" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="1040" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="1060" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="1080" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="1100" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="1120" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="1140" y="246" width="20" height="14" fill="#0f8f5b"/><rect x="1160" y="246" width="20" height="14" fill="#4a2a8f"/><rect x="1180" y="246" width="20" height="14" fill="#0f8f5b"/>
     </svg>
     <h1><span class="lat">EMERGE FEST 2027</span><br>浮現祭・冒險同盟鎮 陣容整理</h1>
-    <div class="meta"><span>📅 2027/2/20（六）– 2/21（日）</span><span>📍 台中清水鰲峰山運動公園</span><span>🎟 雙日預售 NT$3,333｜單日 NT$1,999（早鳥已售完）</span></div>
+    <div class="meta"><span>📅 2027/2/20（六）– 2/21（日）</span><span class="cd" id="cd" hidden></span><span>📍 台中清水鰲峰山運動公園</span><span>🎟 雙日預售 NT$3,333｜單日 NT$1,999（早鳥已售完）</span></div>
     <nav class="olinks" aria-label="官方連結"><a class="ol buy" href="https://kktix.link/ed2e57e1" target="_blank" rel="noopener">購票 KKTIX</a><a class="ol buy" href="https://s.klook.com/D1ZovNedyo" target="_blank" rel="noopener">購票 Klook</a><a class="ol" href="https://www.emerge.com.tw/?_activity_detail_0.RXAc&amp;nId=241" target="_blank" rel="noopener">官方活動頁</a><a class="ol" href="https://www.facebook.com/emergemusicfest/" target="_blank" rel="noopener">Facebook</a><a class="ol" href="https://www.instagram.com/emerge_fest/" target="_blank" rel="noopener">Instagram</a><a class="ol" href="https://linktr.ee/emergefest" target="_blank" rel="noopener">所有官方連結</a></nav>
     <div class="flags" id="flags"></div>
     <div class="note">整理時間：<span id="upd">2026/12/9</span>，已公布到<span id="wv">第七波</span>。名單和國籍以浮現祭官方 Facebook 為準；官方名單沒標國籍的幾組暫列台灣。分級依 Spotify 每月聽眾（<span class="upd">2026/12/9</span> 抓取）自動計算，點綠點可以直接開藝人頁面。樂風依網路上的樂團介紹與報導整理，卡片上有細分曲風；標「？」的是查不到可靠資料、暫時分類的。串流數字不等於現場人氣：像血肉果汁機、拍謝少年的歌迷有很多在 KKBOX 和現場，在這裡會被低估。</div>
@@ -239,6 +260,7 @@ footer a{color:var(--ink)}
   <p id="planmsg" aria-live="polite"></p>
   <div id="planout"></div>
 </div></section>
+<div class="dock" id="dock" hidden role="region" aria-label="Spotify 試聽"><div class="dockh"><b id="dockN"></b><button type="button" id="dockX">✕ 關閉</button></div><iframe id="dockF" title="Spotify 試聽" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
 <button class="mybar" id="mybar" hidden>我的清單 <b id="mycount">0</b> 組・看行程 ↓</button>
 
 <footer class="band"><div class="wrap">
@@ -262,7 +284,7 @@ const tiers=[
  {id:'grow',name:'成長中',sub:'每月聽眾 1 萬～5 萬'},
  {id:'small',name:'小眾／新面孔',sub:'每月聽眾 1 萬以下，或 Spotify 上找不到。偶像團體多半在這區，主要靠現場和社群，不太經營串流'}
 ];
-const {A,SP,GE,TT,STAGE_GEO,UPDATED}=window.DATA;
+const {A,SP,GE,TT,STAGE_GEO,UPDATED}=window.DATA,IG=window.DATA.IG||{};
 // 最新一波＝A 裡最大的波次，NEW 標籤與說明文字自動跟著 data.js 更新
 const LATEST=Math.max(...A.map(a=>a[3]));
 {const cn='零一二三四五六七八九十';const w=LATEST<=10?cn[LATEST]:LATEST<20?'十'+cn[LATEST-10]:String(LATEST);const e=document.getElementById('wv');if(e)e.textContent='第'+w+'波';document.querySelectorAll('#upd,.upd').forEach(x=>x.textContent=UPDATED)}
@@ -285,8 +307,9 @@ const match=a=>f==='ALL'||(f==='OT'?!MAIN.includes(a[1]):a[1]===f);
 let f='ALL',q='';
 const list=document.getElementById('list'),empty=document.getElementById('empty');
 let view='tier',gf='ALL';
-const spLine=a=>{const s=SP[a[0]];if(!s)return `<p class="spn">Spotify 上找不到</p>`;
- return `<a class="sp" href="https://open.spotify.com/artist/${esc(s[0])}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>每月 <b>${fmt(s[1])}</b> 名聽眾${s[2]?'（配對待確認）':''}</a>`};
+const igLink=a=>IG[a[0]]?`<a class="ig" href="https://www.instagram.com/${esc(IG[a[0]])}/" target="_blank" rel="noopener" aria-label="${esc(a[0])} 的 Instagram（另開視窗）">IG</a>`:'';
+const spLine=a=>{const s=SP[a[0]];if(!s)return `<div class="spr"><p class="spn">Spotify 上找不到</p>${igLink(a)}</div>`;
+ return `<div class="spr"><a class="sp" href="https://open.spotify.com/artist/${esc(s[0])}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>每月 <b>${fmt(s[1])}</b> 名聽眾${s[2]?'（配對待確認）':''}</a><span class="acts"><button class="play" type="button" data-sp="${esc(s[0])}" data-n="${esc(a[0])}" aria-label="試聽 ${esc(a[0])}">▶ 試聽</button>${igLink(a)}</span></div>`};
 const tags=a=>{const [g,u]=gOf(a);return `<span class="meta">${[NAT[a[1]],g?GN[g]+(u?'？':''):'','第'+a[3]+'波'].filter(Boolean).join(' · ')}</span>${a[3]===LATEST?'<span class="t nw">NEW</span>':''}`};
 
 // ===== 想看清單、分享、行程規劃 =====
@@ -588,6 +611,20 @@ list.addEventListener('click',e=>{const l=e.target.closest('a.sp');if(!l||isAndr
  const id=l.href.split('/artist/')[1];if(!id)return;e.preventDefault();
  if(isAndroid){location.href=`intent://open.spotify.com/artist/${id}#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url=${encodeURIComponent(l.href)};end`;return}
  hideSpTip();openScheme('spotify:artist:'+id);spTimer=setTimeout(()=>{if(!document.hidden)showSpTip(l.href)},1800)});
+// 試聽：底部固定播放器，重新排列清單時不會中斷播放
+{const dock=document.getElementById('dock'),F=document.getElementById('dockF'),N=document.getElementById('dockN');let cur='';
+ const mark=()=>list.querySelectorAll('.play').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===cur));
+ const close=()=>{cur='';dock.hidden=true;F.removeAttribute('src');document.body.classList.remove('hasdock');mark()};
+ list.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;if(b.dataset.sp===cur){close();return}
+  cur=b.dataset.sp;F.src='https://open.spotify.com/embed/artist/'+encodeURIComponent(cur)+'?utm_source=generator';N.textContent='▶ '+b.dataset.n;dock.hidden=false;document.body.classList.add('hasdock');mark()});
+ document.getElementById('dockX').addEventListener('click',close);
+ new MutationObserver(mark).observe(list,{childList:true})}
+// 頁首三角旗擺動
+document.querySelectorAll('svg.tent path').forEach((p,i)=>{if(/^M\d+ 18L/.test(p.getAttribute('d')||'')){p.classList.add('flagp');p.style.animationDelay=(-(i*.37)%2.8)+'s'}});
+// 倒數計時（台灣時間 2027/2/20 開幕）
+{const el=document.getElementById('cd'),day=864e5,start=Date.UTC(2027,1,19,16),end=Date.UTC(2027,1,21,16);
+ const tick=()=>{const now=Date.now();if(now>=end){el.hidden=true;return}el.hidden=false;
+  el.innerHTML=now>=start?'🎉 <b>浮現祭進行中！</b>':`⏳ 距離開幕還有 <b>${Math.ceil((start-now)/day)}</b> 天`};tick();setInterval(tick,36e5)}
 // 淺色／深色切換：預設跟隨系統，按下後記住選擇
 {const btn=document.getElementById('themeBtn'),root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
  const cur=()=>root.dataset.theme||(mq.matches?'dark':'light');
