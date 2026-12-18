@@ -21,7 +21,7 @@ LAYOUT: 天際線海報首屏 → 篩選列 → 依聽眾分級卡片牆 → 備
 --orange:light-dark(#d9662f,#ff9a66);--pink:#f3a8cc;--butter:#f6d98a;--sky:#a8d8ec;
 --card:light-dark(#ffffff,#2a1c4b);--line:light-dark(#0f3f2c,#fbf5e3);--soft:light-dark(#4d5e55,#cfc3e6)}
 .spr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:auto;padding-top:4px}.spr .sp,.spr .spn{margin:0;padding:0}.spr .sp{white-space:normal;flex-wrap:wrap}
-.acts{display:inline-flex;gap:6px}
+.acts{display:inline-flex;flex-wrap:wrap;gap:6px}
 .play,.ig{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;font:700 13px "Noto Sans TC",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
 .play{border:0;background:#1db954;color:#0b2a17}.play:hover{filter:brightness(1.08)}.play[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .ig{border:2px solid var(--mag);color:var(--mag);background:transparent}.ig:hover{background:var(--mag);color:#fff}
@@ -287,7 +287,7 @@ const tiers=[
  {id:'grow',name:'成長中',sub:'每月聽眾 1 萬～5 萬'},
  {id:'small',name:'小眾／新面孔',sub:'每月聽眾 1 萬以下，或 Spotify 上找不到。偶像團體多半在這區，主要靠現場和社群，不太經營串流'}
 ];
-const {A,SP,GE,TT,STAGE_GEO,UPDATED}=window.DATA,IG=window.DATA.IG||{};
+const {A,SP,GE,TT,STAGE_GEO,UPDATED}=window.DATA,IG=window.DATA.IG||{},SPX=window.DATA.SPX||{};
 // 最新一波＝A 裡最大的波次，NEW 標籤與說明文字自動跟著 data.js 更新
 const LATEST=Math.max(...A.map(a=>a[3]));
 {const cn='零一二三四五六七八九十';const w=LATEST<=10?cn[LATEST]:LATEST<20?'十'+cn[LATEST-10]:String(LATEST);const e=document.getElementById('wv');if(e)e.textContent='第'+w+'波';document.querySelectorAll('#upd,.upd').forEach(x=>x.textContent=UPDATED)}
@@ -314,7 +314,7 @@ const igLink=a=>{const v=IG[a[0]];if(!v)return '';const hs=[].concat(v),u=h=>`ht
  if(hs.length===1)return `<a class="ig" href="${u(hs[0])}" target="_blank" rel="noopener" aria-label="${esc(a[0])} 的 Instagram（另開視窗）">IG</a>`;
  return `<details class="igm"><summary class="ig" aria-label="${esc(a[0])} 的 Instagram（${hs.length} 個帳號）">IG ${hs.length} ▾</summary><div class="igl">${hs.map(h=>`<a href="${u(h)}" target="_blank" rel="noopener">@${esc(h)}</a>`).join('')}</div></details>`};
 const spLine=a=>{const s=SP[a[0]];if(!s)return `<div class="spr"><p class="spn">Spotify 上找不到</p>${igLink(a)}</div>`;
- return `<div class="spr"><a class="sp" href="https://open.spotify.com/artist/${esc(s[0])}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>每月 <b>${fmt(s[1])}</b> 名聽眾${s[2]?'（配對待確認）':''}</a><span class="acts"><button class="play" type="button" data-sp="${esc(s[0])}" data-n="${esc(a[0])}" aria-label="試聽 ${esc(a[0])}">▶ 試聽</button>${igLink(a)}</span></div>`};
+ return `<div class="spr"><a class="sp" href="https://open.spotify.com/artist/${esc(s[0])}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>每月 <b>${fmt(s[1])}</b> 名聽眾${s[2]?'（配對待確認）':''}</a><span class="acts">${(SPX[a[0]]||[[null,'artist',s[0]]]).map(([l,t,id])=>`<button class="play" type="button" data-sp="${esc(id)}" data-t="${t==='track'?'track':'artist'}" data-n="${esc(l?l+'｜'+a[0]:a[0])}" aria-label="試聽 ${esc(l||a[0])}">▶ ${l?esc(l):'試聽'}</button>`).join('')}${igLink(a)}</span></div>`};
 const tags=a=>{const [g,u]=gOf(a);return `<span class="meta">${[NAT[a[1]],g?GN[g]+(u?'？':''):'','第'+a[3]+'波'].filter(Boolean).join(' · ')}</span>${a[3]===LATEST?'<span class="t nw">NEW</span>':''}`};
 
 // ===== 想看清單、分享、行程規劃 =====
@@ -621,7 +621,7 @@ list.addEventListener('click',e=>{const l=e.target.closest('a.sp');if(!l||isAndr
  const mark=()=>list.querySelectorAll('.play').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===cur));
  const close=()=>{cur='';dock.hidden=true;F.removeAttribute('src');document.body.classList.remove('hasdock');mark()};
  list.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;if(b.dataset.sp===cur){close();return}
-  cur=b.dataset.sp;F.src='https://open.spotify.com/embed/artist/'+encodeURIComponent(cur)+'?utm_source=generator';N.textContent='▶ '+b.dataset.n;dock.hidden=false;document.body.classList.add('hasdock');mark()});
+  cur=b.dataset.sp;F.src='https://open.spotify.com/embed/'+(b.dataset.t==='track'?'track':'artist')+'/'+encodeURIComponent(cur)+'?utm_source=generator';N.textContent='▶ '+b.dataset.n;dock.hidden=false;document.body.classList.add('hasdock');mark()});
  document.getElementById('dockX').addEventListener('click',close);
  new MutationObserver(mark).observe(list,{childList:true})}
 // IG 多帳號選單：點外面或按 Esc 收起，一次只開一個

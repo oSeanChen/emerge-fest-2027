@@ -111,6 +111,10 @@ const GE={
  '怕胖團 PAPUN BAND':['punk','流行龐克／熱血搖滾',true],'粗大Band':['punk','流行龐克'],'Suming 舒米恩':['folk','阿美語民謠搖滾／電子'],'ana':['electro','客語舞曲龐克／合成器流行'],
  'Rol3ert':['indie','英語流行／獨立流行'],'クレイジーウォウウォ!!':['rock','流行搖滾／吉他搖滾'],'CORNBOI':['indie','泰式獨立流行']
 };
+// SPX：合作演出的多組試聽 [按鈕文字, 'artist'|'track', Spotify ID]；有設定時取代原本單一「試聽」按鈕
+const SPX={
+ 'GX 鼓鼓呂思緯 蕭秉治 x Tilly Birds':[['Tilly Birds','artist','4esoPgrgPKbWa6gwU8EGmH'],['GX','artist','288ePKcM3N0VLXFIGuv4LV'],['合作曲','track','11kXCqe1JJzDtExxxEEyl1']]
+};
 // IG：官方 Instagram 帳號（取自官方活動頁 lineup.html 每組卡片的連結）；合作演出可用陣列列出多個帳號
 const IG={
  'GX 鼓鼓呂思緯 蕭秉治 x Tilly Birds':['tillybirds','gboyswag_official','xiao_bingchih'],
@@ -188,5 +192,5 @@ const IG={
 const TT=null;
 // STAGE_GEO：舞台座標（官方場地圖公布後填入，用於定位判斷所在舞台）[{stage:'舞台名',lat:24.xx,lng:120.xx,r:公尺}]
 const STAGE_GEO=null;
-window.DATA={UPDATED,A,SP,GE,IG,TT,STAGE_GEO};
+window.DATA={UPDATED,A,SP,GE,SPX,IG,TT,STAGE_GEO};
 })();
