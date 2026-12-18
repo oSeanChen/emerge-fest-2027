@@ -44,6 +44,34 @@ body.hasbar .dock{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 58px)}body
  @media (hover:hover){.a:hover{transform:translateY(-4px) rotate(-.4deg)}}.a:active{transform:scale(.985)}
  .flagp{transform-box:fill-box;transform-origin:50% 0;animation:sway 2.8s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}}
 .cd b{color:var(--mag)}
+
+/* 卡片：標題列放想看按鈕、底部資訊列 */
+.ah{display:flex;align-items:flex-start;gap:10px}.ah h3{flex:1}
+.ah .pk{flex:none;margin-top:-2px;min-height:36px;padding:0 12px;font-size:13px}
+.a .desc{line-height:1.6}
+.a .sub2 .unc{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:light-dark(#0f3f2c1a,#ffffff26);font-size:12px;cursor:help}
+.spr{border-top:1.5px dashed light-dark(#0f3f2c33,#fbf5e333);padding-top:10px!important;margin-top:auto}
+.tier.top .spr{border-top-color:#0f3f2c33}
+.spr .sp{gap:5px;align-items:baseline}.spr .sp .dot{align-self:center}.spl{font-size:12px;font-weight:700;opacity:.75}
+.spr .acts{margin-left:auto}
+.a::after{display:none}
+/* 篩選列 */
+.brow{display:flex;gap:8px;align-items:center;width:100%}
+.brow #q{flex:1 1 auto;max-width:420px;margin:0}
+.fbtn,.fclr{font:700 15px "Noto Sans TC",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;display:inline-flex;align-items:center;gap:6px;flex:none}
+.fclr{background:transparent;color:var(--ink)}
+.fbtn[aria-expanded=true] .car{transform:rotate(180deg)}.car{display:inline-block;transition:transform .2s}
+.fcount{background:var(--mag);color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:13px;padding:0 6px}
+.fbtn:focus-visible,.fclr:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.fpanel{width:100%;display:grid;gap:10px;padding-top:10px;max-height:min(70vh,560px);overflow:auto}
+.fpanel[hidden]{display:none}.fcount[hidden],.fclr[hidden]{display:none}
+.fpanel .row{flex-wrap:wrap!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
+.fpanel .row label{min-width:3em}
+.fdone{display:flex;justify-content:flex-end}
+details.note summary{cursor:pointer;font-weight:700;list-style:none}details.note summary::-webkit-details-marker{display:none}
+details.note summary::after{content:" ▾";opacity:.6}details.note[open] summary::after{content:" ▴"}
+details.note p{margin:10px 0 0}
+@media(max-width:600px){.brow{padding:0 max(5vw,16px)}.fbtn,.fclr{min-height:40px;padding:0 12px;font-size:14px}.fpanel{padding:10px max(5vw,16px) 4px}.fpanel .row{padding:0!important}.fpanel .row label{width:100%}}
 .hero{position:relative}
 .themebtn{position:absolute;top:12px;right:max(5vw,16px);z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 14px "Noto Sans TC",sans-serif;cursor:pointer}
 .themebtn:hover{background:var(--ink);color:var(--bg)}.themebtn:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
@@ -194,7 +222,7 @@ footer{border-top:3px solid var(--green);font-size:14px;color:var(--soft)}
 footer a{color:var(--ink)}
 .copy{font:700 15px "Noto Sans TC",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--mag);color:#fff;cursor:pointer;margin-top:12px}
 @media (prefers-reduced-motion:no-preference){.bal{animation:fl 5s ease-in-out infinite alternate}.bal.b2{animation-delay:-2.5s}@keyframes fl{from{transform:translateY(-6px)}to{transform:translateY(6px)}}}
-@media(max-width:600px){.flags{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.flag{padding:10px}.bar{position:static}}
+@media(max-width:600px){.flags{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.flag{padding:10px}.bar{padding:8px 0}}
 </style>
 </head>
 <body>
@@ -215,12 +243,14 @@ footer a{color:var(--ink)}
     <div class="meta"><span>📅 2027/2/20（六）– 2/21（日）</span><span class="cd" id="cd" hidden></span><span>📍 台中清水鰲峰山運動公園</span><span>🎟 雙日預售 NT$3,333｜單日 NT$1,999（早鳥已售完）</span></div>
     <nav class="olinks" aria-label="官方連結"><a class="ol buy" href="https://kktix.link/ed2e57e1" target="_blank" rel="noopener">購票 KKTIX</a><a class="ol buy" href="https://s.klook.com/D1ZovNedyo" target="_blank" rel="noopener">購票 Klook</a><a class="ol" href="https://www.emerge.com.tw/?_activity_detail_0.RXAc&amp;nId=241" target="_blank" rel="noopener">官方活動頁</a><a class="ol" href="https://www.facebook.com/emergemusicfest/" target="_blank" rel="noopener">Facebook</a><a class="ol" href="https://www.instagram.com/emerge_fest/" target="_blank" rel="noopener">Instagram</a><a class="ol" href="https://linktr.ee/emergefest" target="_blank" rel="noopener">所有官方連結</a></nav>
     <div class="flags" id="flags"></div>
-    <div class="note">整理時間：<span id="upd">2026/12/9</span>，已公布到<span id="wv">第七波</span>。名單和國籍以浮現祭官方 Facebook 為準；官方名單沒標國籍的幾組暫列台灣。分級依 Spotify 每月聽眾（<span class="upd">2026/12/9</span> 抓取）自動計算，點綠點可以直接開藝人頁面。樂風依網路上的樂團介紹與報導整理，卡片上有細分曲風；標「？」的是查不到可靠資料、暫時分類的。串流數字不等於現場人氣：像血肉果汁機、拍謝少年的歌迷有很多在 KKBOX 和現場，在這裡會被低估。</div>
+    <details class="note"><summary>ℹ️ 整理時間 <span id="upd">2026/12/16</span>・已公布到<span id="wv">第八波</span>・資料說明</summary><p>名單和國籍以浮現祭官方活動頁為準；官方名單沒標國籍的幾組暫列台灣。分級依 Spotify 每月聽眾（<span class="upd">2026/12/9</span> 抓取）自動計算，點聽眾數可開 Spotify 藝人頁，按「▶ 試聽」可直接播放。樂風依網路上的樂團介紹與報導整理，卡片上有細分曲風；標「？」的是查不到可靠資料、暫時分類的。串流數字不等於現場人氣：像血肉果汁機、拍謝少年的歌迷有很多在 KKBOX 和現場，在這裡會被低估。</p></details>
   </div>
 </header>
 
 <nav class="bar" aria-label="篩選">
   <div class="wrap">
+    <div class="brow"><input id="q" type="search" placeholder="搜尋藝人…" aria-label="搜尋藝人"><button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="fpanel">篩選・排列<span class="fcount" id="fcount" hidden></span><span aria-hidden="true" class="car">▾</span></button><button class="fclr" id="fclr" type="button" hidden>清除</button></div>
+    <div class="fpanel" id="fpanel" hidden>
     <div class="row">
     <label>國籍</label>
     <button class="chip" data-f="ALL" aria-pressed="true">全部</button>
@@ -236,11 +266,10 @@ footer a{color:var(--ink)}
     <button class="chip" id="mineOnly" aria-pressed="false">只看我的清單</button>
     <button class="chip" id="grpOnly" aria-pressed="false" hidden>團體想看</button>
     </div>
-    <input id="q" type="search" placeholder="搜尋藝人…" aria-label="搜尋藝人">
+    <div class="row" id="gbar"><label>樂風</label><button class="chip" data-g="ALL" aria-pressed="true">全部</button></div>
+    <div class="fdone"><button class="chip" id="fdone" type="button">完成</button></div>
+    </div>
   </div>
-</nav>
-<nav class="bar bar2nd" aria-label="樂風">
-  <div class="wrap"><div class="row" id="gbar"><label>樂風</label><button class="chip" data-g="ALL" aria-pressed="true">全部</button></div></div>
 </nav>
 
 <div class="band friendbar" id="friendbar" hidden><div class="wrap" id="friendbox"></div></div>
@@ -314,8 +343,9 @@ const igLink=a=>{const v=IG[a[0]];if(!v)return '';const hs=[].concat(v),u=h=>`ht
  if(hs.length===1)return `<a class="ig" href="${u(hs[0])}" target="_blank" rel="noopener" aria-label="${esc(a[0])} 的 Instagram（另開視窗）">IG</a>`;
  return `<details class="igm"><summary class="ig" aria-label="${esc(a[0])} 的 Instagram（${hs.length} 個帳號）">IG ${hs.length} ▾</summary><div class="igl">${hs.map(h=>`<a href="${u(h)}" target="_blank" rel="noopener">@${esc(h)}</a>`).join('')}</div></details>`};
 const spLine=a=>{const s=SP[a[0]];if(!s)return `<div class="spr"><p class="spn">Spotify 上找不到</p>${igLink(a)}</div>`;
- return `<div class="spr"><a class="sp" href="https://open.spotify.com/artist/${esc(s[0])}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>每月 <b>${fmt(s[1])}</b> 名聽眾${s[2]?'（配對待確認）':''}</a><span class="acts">${(SPX[a[0]]||[[null,'artist',s[0]]]).map(([l,t,id])=>`<button class="play" type="button" data-sp="${esc(id)}" data-t="${t==='track'?'track':'artist'}" data-n="${esc(l?l+'｜'+a[0]:a[0])}" aria-label="試聽 ${esc(l||a[0])}">▶ ${l?esc(l):'試聽'}</button>`).join('')}${igLink(a)}</span></div>`};
-const tags=a=>{const [g,u]=gOf(a);return `<span class="meta">${[NAT[a[1]],g?GN[g]+(u?'？':''):'','第'+a[3]+'波'].filter(Boolean).join(' · ')}</span>${a[3]===LATEST?'<span class="t nw">NEW</span>':''}`};
+ return `<div class="spr"><a class="sp" href="https://open.spotify.com/artist/${esc(s[0])}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><b>${fmt(s[1])}</b><span class="spl">每月聽眾${s[2]?'・待確認':''}</span></a><span class="acts">${(SPX[a[0]]||[[null,'artist',s[0]]]).map(([l,t,id])=>`<button class="play" type="button" data-sp="${esc(id)}" data-t="${t==='track'?'track':'artist'}" data-n="${esc(l?l+'｜'+a[0]:a[0])}" aria-label="試聽 ${esc(l||a[0])}">▶ ${l?esc(l):'試聽'}</button>`).join('')}${igLink(a)}</span></div>`};
+const genreLine=a=>{const [g,u,d]=gOf(a);const t=d||(g?GN[g]:'');return t?`<p class="sub2">${esc(t)}${u?' <span class="unc" title="資料不足，暫時分類">？</span>':''}</p>`:''};
+const tags=(a,withG)=>{const [g,u]=gOf(a);return `<span class="meta">${[NAT[a[1]],withG&&g?GN[g]+(u?'？':''):'','第'+a[3]+'波'].filter(Boolean).join(' · ')}</span>${a[3]===LATEST?'<span class="t nw">NEW</span>':''}`};
 
 // ===== 想看清單、分享、行程規劃 =====
 // 官方時程表：公布後填入。格式 {stages:[舞台名...], walk:{'舞台A|舞台B':分鐘}, slots:[[藝人名(同 A), 日(1|2), 'HH:MM', 'HH:MM', 舞台名]]}
@@ -568,13 +598,13 @@ function render(){
  let total=0;
  if(view==='rank'){
   const xs=A.filter(pick).sort((x,y)=>lis(y)-lis(x));total=xs.length;
-  list.innerHTML=xs.length?`<section class="tier"><h2>依 Spotify 每月聽眾排行</h2><p class="sub">長條是相對於第一名的比例；數字是 ${UPDATED} 從 Spotify 網頁版抓的</p><ol class="rank">${xs.map((a,i)=>{const n=lis(a);return `<li><span class="no">${i+1}</span><div class="rb"><div class="rh"><h3>${esc(a[0])}</h3><div class="tags">${tags(a)}${frTag(a)}${gmTag(a)}</div>${pkBtn(a)}</div><div class="bar2"><i style="width:${n>0?Math.max(.6,n/max*100):0}%"></i></div>${spLine(a)}${gmRow(a)}</div></li>`}).join('')}</ol></section>`:'';
+  list.innerHTML=xs.length?`<section class="tier"><h2>依 Spotify 每月聽眾排行</h2><p class="sub">長條是相對於第一名的比例；數字是 ${UPDATED} 從 Spotify 網頁版抓的</p><ol class="rank">${xs.map((a,i)=>{const n=lis(a);return `<li><span class="no">${i+1}</span><div class="rb"><div class="rh"><h3>${esc(a[0])}</h3><div class="tags">${tags(a,1)}${frTag(a)}${gmTag(a)}</div>${pkBtn(a)}</div><div class="bar2"><i style="width:${n>0?Math.max(.6,n/max*100):0}%"></i></div>${spLine(a)}${gmRow(a)}</div></li>`}).join('')}</ol></section>`:'';
  }else{
   list.innerHTML=tiers.map(t=>{
    const xs=A.filter(a=>tierOf(a)===t.id&&pick(a)).sort((x,y)=>lis(y)-lis(x));
    total+=xs.length;
    if(!xs.length)return '';
-   return `<section class="tier ${t.id}"><h2>${esc(t.name)}（${xs.length}）</h2><p class="sub">${esc(t.sub)}</p><div class="grid">${xs.map(a=>`<article class="a"><h3>${esc(a[0])}</h3><div class="tags">${tags(a)}${frTag(a)}${gmTag(a)}</div>${gOf(a)[2]?`<p class="sub2">${esc(gOf(a)[2])}</p>`:''}${a[4]?`<p>${esc(a[4])}</p>`:''}${spLine(a)}${gmRow(a)}${pkBtn(a)}</article>`).join('')}</div></section>`;
+   return `<section class="tier ${t.id}"><h2>${esc(t.name)}（${xs.length}）</h2><p class="sub">${esc(t.sub)}</p><div class="grid">${xs.map(a=>`<article class="a"><div class="ah"><h3>${esc(a[0])}</h3>${pkBtn(a)}</div><div class="tags">${tags(a)}${frTag(a)}${gmTag(a)}</div>${genreLine(a)}${a[4]?`<p class="desc">${esc(a[4])}</p>`:''}${spLine(a)}${gmRow(a)}</article>`).join('')}</div></section>`;
   }).join('');
  }
  empty.style.display=total?'none':'block';
@@ -616,6 +646,16 @@ list.addEventListener('click',e=>{const l=e.target.closest('a.sp');if(!l||isAndr
  const id=l.href.split('/artist/')[1];if(!id)return;e.preventDefault();
  if(isAndroid){location.href=`intent://open.spotify.com/artist/${id}#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url=${encodeURIComponent(l.href)};end`;return}
  hideSpTip();openScheme('spotify:artist:'+id);spTimer=setTimeout(()=>{if(!document.hidden)showSpTip(l.href)},1800)});
+// 篩選面板：收合、計算已套用的篩選數、一鍵清除
+{const fb=document.getElementById('fbtn'),fp=document.getElementById('fpanel'),fc=document.getElementById('fcount'),fx=document.getElementById('fclr');
+ const setOpen=o=>{fp.hidden=!o;fb.setAttribute('aria-expanded',o)};
+ fb.addEventListener('click',()=>setOpen(fp.hidden));document.getElementById('fdone').addEventListener('click',()=>{setOpen(false);fb.focus()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!fp.hidden){setOpen(false);fb.focus()}});
+ document.addEventListener('click',e=>{if(!fp.hidden&&!e.target.closest('.bar'))setOpen(false)});
+ const active=()=>[...fp.querySelectorAll('.chip[aria-pressed=true]')].filter(b=>!(b.dataset.f==='ALL'||b.dataset.g==='ALL'||b.dataset.v==='tier'));
+ const upd=()=>{const n=active().length;fc.hidden=!n;fc.textContent=n;fx.hidden=!n};
+ new MutationObserver(upd).observe(fp,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});upd();
+ fx.addEventListener('click',()=>{active().forEach(b=>b.click());['.chip[data-f="ALL"]','.chip[data-g="ALL"]','.chip[data-v="tier"]'].forEach(q=>{const b=fp.querySelector(q);if(b&&b.getAttribute('aria-pressed')!=='true')b.click()})})}
 // 試聽：底部固定播放器，重新排列清單時不會中斷播放
 {const dock=document.getElementById('dock'),F=document.getElementById('dockF'),N=document.getElementById('dockN');let cur='';
  const mark=()=>list.querySelectorAll('.play').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===cur));
