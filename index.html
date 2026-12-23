@@ -846,8 +846,12 @@ const trap=(box,e)=>{if(e.key!=='Tab')return;const f=[...box.querySelectorAll('b
 // 我的清單分享圖：全部在瀏覽器裡用 canvas 畫，不上傳任何資料
 {const bg=document.getElementById('imbg'),box=document.getElementById('imbox'),I=document.getElementById('imI'),M=document.getElementById('imM'),S=document.getElementById('imS'),D=document.getElementById('imD');
  let H=1920,file=null,job=0;const W=1080,PAD=72,SANS='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+ // 配色跟著網站當下的淺色／深色
+ const PAL={light:{bg:'#fefcf0',lat:'#0f8f5b',ink:'#0f3f2c',date:'#4a2a8f',mustH:'#d9146f',wantH:'#4a2a8f',chip:'#ffffff',chipT:'#4a2a8f',chipL:'#4a2a8f',foot:'#0f3f2c',string:'#0f3f2c'},
+  dark:{bg:'#1d1236',lat:'#2fcf8a',ink:'#fbf5e3',date:'#b79cff',mustH:'#ff5fa8',wantH:'#b79cff',chip:'#2a1c4b',chipT:'#fbf5e3',chipL:'#b79cff',foot:'#0f0823',string:'#fbf5e3'}};
+ const isDark=()=>(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';
  const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
- const banner=()=>new Promise(ok=>{const v=document.querySelector('svg.tent').cloneNode(true);v.setAttribute('xmlns','http://www.w3.org/2000/svg');v.setAttribute('width',1200);v.setAttribute('height',260);
+ const banner=P=>new Promise(ok=>{const v=document.querySelector('svg.tent').cloneNode(true);v.setAttribute('xmlns','http://www.w3.org/2000/svg');v.setAttribute('width',1200);v.setAttribute('height',260);v.querySelector('path[stroke]')?.setAttribute('stroke',P.string);
   const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(v))});
  // 依字級把團名排成一列一列；太長的團名單獨縮字
  function layout(c,names,fs){const px=fs*.62,gap=fs*.36,rows=[];let row=[],x=0;
@@ -855,28 +859,29 @@ const trap=(box,e)=>{if(e.key!=='Tab')return;const f=[...box.querySelectorAll('b
    if(row.length&&x+w>W-PAD*2){rows.push(row);row=[];x=0}row.push({n,f,w,x});x+=w+gap}
   if(row.length)rows.push(row);return {rows,h:rows.length*(fs*1.75+gap)}}
  async function draw(h){
+  const P=PAL[isDark()?'dark':'light'];
   const get=v=>A.filter(a=>picks[code(a[0])]===v).sort((x,y)=>lis(y)-lis(x)).map(a=>a[0]),must=get(2),want=get(1);
-  const secs=[['★★ 必看',must,'#d9146f','#ffffff',null],['★ 想看',want,'#ffffff','#4a2a8f','#4a2a8f']].filter(s=>s[1].length);
+  const secs=[['★★ 必看',must,'#d9146f','#ffffff',null],['★ 想看',want,P.chip,P.chipT,P.chipL]].filter(s=>s[1].length);
   const T='我的浮現祭清單必看想看組台中清水樂迷自製非官方網站'+must.join('')+want.join('');
   const wait=Promise.all([document.fonts.load('900 40px "Noto Sans TC"',T),document.fonts.load('700 30px "Noto Sans TC"',T),document.fonts.load('80px "DM Serif Display"','EMERGE FEST 2027')]).catch(()=>{});
   await Promise.race([wait,new Promise(r=>setTimeout(r,5000))]);
   const cv=document.createElement('canvas');cv.width=W;cv.height=h;const c=cv.getContext('2d');
-  c.fillStyle='#fefcf0';c.fillRect(0,0,W,h);const im=await banner();if(im)c.drawImage(im,0,0,W,234);
-  c.textBaseline='alphabetic';c.fillStyle='#0f8f5b';c.font='84px "DM Serif Display",serif';c.fillText('EMERGE FEST 2027',PAD,336);
-  c.fillStyle='#0f3f2c';c.font=`900 76px ${SANS}`;c.fillText('我的浮現祭清單',PAD,432);
-  c.fillStyle='#4a2a8f';c.font=`700 32px ${SANS}`;c.fillText('2027/2/20–21・台中清水',PAD,488);
+  c.fillStyle=P.bg;c.fillRect(0,0,W,h);const im=await banner(P);if(im)c.drawImage(im,0,0,W,234);
+  c.textBaseline='alphabetic';c.fillStyle=P.lat;c.font='84px "DM Serif Display",serif';c.fillText('EMERGE FEST 2027',PAD,336);
+  c.fillStyle=P.ink;c.font=`900 76px ${SANS}`;c.fillText('我的浮現祭清單',PAD,432);
+  c.fillStyle=P.date;c.font=`700 32px ${SANS}`;c.fillText('2027/2/20–21・台中清水',PAD,488);
   const top=530,FH=h===1920?230:130,bottom=h-FH-40,HD=66,SG=26;let fs=88,ls; // 限動底部留給 IG 的回覆列
   for(;;fs-=1){ls=secs.map(s=>layout(c,s[1],fs));if(fs<=14||ls.reduce((n,l)=>n+l.h+HD,0)+SG*(secs.length-1)<=bottom-top)break}
-  let y=top;secs.forEach((s,i)=>{c.fillStyle=i===0&&must.length?'#d9146f':'#4a2a8f';c.font=`900 36px ${SANS}`;c.fillText(`${s[0]}（${s[1].length} 組）`,PAD,y+38);y+=HD;
+  let y=top;secs.forEach((s,i)=>{c.fillStyle=i===0&&must.length?P.mustH:P.wantH;c.font=`900 36px ${SANS}`;c.fillText(`${s[0]}（${s[1].length} 組）`,PAD,y+38);y+=HD;
    for(const row of ls[i].rows){for(const t of row){rr(c,PAD+t.x,y,t.w,fs*1.75,fs*.5);c.fillStyle=s[2];c.fill();if(s[4]){c.strokeStyle=s[4];c.lineWidth=3;c.stroke()}
      c.fillStyle=s[3];c.font=`900 ${t.f}px ${SANS}`;c.textBaseline='middle';c.fillText(t.n,PAD+t.x+fs*.62,y+fs*.9);c.textBaseline='alphabetic'}y+=fs*1.75+fs*.36}y+=SG});
-  c.fillStyle='#0f3f2c';c.fillRect(0,h-FH,W,FH);c.fillStyle='#f6d98a';c.font=`900 34px ${SANS}`;c.fillText((location.host+location.pathname).replace(/\/(index\.html)?$/,''),PAD,h-FH+56);
+  c.fillStyle=P.foot;c.fillRect(0,h-FH,W,FH);c.fillStyle='#f6d98a';c.font=`900 34px ${SANS}`;c.fillText((location.host+location.pathname).replace(/\/(index\.html)?$/,''),PAD,h-FH+56);
   c.fillStyle='#fefcf0';c.font=`700 24px ${SANS}`;c.fillText('排一份自己的清單｜樂迷自製・非官方網站',PAD,h-FH+96);
   return cv}
  async function make(){const j=++job;document.querySelectorAll('.chip[data-s]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s===H));M.textContent='製作中…';D.disabled=S.disabled=true;
   try{const cv=await draw(H),blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(j!==job)return;
    file=new File([blob],`emerge-fest-2027-${H===1920?'story':'post'}.png`,{type:'image/png'});I.src=cv.toDataURL('image/png');I.alt='我的浮現祭清單分享圖';
-   S.hidden=!(navigator.canShare&&navigator.canShare({files:[file]}));M.textContent='手機也可以長按圖片儲存';D.disabled=S.disabled=false}
+   S.hidden=!(navigator.canShare&&navigator.canShare({files:[file]}));M.textContent='長按圖片也能儲存，配色跟著網站深淺色';D.disabled=S.disabled=false}
   catch(e){if(j===job)M.textContent='圖片做不出來，換個瀏覽器（Safari 或 Chrome）試試。'}}
  const close=()=>{bg.hidden=true;job++;document.body.classList.remove('noscroll');document.getElementById('shareImg').focus()};
  document.getElementById('shareImg').addEventListener('click',()=>{const msg=document.getElementById('planmsg');if(!Object.keys(picks).length){msg.textContent='先勾選幾組想看的藝人，再做分享圖。';return}
