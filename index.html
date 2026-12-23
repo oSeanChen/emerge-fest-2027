@@ -280,6 +280,33 @@ details.wbox{margin-top:10px}details.wbox summary{cursor:pointer;font-weight:900
 .ol:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
 footer .fl{margin:0 0 10px}footer .fl a{font-weight:700}
 @media(max-width:600px){.olinks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding:2px max(5vw,16px) 4px}.olinks::-webkit-scrollbar{display:none}.ol{flex:none;min-height:40px;padding:0 14px;font-size:14px}}
+/* 全陣容總覽、分享圖 */
+.ovbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:1000px;min-height:52px;margin-top:18px;padding:0 20px;border-radius:14px;border:3px solid var(--ink);background:var(--butter);color:#0f3f2c;font:900 18px "Noto Sans TC",sans-serif;cursor:pointer}
+.ovbtn:hover{filter:brightness(1.04)}.ovbtn:focus-visible,.on:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.ovbg{position:fixed;inset:0;z-index:15;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.ovbg[hidden],.imbg[hidden]{display:none}
+.ovh{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:3px solid var(--ink);padding:10px max(4vw,14px)}
+.ovh>div,.ovb{max-width:1240px;margin:0 auto}
+.ovt{display:flex;align-items:center;justify-content:space-between;gap:12px}.ovt h2{margin:0;font-size:22px;font-weight:900}
+.ovs{display:flex;gap:6px;margin-top:8px}.ovs .chip{min-height:38px;padding:0 13px;font-size:14px}
+.ovb{padding:4px max(4vw,14px) 32px}.ovb .sub{margin:12px 0 0;font-size:14px;font-weight:700;color:var(--soft)}
+.ovg{padding:10px 0 8px;border-bottom:1.5px dashed light-dark(#0f3f2c33,#fbf5e333)}
+.ovg h3{margin:0 0 2px;font-size:14px;font-weight:900;color:var(--mag)}
+.onl{display:flex;flex-wrap:wrap;gap:0 4px;margin:0 -6px;padding:0;list-style:none}.onl li{max-width:100%}
+.on{border:0;background:none;color:inherit;font:700 15px/1.3 "Noto Sans TC",sans-serif;padding:4px 6px;min-height:30px;border-radius:8px;text-align:left;cursor:pointer}
+.on:hover{background:light-dark(#0f3f2c14,#ffffff1f)}
+.on.top{font-size:18px;font-weight:900}.on.up{font-size:16px;font-weight:900}
+.on small{font-size:11px;font-weight:900;margin-left:4px}.on small.TW{color:var(--green)}.on small.JP{color:var(--mag)}.on small.KR{color:var(--purple)}.on small.TH{color:var(--orange)}.on small.MY{color:light-dark(#0e7490,#67e8f9)}.on small.HK{color:light-dark(#9a6a00,#f6d98a)}
+.on.p1{background:light-dark(#efe7fb,#3a2a63)}.on.p2{background:var(--mag);color:#fff}.on.p2 small{color:#fff}
+@media(min-width:900px){.on{font-size:16px}.on.top{font-size:23px}.on.up{font-size:19px}}
+.imbg{position:fixed;inset:0;z-index:20;background:rgba(15,20,30,.55);display:grid;place-items:center;padding:12px}
+.imbox{width:min(440px,100%);max-height:calc(100dvh - 24px);overflow:auto;background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:14px 16px 16px;outline:0}
+.imbox .ovs{justify-content:center;margin:6px 0 10px}
+.imbox img{display:block;margin:0 auto;max-width:100%;max-height:56dvh;border-radius:10px;border:1px solid light-dark(#0f3f2c33,#fbf5e333)}
+.imbox p{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--soft);text-align:center}
+.ima{display:flex;gap:8px;justify-content:center;margin-top:12px}.ima .copy{margin:0}.ima [hidden]{display:none}
+.offbar{background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;text-align:center;padding:8px 16px}.offbar[hidden]{display:none}
+@media(max-width:600px){.fbtn .xs{display:none}}
 .empty{font-weight:700;padding:20px 0;display:none}
 footer{border-top:3px solid var(--green);font-size:14px;color:var(--soft)}
 footer a{color:var(--ink)}
@@ -289,6 +316,7 @@ footer a{color:var(--ink)}
 </style>
 </head>
 <body>
+<div class="offbar" id="offbar" role="status" hidden>📴 目前離線，顯示的是上次存下的陣容；試聽和團體要等連上網路才能用</div>
 <header class="band hero">
   <button class="themebtn" id="themeBtn" type="button"></button>
   <div class="wrap">
@@ -306,6 +334,7 @@ footer a{color:var(--ink)}
     <p class="unoff">🙋 樂迷自製・非官方網站，資訊以官方公告為準</p>
     <div class="meta"><span>📅 2027/2/20（六）– 2/21（日）</span><span class="cd" id="cd" hidden></span><span>📍 台中清水鰲峰山運動公園</span><span>🎟 雙日預售 NT$3,333｜單日 NT$1,999（早鳥已售完）</span></div>
     <nav class="olinks" aria-label="官方連結"><a class="ol buy" href="https://kktix.link/ed2e57e1" target="_blank" rel="noopener">購票 KKTIX</a><a class="ol buy" href="https://s.klook.com/D1ZovNedyo" target="_blank" rel="noopener">購票 Klook</a><a class="ol" href="https://www.emerge.com.tw/?_activity_detail_0.RXAc&amp;nId=241" target="_blank" rel="noopener">官方活動頁</a><a class="ol" href="https://www.facebook.com/emergemusicfest/" target="_blank" rel="noopener">Facebook</a><a class="ol" href="https://www.instagram.com/emerge_fest/" target="_blank" rel="noopener">Instagram</a><a class="ol" href="https://linktr.ee/emergefest" target="_blank" rel="noopener">所有官方連結</a></nav>
+    <button class="ovbtn" type="button" data-ov aria-haspopup="dialog">👀 一眼看全陣容<span id="ovn"></span></button>
     <div class="flags" id="flags"></div>
     <details class="note"><summary>ℹ️ 整理時間 <span id="upd">2026/12/16</span>・已公布到<span id="wv">第八波</span>・資料說明</summary><p>名單和國籍以浮現祭官方活動頁為準；官方名單沒標國籍的幾組暫列台灣。分級依 Spotify 每月聽眾（<span class="upd">2026/12/9</span> 抓取）自動計算，點聽眾數可開 Spotify 藝人頁，按「▶ 試聽」可直接播放。樂風依網路上的樂團介紹與報導整理，卡片上有細分曲風；標「？」的是查不到可靠資料、暫時分類的。串流數字不等於現場人氣：像血肉果汁機、拍謝少年的歌迷有很多在 KKBOX 和現場，在這裡會被低估。</p></details>
   </div>
@@ -313,7 +342,7 @@ footer a{color:var(--ink)}
 
 <nav class="bar" aria-label="篩選">
   <div class="wrap">
-    <div class="brow"><input id="q" type="search" placeholder="搜尋藝人…" aria-label="搜尋藝人"><button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="fpanel">篩選・排列<span class="fcount" id="fcount" hidden></span><span aria-hidden="true" class="car">▾</span></button><button class="fclr" id="fclr" type="button" hidden>清除</button></div>
+    <div class="brow"><input id="q" type="search" placeholder="搜尋藝人…" aria-label="搜尋藝人"><button class="fclr" type="button" data-ov aria-haspopup="dialog">總覽</button><button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="fpanel">篩選<span class="xs">・排列</span><span class="fcount" id="fcount" hidden></span><span aria-hidden="true" class="car">▾</span></button><button class="fclr" id="fclr" type="button" hidden>清除</button></div>
     <div class="fpanel" id="fpanel" hidden>
     <div class="row"><label>國籍</label><span class="chips" id="natChips"></span></div>
     <div class="row">
@@ -340,7 +369,8 @@ footer a{color:var(--ink)}
     <button class="chip" data-m="any" aria-pressed="false">團體任一人想看</button>
     <button class="chip" data-m="half" aria-pressed="false">半數以上想看</button></div>
   <div class="planctl">
-    <button class="copy" id="share">分享我的清單</button>
+    <button class="copy" id="shareImg" aria-haspopup="dialog">做成分享圖</button>
+    <button class="ghost" id="share">複製清單連結</button>
     <button class="ghost" id="copyList">複製文字清單</button>
     <button class="ghost" id="demo" aria-pressed="false">用示意時程表試玩</button>
     <button class="ghost" id="clear">清空我的清單</button>
@@ -349,6 +379,15 @@ footer a{color:var(--ink)}
   <p id="planmsg" aria-live="polite"></p>
   <div id="planout"></div>
 </div></section>
+<div class="ovbg" id="ovbg" role="dialog" aria-modal="true" aria-labelledby="ovT" tabindex="-1" hidden>
+  <div class="ovh"><div><div class="ovt"><h2 id="ovT">全陣容</h2><button class="shx" type="button" id="ovX" aria-label="關閉總覽">✕</button></div>
+  <div class="ovs" role="group" aria-label="分組方式"><button class="chip" data-o="tier">分級</button><button class="chip" data-o="wave">波次</button><button class="chip" data-o="nat">國籍</button><button class="chip" data-o="genre">樂風</button></div></div></div>
+  <div class="ovb" id="ovB"></div></div>
+<div class="imbg" id="imbg" hidden><div class="imbox" id="imbox" role="dialog" aria-modal="true" aria-labelledby="imT" tabindex="-1">
+  <div class="ovt"><h2 id="imT">我的清單分享圖</h2><button class="shx" type="button" id="imX" aria-label="關閉">✕</button></div>
+  <div class="ovs" role="group" aria-label="圖片尺寸"><button class="chip" data-s="1920">限動 9:16</button><button class="chip" data-s="1350">貼文 4:5</button></div>
+  <img id="imI" alt=""><p id="imM" aria-live="polite"></p>
+  <div class="ima"><button class="copy" id="imS" type="button" hidden>分享</button><button class="ghost" id="imD" type="button">下載圖片</button></div></div></div>
 <div class="shbg" id="shbg" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" tabindex="-1"></div></div>
 <div class="dock" id="dock" hidden role="region" aria-label="Spotify 試聽"><div class="dockh"><b id="dockN"></b><button type="button" id="dockX">✕ 關閉</button></div><iframe id="dockF" title="Spotify 試聽" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
 <button class="mybar" id="mybar" hidden>我的清單 <b id="mycount">0</b> 組・看行程 ↓</button>
@@ -486,7 +525,7 @@ function renderFriend(){
  box.innerHTML=`<p>你打開的是朋友分享的清單：${n} 組，其中 ${common} 組你也勾了。卡片上會標出「朋友想看／必看」。</p><button class="ghost" id="frAdd">把朋友的清單加進我的</button><button class="ghost" id="frBoth" aria-pressed="${both}">只看我們都想看的</button><button class="ghost" id="frClose">關閉</button>`;
 }
 function readHash(){friend=decode(decodeURIComponent(location.hash.slice(1)));if(!friend)both=false;renderFriend();render()}
-function refresh(){save();render();renderPlan();renderFriend();pushPicks()}
+function refresh(){save();render();renderPlan();renderFriend();if(window.reOv)reOv();pushPicks()}
 
 // ===== 團體同步（Firebase） =====
 const CFG=window.FIREBASE_CONFIG;
@@ -534,13 +573,13 @@ function forget(g,msg){stopSubs();myGroups=myGroups.filter(x=>x.id!==g);sv(GKEY,
  if(gid===g){gid=null;gowner='';gbanned={};members={};joined=false;mode='me';setUrl()}
  if(myGroups[0])openGroup(myGroups[0].id).then(()=>{if(msg){gErr=msg;renderGroup()}});else{gErr=msg||'';renderAll()}}
 async function openGroup(g){
- stopSubs();
+ stopSubs();let first=true;
  gErr='';members={};joined=false;gowner='';gbanned={};
  try{const s=await F.getDoc(gref(g));if(!s.exists()){gErr='找不到這個團體，連結可能打錯了。';gid=null;myGroups=myGroups.filter(x=>x.id!==g);sv(GKEY,myGroups);setUrl();renderAll();return}
   gid=g;gname=String(s.data().name||'我的團體');gowner=s.data().owner||'';gbanned=s.data().banned||{};remember();setUrl();
   gunsub=F.onSnapshot(gref(g),d=>{if(gid!==g)return;if(!d.exists()){forget(g,'「'+gname+'」已被建立者刪除。');return}
    const x=d.data();gname=String(x.name||'我的團體');gowner=x.owner||'';gbanned=x.banned||{};remember();renderGroup()},()=>{});
-  unsub=F.onSnapshot(F.collection(fb.db,'groups',g,'members'),qs=>{members={};qs.forEach(d=>members[d.id]=d.data());joined=!!members[uid];renderAll()},()=>{if(gid!==g)return;gErr='同步中斷，重新整理頁面試試。';renderGroup()});
+  unsub=F.onSnapshot(F.collection(fb.db,'groups',g,'members'),qs=>{members={};qs.forEach(d=>members[d.id]=d.data());joined=!!members[uid];if(first){first=false;syncBack()}renderAll()},()=>{if(gid!==g)return;gErr='同步中斷，重新整理頁面試試。';renderGroup()});
  }catch(e){gErr='讀取團體失敗，請稍後再試。';renderGroup()}
 }
 async function createGroup(name,nk){
@@ -553,6 +592,8 @@ async function createGroup(name,nk){
 async function joinGroup(nk){nick=nk;sv(NKEY,nick);await F.setDoc(mref(gid,uid),{name:nk,picks,where:null,updatedAt:F.serverTimestamp()})}
 let pushT=null;
 function pushPicks(){if(!gid||!joined||!fb)return;clearTimeout(pushT);pushT=setTimeout(()=>F.updateDoc(mref(gid,uid),{picks,updatedAt:F.serverTimestamp()}).catch(()=>{gErr='清單同步失敗，檢查一下網路。';renderGroup()}),700)}
+// 剛連上團體時，若本機清單和團體裡的不同（例如離線時改過），以本機為準補傳一次
+function syncBack(){if(!joined||!Object.keys(picks).length)return;const p=(members[uid]&&members[uid].picks)||{},ks=new Set([...Object.keys(p),...Object.keys(picks)]);if([...ks].some(k=>p[k]!==picks[k]))pushPicks()}
 async function setWhere(w){if(!gid||!joined)return;await F.updateDoc(mref(gid,uid),{where:w?{...w,at:F.serverTimestamp()}:null,updatedAt:F.serverTimestamp()})}
 async function leaveGroup(){if(!gid)return;const g=gid;if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}
  try{if(joined)await F.deleteDoc(mref(g,uid))}catch(e){}
@@ -598,6 +639,7 @@ function renderGroupInner(el){
  document.querySelectorAll('.chip[data-m]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===mode));
  const err=gErr?`<p class="err">${esc(gErr)}</p>`:'';
  if(!CFG){el.innerHTML='<h3>團體</h3><p>團體功能需要部署到網站後才能使用。</p>';return}
+ if(navigator.onLine===false&&!gid){el.innerHTML=`<h3>團體</h3><p>目前離線。${myGroups[0]?`連上網路後會自動回到「${esc(myGroups[0].name)}」，`:'連上網路後就能使用團體，'}現在勾選的清單會先存在這支手機。</p>`;return}
  if(!fb||!uid){el.innerHTML='<h3>團體</h3><p>連線中…</p>'+err;return}
  const switcher=myGroups.length>1?`<div class="f"><select id="gSwitch" aria-label="切換團體">${myGroups.map(g=>`<option value="${esc(g.id)}"${g.id===gid?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div>`:'';
  if(!gid){el.innerHTML=`<h3>建立團體</h3><p>建立後把邀請連結傳到群組，朋友點開輸入暱稱就加入，大家的勾選會即時同步。</p>${err}
@@ -732,11 +774,12 @@ document.addEventListener('click',e=>{const l=e.target.closest('#list a.sp, #she
  const TN=Object.fromEntries(tiers.map(t=>[t.id,t.name]));
  const html=a=>{const s=SP[a[0]];return `<div class="shh"><div><h2 id="shT">${esc(a[0])}</h2><div class="tags">${tags(a)}<span class="t w">${esc(TN[tierOf(a)]||'')}</span></div></div><button class="shx" type="button" aria-label="關閉">✕</button></div>${genreLine(a)}${a[4]?`<p class="desc">${esc(a[4])}</p>`:''}${spLine(a,1)}<div class="shf">${pkBtn(a)}${gmRow(a)}</div>`};
  const open=i=>{cur=i;track('介紹/'+A[i][0]);back=document.activeElement;sh.innerHTML=html(A[i]);bg.hidden=false;document.body.classList.add('noscroll');document.dispatchEvent(new Event('sheetopen'));sh.focus()};
- const close=()=>{if(bg.hidden)return;bg.hidden=true;cur=-1;document.body.classList.remove('noscroll');if(back&&back.isConnected)back.focus()};
+ const close=()=>{if(bg.hidden)return;bg.hidden=true;cur=-1;if(document.getElementById('ovbg').hidden)document.body.classList.remove('noscroll');if(back&&back.isConnected)back.focus()};
+ window.openSheet=open;
  window.reSheet=()=>{if(cur>=0){sh.innerHTML=html(A[cur]);document.dispatchEvent(new Event('sheetopen'))}};
  list.addEventListener('click',e=>{if(e.target.closest('.pk,.play,a,.gmr,input'))return;const c=e.target.closest('[data-i]');if(c)open(+c.dataset.i)});
  bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('.shx'))close()});
- document.addEventListener('keydown',e=>{if(bg.hidden)return;if(e.key==='Escape'){close();return}
+ document.addEventListener('keydown',e=>{if(bg.hidden)return;if(e.key==='Escape'){e.preventDefault();close();return}
   if(e.key==='Tab'){const f=[...sh.querySelectorAll('button,a[href]')];if(!f.length)return;const fi=f[0],la=f[f.length-1];if(e.shiftKey&&(document.activeElement===fi||document.activeElement===sh)){e.preventDefault();la.focus()}else if(!e.shiftKey&&document.activeElement===la){e.preventDefault();fi.focus()}}});
 }
 // 頁首三角旗擺動
@@ -762,7 +805,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('#list a.sp, #she
  const g=e.target.closest('a.ig');if(g)track('IG/'+(document.getElementById('shT')||{}).textContent);
  const fl=e.target.closest('.flag[data-nat]');if(fl)track('篩選國籍/'+fl.dataset.nat);
  const ch=e.target.closest('.chip[data-g]');if(ch&&ch.dataset.g!=='ALL')track('篩選樂風/'+ch.dataset.g)});
-document.getElementById('share').addEventListener('click',async()=>{track('動作/分享清單');
+document.getElementById('share').addEventListener('click',async()=>{track('動作/複製清單連結');
  const msg=document.getElementById('planmsg');if(!Object.keys(picks).length){msg.textContent='先勾選幾組想看的藝人再分享。';return}
  const url=PUBLIC_URL+'#'+encode(picks);const box=document.getElementById('sharebox'),inp=document.getElementById('shareurl');box.hidden=false;inp.value=url;
  try{await navigator.clipboard.writeText(url);msg.textContent='連結已複製，貼給朋友就行了！'}catch(err){inp.select();msg.textContent='請長按或手動複製下面的連結。'}});
@@ -781,6 +824,76 @@ document.getElementById('friendbox').addEventListener('click',e=>{const id=e.tar
  else if(id==='frBoth'){both=!both;refresh()}
  else if(id==='frClose'){friend=null;both=false;try{history.replaceState(null,'',location.pathname+location.search)}catch(err){location.hash=''}refresh()}});
 let planVisible=false;try{const io=new IntersectionObserver(es=>{planVisible=es[0].isIntersecting;document.getElementById('mybar').hidden=!Object.keys(picks).length||planVisible});io.observe(document.getElementById('plan'))}catch(err){}
+// 全陣容總覽：一頁列出所有團名，點團名看介紹
+const trap=(box,e)=>{if(e.key!=='Tab')return;const f=[...box.querySelectorAll('button')].filter(b=>!b.hidden);if(!f.length)return;const a=document.activeElement,x=f[0],y=f[f.length-1];
+ if(e.shiftKey&&(a===x||a===box)){e.preventDefault();y.focus()}else if(!e.shiftKey&&a===y){e.preventDefault();x.focus()}};
+{const bg=document.getElementById('ovbg'),B=document.getElementById('ovB');let by='tier',back=null;
+ document.getElementById('ovn').textContent=`（${A.length} 組）`;document.getElementById('ovT').textContent=`全陣容 ${A.length} 組`;
+ const waves=[...new Set(A.map(a=>a[3]))].sort((x,y)=>y-x);
+ const groups={tier:()=>tiers.map(t=>[t.name,a=>tierOf(a)===t.id]),wave:()=>waves.map(w=>['第 '+w+' 波'+(w===LATEST?'・最新':''),a=>a[3]===w]),
+  nat:()=>NATS.map(k=>[NAT[k]||k,a=>a[1]===k]),genre:()=>[...Object.keys(GN).map(k=>[GN[k],a=>gOf(a)[0]===k]),['樂風待補',a=>!gOf(a)[0]]]};
+ const name=a=>{const p=picks[code(a[0])]||0;return `<li><button type="button" class="on ${tierOf(a)}${p?' p'+p:''}" data-i="${A.indexOf(a)}">${p?'★ ':''}${esc(a[0])}${a[1]!=='TW'&&by!=='nat'?`<small class="${a[1]}">${a[1]}</small>`:''}</button></li>`};
+ const paint=()=>{document.querySelectorAll('.chip[data-o]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.o===by));
+  B.innerHTML='<p class="sub">字越大代表 Spotify 每月聽眾越多；點團名看介紹和試聽，★ 是你勾選的。</p>'+groups[by]().map(([t,fn])=>{const xs=A.filter(fn).sort((x,y)=>lis(y)-lis(x));return xs.length?`<section class="ovg"><h3>${esc(t)}（${xs.length}）</h3><ul class="onl">${xs.map(name).join('')}</ul></section>`:''}).join('')};
+ const close=()=>{bg.hidden=true;document.body.classList.remove('noscroll');if(back&&back.isConnected)back.focus()};
+ window.reOv=()=>{if(!bg.hidden)paint()};
+ document.querySelectorAll('[data-ov]').forEach(b=>b.addEventListener('click',()=>{track('動作/全陣容總覽');back=b;paint();bg.hidden=false;bg.scrollTop=0;document.body.classList.add('noscroll');bg.focus()}));
+ document.querySelectorAll('.chip[data-o]').forEach(b=>b.addEventListener('click',()=>{by=b.dataset.o;paint();bg.scrollTop=0}));
+ B.addEventListener('click',e=>{const b=e.target.closest('.on');if(b)openSheet(+b.dataset.i)});
+ document.getElementById('ovX').addEventListener('click',close);
+ document.addEventListener('keydown',e=>{if(bg.hidden||e.defaultPrevented||!document.getElementById('shbg').hidden)return;if(e.key==='Escape')close();else trap(bg,e)});
+}
+// 我的清單分享圖：全部在瀏覽器裡用 canvas 畫，不上傳任何資料
+{const bg=document.getElementById('imbg'),box=document.getElementById('imbox'),I=document.getElementById('imI'),M=document.getElementById('imM'),S=document.getElementById('imS'),D=document.getElementById('imD');
+ let H=1920,file=null,job=0;const W=1080,PAD=72,SANS='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+ const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+ const banner=()=>new Promise(ok=>{const v=document.querySelector('svg.tent').cloneNode(true);v.setAttribute('xmlns','http://www.w3.org/2000/svg');v.setAttribute('width',1200);v.setAttribute('height',260);
+  const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(v))});
+ // 依字級把團名排成一列一列；太長的團名單獨縮字
+ function layout(c,names,fs){const px=fs*.62,gap=fs*.36,rows=[];let row=[],x=0;
+  for(const n of names){let f=fs;c.font=`900 ${f}px ${SANS}`;let w=c.measureText(n).width+px*2;if(w>W-PAD*2){f=fs*(W-PAD*2-px*2)/(w-px*2);w=W-PAD*2}
+   if(row.length&&x+w>W-PAD*2){rows.push(row);row=[];x=0}row.push({n,f,w,x});x+=w+gap}
+  if(row.length)rows.push(row);return {rows,h:rows.length*(fs*1.75+gap)}}
+ async function draw(h){
+  const get=v=>A.filter(a=>picks[code(a[0])]===v).sort((x,y)=>lis(y)-lis(x)).map(a=>a[0]),must=get(2),want=get(1);
+  const secs=[['★★ 必看',must,'#d9146f','#ffffff',null],['★ 想看',want,'#ffffff','#4a2a8f','#4a2a8f']].filter(s=>s[1].length);
+  const T='我的浮現祭清單必看想看組台中清水樂迷自製非官方網站'+must.join('')+want.join('');
+  const wait=Promise.all([document.fonts.load('900 40px "Noto Sans TC"',T),document.fonts.load('700 30px "Noto Sans TC"',T),document.fonts.load('80px "DM Serif Display"','EMERGE FEST 2027')]).catch(()=>{});
+  await Promise.race([wait,new Promise(r=>setTimeout(r,5000))]);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=h;const c=cv.getContext('2d');
+  c.fillStyle='#fefcf0';c.fillRect(0,0,W,h);const im=await banner();if(im)c.drawImage(im,0,0,W,234);
+  c.textBaseline='alphabetic';c.fillStyle='#0f8f5b';c.font='84px "DM Serif Display",serif';c.fillText('EMERGE FEST 2027',PAD,336);
+  c.fillStyle='#0f3f2c';c.font=`900 76px ${SANS}`;c.fillText('我的浮現祭清單',PAD,432);
+  c.fillStyle='#4a2a8f';c.font=`700 32px ${SANS}`;c.fillText('2027/2/20–21・台中清水',PAD,488);
+  const top=530,FH=h===1920?230:130,bottom=h-FH-40,HD=66,SG=26;let fs=88,ls; // 限動底部留給 IG 的回覆列
+  for(;;fs-=1){ls=secs.map(s=>layout(c,s[1],fs));if(fs<=14||ls.reduce((n,l)=>n+l.h+HD,0)+SG*(secs.length-1)<=bottom-top)break}
+  let y=top;secs.forEach((s,i)=>{c.fillStyle=i===0&&must.length?'#d9146f':'#4a2a8f';c.font=`900 36px ${SANS}`;c.fillText(`${s[0]}（${s[1].length} 組）`,PAD,y+38);y+=HD;
+   for(const row of ls[i].rows){for(const t of row){rr(c,PAD+t.x,y,t.w,fs*1.75,fs*.5);c.fillStyle=s[2];c.fill();if(s[4]){c.strokeStyle=s[4];c.lineWidth=3;c.stroke()}
+     c.fillStyle=s[3];c.font=`900 ${t.f}px ${SANS}`;c.textBaseline='middle';c.fillText(t.n,PAD+t.x+fs*.62,y+fs*.9);c.textBaseline='alphabetic'}y+=fs*1.75+fs*.36}y+=SG});
+  c.fillStyle='#0f3f2c';c.fillRect(0,h-FH,W,FH);c.fillStyle='#f6d98a';c.font=`900 34px ${SANS}`;c.fillText((location.host+location.pathname).replace(/\/(index\.html)?$/,''),PAD,h-FH+56);
+  c.fillStyle='#fefcf0';c.font=`700 24px ${SANS}`;c.fillText('排一份自己的清單｜樂迷自製・非官方網站',PAD,h-FH+96);
+  return cv}
+ async function make(){const j=++job;document.querySelectorAll('.chip[data-s]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s===H));M.textContent='製作中…';D.disabled=S.disabled=true;
+  try{const cv=await draw(H),blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(j!==job)return;
+   file=new File([blob],`emerge-fest-2027-${H===1920?'story':'post'}.png`,{type:'image/png'});I.src=cv.toDataURL('image/png');I.alt='我的浮現祭清單分享圖';
+   S.hidden=!(navigator.canShare&&navigator.canShare({files:[file]}));M.textContent='手機也可以長按圖片儲存';D.disabled=S.disabled=false}
+  catch(e){if(j===job)M.textContent='圖片做不出來，換個瀏覽器（Safari 或 Chrome）試試。'}}
+ const close=()=>{bg.hidden=true;job++;document.body.classList.remove('noscroll');document.getElementById('shareImg').focus()};
+ document.getElementById('shareImg').addEventListener('click',()=>{const msg=document.getElementById('planmsg');if(!Object.keys(picks).length){msg.textContent='先勾選幾組想看的藝人，再做分享圖。';return}
+  msg.textContent='';track('動作/做分享圖');I.removeAttribute('src');bg.hidden=false;document.body.classList.add('noscroll');box.focus();make()});
+ document.querySelectorAll('.chip[data-s]').forEach(b=>b.addEventListener('click',()=>{H=+b.dataset.s;make()}));
+ S.addEventListener('click',async()=>{track('動作/分享圖片');try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')M.textContent='沒辦法直接分享，請長按圖片儲存。'}});
+ D.addEventListener('click',()=>{track('動作/下載圖片');const u=URL.createObjectURL(file),l=document.createElement('a');l.href=u;l.download=file.name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)});
+ document.getElementById('imX').addEventListener('click',close);bg.addEventListener('click',e=>{if(e.target===bg)close()});
+ document.addEventListener('keydown',e=>{if(bg.hidden)return;if(e.key==='Escape')close();else trap(box,e)});
+}
+// 離線：註冊 sw.js；斷線時顯示提示，連回來後自動重連團體
+{const bar=document.getElementById('offbar'),upd=()=>{bar.hidden=navigator.onLine!==false};upd();
+ window.addEventListener('offline',upd);
+ window.addEventListener('online',()=>{upd();if(!fb)return;gErr='';if(!uid)F.signInAnonymously(fb.auth).catch(()=>{});else if(!gid){const g=new URLSearchParams(location.search).get('g')||(myGroups[0]&&myGroups[0].id);if(g)openGroup(g)}renderGroup()});
+ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
+  const fonts=()=>navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage({fonts:performance.getEntriesByType('resource').map(x=>x.name).filter(n=>/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(n))})).catch(()=>{});
+  if(document.readyState==='complete')setTimeout(fonts,3000);else window.addEventListener('load',()=>setTimeout(fonts,3000))}}
 window.addEventListener('hashchange',readHash);
 readHash();renderPlan();initFb();
 }

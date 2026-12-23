@@ -10,6 +10,7 @@
 |---|---|
 | `index.html` | 頁面與程式 |
 | `data.js` | 陣容、Spotify 聽眾、樂風、官方 IG 帳號、官方時程表、舞台座標（**每週更新只改這個檔案**） |
+| `sw.js` | 離線支援（Service Worker）。網頁、`data.js`、`config.js` 都先抓網路版本，更新資料不用改這個檔；只有新增需要離線使用的檔案，或要強制清掉舊快取時，才改 `CORE` 清單和 `CACHE` 版本號 |
 | `config.js` | Firebase 網頁設定（部署前要填） |
 | `firebase.js` | 打包好的 Firebase SDK（不用動） |
 | `firestore.rules` | 資料庫安全規則（貼到 Firebase 主控台） |
