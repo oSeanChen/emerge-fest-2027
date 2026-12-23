@@ -1,0 +1,4 @@
+# 本機測試產生的 log
+*.log
+node_modules/
+.DS_Store

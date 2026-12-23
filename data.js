@@ -135,7 +135,8 @@ const GE={
 };
 // SPX：合作演出的多組試聽 [按鈕文字, 'artist'|'track', Spotify ID]；有設定時取代原本單一「試聽」按鈕
 const SPX={
- 'GX 鼓鼓呂思緯 蕭秉治 x Tilly Birds':[['Tilly Birds','artist','4esoPgrgPKbWa6gwU8EGmH'],['GX','artist','288ePKcM3N0VLXFIGuv4LV'],['合作曲','track','11kXCqe1JJzDtExxxEEyl1']]
+ 'GX 鼓鼓呂思緯 蕭秉治 x Tilly Birds':[['Tilly Birds','artist','4esoPgrgPKbWa6gwU8EGmH'],['GX','artist','288ePKcM3N0VLXFIGuv4LV'],['合作曲','track','11kXCqe1JJzDtExxxEEyl1']],
+ '林潔心・賴奕泓 Lazyhong':[['林潔心','artist','3wVMSx6wqCYFZ6Q6vqIFCx'],['賴奕泓','artist','4n0pWvKeByJ8apOVaU2K39']]
 };
 // IG：官方 Instagram 帳號（取自官方活動頁 lineup.html 每組卡片的連結）；合作演出可用陣列列出多個帳號
 const IG={
