@@ -1,7 +1,7 @@
 // 浮現祭 2027 陣容資料（每週更新只需要改這個檔案）
 // 注意：A 裡的藝人名稱不要改動，使用者的清單是用名稱算出的代碼辨識藝人。
 (function(){
-const UPDATED='2026/12/23';
+const UPDATED='2026/12/30';
 // A：[名稱, 國籍代碼, 類型('idol'＝偶像), 第幾波, 簡介]
 const A=[
  ['拍謝少年 Sorry Youth','TW','top',6,'2005 年成軍的三人台語搖滾樂團，作品有《海口味》《兄弟沒夢不應該》《歹勢好勢》，2024 年發行《噪音公寓》'],
@@ -78,38 +78,49 @@ const A=[
  ['普通隊長 Captain Ordinary','TW','new',9,'高雄出身的三人旋律龐克樂團，學生時期以「鳳商隊長」起步，2024 年發行滅火器皮皮製作的首張同名專輯，代表作〈打氣歌〉'],
  ['應聲倒地','TW','new',9,'2023 年成團的四人獨立搖滾樂團，2025 年發行首張 EP《耳東有爾》，收錄〈我愛你〉〈爾爾〉，2026 年底推出單曲〈冬夜〉'],
  ['Little Shy on Allen Street','TW','new',9,'2014 年成軍、來自新北的樂團，以民謠吉他交織失真搖滾，2022 年發行專輯《Suffering》，2023 年入圍金音獎最佳樂團'],
- ['林潔心・賴奕泓 Lazyhong','TW','new',9,'饒舌歌手林潔心 2023 年發行全創作專輯《紙飛機》；南投出身、政大黑音的賴奕泓同年推出首張 EP《口音與天氣》，本場兩人同台'],
+ ['林潔心','TW','new',9,'饒舌創作歌手，參加《大嘻哈時代2》以〈等我回家〉受到注目，2023 年發行首張全創作專輯《紙飛機》'],
+ ['賴奕泓 Lazyhong','TW','new',9,'南投出身的饒舌歌手，來自政大黑音與糯米街，包辦詞曲與編曲，首張 EP《口音與天氣》以取樣與 Lo-Fi 質感為主'],
  ['LOLOET','JP','new',9,'前偶像和田彩花 2023 年在巴黎留學期間與東京樂手組成的另類氛圍樂團，2026 年發行首張專輯《環響音》並在澀谷 WWW 辦首次專場'],
+ ['윤마치 (MRCH)','KR','mid',10,'2019 年出道的韓國創作歌手，延世大學作曲背景，代表作〈Surrender〉，參與過 TWICE〈Talk That Talk〉創作，2025 年登上仁川 Pentaport 搖滾音樂節'],
+ ['hue','TW','mid',10,'2017 年成軍的三人搖滾樂團，2020 年發行首張專輯《hue》，代表作〈爛情歌〉，獲樂團節目《一起聽團吧》冠軍'],
+ ['紙鳶 Seizer','TW','new',10,'台中五人搖滾樂團，曲風結合 Emo 與 Grunge，入選街聲十大新音樂人，2026 年發行第二張專輯《缺頁的名冊》'],
+ ['DrunkMonk 撞克茫客','TW','new',10,'2020 年台北成軍的五人硬式搖滾樂團，2023 年發行首張 EP《Moonlight Safari》，2025 年獲貢寮海洋音樂大賞'],
+ ['OHAN','TW','new',10,'本名吳政翰的創作歌手，以中、英、韓文寫歌，2026 年 11 月發行英搖風格專輯《O725》，並與韓國樂團 BØJEONG 主唱 KangHmm 合作'],
+ ['luvis','JP','mid',10,'京都宇治出身的創作歌手兼吉他手，融合爵士、靈魂與另類搖滾，2024、2025 年連續登上 SXSW，2025 年演出 SUMMER SONIC'],
+ ['ギョウザマン（餃子人）','JP','new',10,''],
+ ['FuturePeerClub','KR','new',10,'2025 年出道的韓國五人流行搖滾樂團，2026 年發行《LOVE & TROUBLE》，並登上釜山國際搖滾音樂節與 Grand Mint Festival'],
 ];
 // SP：Spotify [藝人 ID, 每月聽眾, 配對待確認?]；null＝找不到
 const SP={
- '美秀集團':['3n16EAnJtz6SZGx2zJssrI',694385],'TRASH':['3KZMUYrA5eIfgZdIFRmNe4',391854],'康士坦的變化球 KST':['4fmdz90I7bCk35iK6GZ9fK',117487],
- 'Crispy 脆樂團':['5AO5nzx14PfLNfVgYVd0rw',317708],'甜約翰 Sweet John':['78UcIEW1VFh2WOgNk0E7mm',134306],'血肉果汁機 Flesh Juicer':['78ltY2tUrZpkWJ9CWYGZfl',39039],
- '拍謝少年 Sorry Youth':['6c4IBMTcnFDhsKHXNSBBvp',50345],'溫蒂漫步 Wendy Wander':['5YVLwkimiEhl8L409NfySF',200531],'溫室雜草 Easy Weeds':['6DZ6tvZTWTDO1vEBvUYfbP',103387],
- 'イルカポリス 海豚刑警':['5F14oggNO5Nvl08UsULzaT',25104],'淺堤 Shallow Levée':['6xDRh6bnmn1CQhRUntBka9',102841],"我是機車少女 i'mdifficult":['00RNgtcAow7k32rk5KiUcl',156279],
- '胡凱兒 Who Cares':['0AiFba38vwZy2L1SJGX4mW',93446],'上山':['7N2rbojmxF4iaq8QhM0UfH',59548],'莉莉周她說 Lily Chou-Chou Lied':['5UfZ1oU7ItOTwb2AUqOfDK',45936],
- 'P!SCO':['5ucZzHHKydsmjyZJT9vOWe',4934],'Sabrina 胡恂舞':['378nUaqWlvNG3xRIszxzLs',249533],'回聲樂團 Echo of Your Soul':['0TEJQb3o4DFVAnBBoVWQmy',16609],
- '陳如山（四分衛阿山）':['4fdRkWCkkoYq7gmuVacccR',302],'A_Root 同根生':['4GNkB3y24Z3AV8itXAUGxE',2009],'梁河懸':['658bjrNw6ZPjs1rcg6Uloo',16352],
- '薄暮 EVENFALL':['778rPzhc5oSLtFOeA3SfyF',2257],'異族亡魂 Alien Avenge':null,'ハンブレッダーズ':['32k7rSC70F3C7qif9Pgavi',292431],
- 'Tele':['2DesRdo7rppo0VC8cR3vsf',603440],'PompadollS':['5LNw7upmiw5BIrN2UPLeL0',147883],'luv':['2Gy7SZvabW5UQgL0oljfeB',402997],
- 'Blue Mash':['1qG4m6PAWqUuJ2b3Ahfr07',116341],'FCO.':['4J9kLpFakm3b9gYfdFfkAq',10589],'NEK!':['69bgop9pQQD8inX5vVOl5r',22338],
- 'ねぎ塩豚丼（蔥鹽豬肉蓋飯）':['6oV6Z93crY9rgbJtOyKE0X',29831],'ひとひら':['3PKV6Xh7jBI15NF76VX0hp',57287],'Ochunism':['3w5Y9qujoqMYzjk6aIgpnS',28078],
- 'TheΣ':['51hIpf6Xp3v2fyZ6OejPdf',12775],'까치산 KACHISAN':['20pVcZq4VeWqe3CxlWx2nH',25558],'다다다 DADADA':['2QJ3Y9xgZFulkgbDnteypu',8406],
- '산보 Sanbo':['2rKxDvJDT1Pv93k4ohx8Cp',29957],'SONG NING':['0HSetAKLsr5qfFODMMZUvo',64865],'yosugala (Band Set)':['1Wo7GAbqe7gsicTckUS8u4',7769],
- 'Quubi with 九尾Band':['0PcqeH6fXBeoIoQ0met7Zb',5931],'衛星とカラテア':['5KfaVWBhzEaFwt2v37JXK6',3529],'HIBANA':['4t1YMHmKUvTMCCaClszUNN',1582],
- 'AKIRA KURØ':['0cOYHUFa2s7VRfOaPntwBR',234],'Maru Z':['56yW41HbRhGxGb3RGIFVsa',111],'Ruka Banana':['6Bzb5Bl73sv4RiTF6dMQGi',221],
- 'Pure makeR':['0XrlESmCbYn81Opfx0wFP4',80],'月宵◇クレシェンテ':['6QX3ZJDqpvk7xBmqGxN1PP',19],'木苺FRUCTOSE':['40WoonwozLzj9wWRvFTTRP',198],
- 'Primulav':['5oWu18ReqZ0qaAmRbMIbVp',119],'THEΔRAREz':['6KLbj79t0R5tlCtNWCyf39',359],'天国地獄':['3g5NRPAL7jGTAXOGFw0THM',219],
- '幻獣':['0UJhbGSjibyegyfK9FB0fZ',137],'Happy Holiday!!':['5twfaBad19jdQftaj9mkCi',89],'Immerse':['2RfbkDWPcCNF8cLCo5wsKC',55],
- 'GX 鼓鼓呂思緯 蕭秉治 x Tilly Birds':['4esoPgrgPKbWa6gwU8EGmH',1625598,true],'公館青少年':['70tzNPv1y3Ft17QI4KLdSp',229143],'JOYCE就以斯':['2rnMTHqTdSXZ9h9drhPanv',238420],
- '震樂堂':['7JdvpeT6SiyVpfQDp9QmBi',2861],'秋波愛麗':['6p1vdG8rS3mMuGb0G62yWV',635,true],'RIKI feat. 小尾巴':['03sz3uNFikpSX6YtwtXz1z',15250],
- 'TRACK15':['2yBeBpGsS9sgRa4rlJldIT',92373],
- '怕胖團 PAPUN BAND':['0jz8mea3EKbqvOxZY6skBz',245829],'粗大Band':['3Y5AMY2fQMtIcI0oquKJWi',52650],'Suming 舒米恩':['3jV6Ro12GySf82kJiksE7D',13654],'ana':['4FltjZrBvXgVkoN591o4jR',949],
- 'KORLUX feat. 茗伃':['5nEEn89RjwjpTOrAJrU8PV',17,true],'Rol3ert':['3fJfvyieATQfDE47J42H2E',274012],'クレイジーウォウウォ!!':['7GSqiihDPb6AjoK8lh40fh',249616],
- 'CORNBOI':['1OgywX1Q6OWOoGNmChavLi',256989],
- '芒果醬 Mango Jump':['1t1GIb4bb1lARAXwWEekUN',296569],'nishina':['2aoUBwmHWln0JSEZbi9E70',472460],'普通隊長 Captain Ordinary':['5qJoZTy9eeE8I3U87jtHXo',10906],
- '應聲倒地':['6A2fjDt1OzZ4jDBMIuQoJS',1923],'Little Shy on Allen Street':['6nX4LN4utCtmZEYcE3Tcpt',99,true],'林潔心・賴奕泓 Lazyhong':['3wVMSx6wqCYFZ6Q6vqIFCx',22536,true],
- 'LOLOET':['1HNWuBGHsiQj4E06PhMQgq',2714]
+ '美秀集團':['3n16EAnJtz6SZGx2zJssrI',685133],'TRASH':['3KZMUYrA5eIfgZdIFRmNe4',385083],'康士坦的變化球 KST':['4fmdz90I7bCk35iK6GZ9fK',118575],
+ 'Crispy 脆樂團':['5AO5nzx14PfLNfVgYVd0rw',320701],'甜約翰 Sweet John':['78UcIEW1VFh2WOgNk0E7mm',140370],'血肉果汁機 Flesh Juicer':['78ltY2tUrZpkWJ9CWYGZfl',41374],
+ '拍謝少年 Sorry Youth':['6c4IBMTcnFDhsKHXNSBBvp',49682],'溫蒂漫步 Wendy Wander':['5YVLwkimiEhl8L409NfySF',209571],'溫室雜草 Easy Weeds':['6DZ6tvZTWTDO1vEBvUYfbP',105694],
+ 'イルカポリス 海豚刑警':['5F14oggNO5Nvl08UsULzaT',25463],'淺堤 Shallow Levée':['6xDRh6bnmn1CQhRUntBka9',109039],"我是機車少女 i'mdifficult":['00RNgtcAow7k32rk5KiUcl',151256],
+ '胡凱兒 Who Cares':['0AiFba38vwZy2L1SJGX4mW',95797],'上山':['7N2rbojmxF4iaq8QhM0UfH',63299],'莉莉周她說 Lily Chou-Chou Lied':['5UfZ1oU7ItOTwb2AUqOfDK',46923],
+ 'P!SCO':['5ucZzHHKydsmjyZJT9vOWe',4805],'Sabrina 胡恂舞':['378nUaqWlvNG3xRIszxzLs',283349],'回聲樂團 Echo of Your Soul':['0TEJQb3o4DFVAnBBoVWQmy',17294],
+ '陳如山（四分衛阿山）':['4fdRkWCkkoYq7gmuVacccR',316],'A_Root 同根生':['4GNkB3y24Z3AV8itXAUGxE',1943],'梁河懸':['658bjrNw6ZPjs1rcg6Uloo',14954],
+ '薄暮 EVENFALL':['778rPzhc5oSLtFOeA3SfyF',2445],'異族亡魂 Alien Avenge':null,'ハンブレッダーズ':['32k7rSC70F3C7qif9Pgavi',291258],
+ 'Tele':['2DesRdo7rppo0VC8cR3vsf',605829],'PompadollS':['5LNw7upmiw5BIrN2UPLeL0',146267],'luv':['2Gy7SZvabW5UQgL0oljfeB',395996],
+ 'Blue Mash':['1qG4m6PAWqUuJ2b3Ahfr07',116755],'FCO.':['4J9kLpFakm3b9gYfdFfkAq',9708],'NEK!':['69bgop9pQQD8inX5vVOl5r',25464],
+ 'ねぎ塩豚丼（蔥鹽豬肉蓋飯）':['6oV6Z93crY9rgbJtOyKE0X',32098],'ひとひら':['3PKV6Xh7jBI15NF76VX0hp',55864],'Ochunism':['3w5Y9qujoqMYzjk6aIgpnS',31639],
+ 'TheΣ':['51hIpf6Xp3v2fyZ6OejPdf',14250],'까치산 KACHISAN':['20pVcZq4VeWqe3CxlWx2nH',24652],'다다다 DADADA':['2QJ3Y9xgZFulkgbDnteypu',8495],
+ '산보 Sanbo':['2rKxDvJDT1Pv93k4ohx8Cp',33035],'SONG NING':['0HSetAKLsr5qfFODMMZUvo',56389],'yosugala (Band Set)':['1Wo7GAbqe7gsicTckUS8u4',7777],
+ 'Quubi with 九尾Band':['0PcqeH6fXBeoIoQ0met7Zb',7351],'衛星とカラテア':['5KfaVWBhzEaFwt2v37JXK6',3523],'HIBANA':['4t1YMHmKUvTMCCaClszUNN',1551],
+ 'AKIRA KURØ':['0cOYHUFa2s7VRfOaPntwBR',227],'Maru Z':['56yW41HbRhGxGb3RGIFVsa',118],'Ruka Banana':['6Bzb5Bl73sv4RiTF6dMQGi',230],
+ 'Pure makeR':['0XrlESmCbYn81Opfx0wFP4',90],'月宵◇クレシェンテ':['6QX3ZJDqpvk7xBmqGxN1PP',20],'木苺FRUCTOSE':['40WoonwozLzj9wWRvFTTRP',181],
+ 'Primulav':['5oWu18ReqZ0qaAmRbMIbVp',136],'THEΔRAREz':['6KLbj79t0R5tlCtNWCyf39',383],'天国地獄':['3g5NRPAL7jGTAXOGFw0THM',215],
+ '幻獣':['0UJhbGSjibyegyfK9FB0fZ',139],'Happy Holiday!!':['5twfaBad19jdQftaj9mkCi',80],'Immerse':['2RfbkDWPcCNF8cLCo5wsKC',62],
+ 'GX 鼓鼓呂思緯 蕭秉治 x Tilly Birds':['4esoPgrgPKbWa6gwU8EGmH',1608377,true],'公館青少年':['70tzNPv1y3Ft17QI4KLdSp',255349],'JOYCE就以斯':['2rnMTHqTdSXZ9h9drhPanv',238157],
+ '震樂堂':['7JdvpeT6SiyVpfQDp9QmBi',2756],'秋波愛麗':['6p1vdG8rS3mMuGb0G62yWV',668,true],'RIKI feat. 小尾巴':['03sz3uNFikpSX6YtwtXz1z',15557],
+ 'TRACK15':['2yBeBpGsS9sgRa4rlJldIT',91904],
+ '怕胖團 PAPUN BAND':['0jz8mea3EKbqvOxZY6skBz',244109],'粗大Band':['3Y5AMY2fQMtIcI0oquKJWi',54724],'Suming 舒米恩':['3jV6Ro12GySf82kJiksE7D',13537],'ana':['4FltjZrBvXgVkoN591o4jR',1064],
+ 'KORLUX feat. 茗伃':['5nEEn89RjwjpTOrAJrU8PV',17,true],'Rol3ert':['3fJfvyieATQfDE47J42H2E',244153],'クレイジーウォウウォ!!':['7GSqiihDPb6AjoK8lh40fh',247095],
+ 'CORNBOI':['1OgywX1Q6OWOoGNmChavLi',249442],
+ '芒果醬 Mango Jump':['1t1GIb4bb1lARAXwWEekUN',307088],'nishina':['2aoUBwmHWln0JSEZbi9E70',468712],'普通隊長 Captain Ordinary':['5qJoZTy9eeE8I3U87jtHXo',10830],
+ '應聲倒地':['6A2fjDt1OzZ4jDBMIuQoJS',2712],'Little Shy on Allen Street':['6nX4LN4utCtmZEYcE3Tcpt',125,true],'林潔心':['3wVMSx6wqCYFZ6Q6vqIFCx',30426],'賴奕泓 Lazyhong':['4n0pWvKeByJ8apOVaU2K39',458],
+ 'LOLOET':['1HNWuBGHsiQj4E06PhMQgq',2319],
+ '윤마치 (MRCH)':['4S0q5n7ZzNzeiW0dAUnYHl',112216],'hue':['6Ahi2PpG3gEX5M1HuQiQGL',59864],'紙鳶 Seizer':['05delKph4l4CQoZ5seRwW9',20767],
+ 'DrunkMonk 撞克茫客':['2o6IlfKpVWK4eZivj0yZUX',602],'OHAN':['4Z5HJS9e9zr2DWHaNGMJX4',1357],'luvis':['0TkhuOSDpZ6NhRiPkmQ77M',45687],'FuturePeerClub':['1H3nGYhRflxRiwI4opLS37',1989]
 };
 // GE：樂風 [大類, 細分曲風, 不確定?]
 const GE={
@@ -131,12 +142,16 @@ const GE={
  '震樂堂':['folk','北管廟會音樂 × 饒舌／搖滾／電子'],'秋波愛麗':['rock','獨立搖滾',true],'RIKI feat. 小尾巴':['groove','台式迪斯可／復古電子流行'],
  'TRACK15':['rock','青春流行搖滾'],
  '怕胖團 PAPUN BAND':['punk','流行龐克／熱血搖滾',true],'粗大Band':['punk','流行龐克'],'Suming 舒米恩':['folk','阿美語民謠搖滾／電子'],'ana':['electro','客語舞曲龐克／合成器流行'],
- 'Rol3ert':['indie','英語流行／獨立流行'],'クレイジーウォウウォ!!':['rock','流行搖滾／吉他搖滾'],'CORNBOI':['indie','泰式獨立流行']
+ 'Rol3ert':['indie','英語流行／獨立流行'],'クレイジーウォウウォ!!':['rock','流行搖滾／吉他搖滾'],'CORNBOI':['indie','泰式獨立流行'],
+ '芒果醬 Mango Jump':['punk','流行龐克'],'nishina':['indie','創作流行／民謠流行'],'普通隊長 Captain Ordinary':['punk','旋律龐克'],
+ '應聲倒地':['rock','獨立搖滾'],'Little Shy on Allen Street':['rock','民謠搖滾／吉他搖滾',true],'林潔心':['groove','饒舌／流行'],'賴奕泓 Lazyhong':['groove','Boom Bap／Lo-Fi 嘻哈'],
+ 'LOLOET':['post','氛圍／實驗／瞪鞋'],
+ '윤마치 (MRCH)':['indie','韓系創作流行'],'hue':['rock','華語搖滾'],'紙鳶 Seizer':['punk','Emo／Grunge'],'DrunkMonk 撞克茫客':['rock','硬式搖滾'],
+ 'OHAN':['rock','英搖／另類搖滾'],'luvis':['groove','靈魂／爵士／另類搖滾'],'FuturePeerClub':['rock','流行搖滾']
 };
 // SPX：合作演出的多組試聽 [按鈕文字, 'artist'|'track', Spotify ID]；有設定時取代原本單一「試聽」按鈕
 const SPX={
- 'GX 鼓鼓呂思緯 蕭秉治 x Tilly Birds':[['Tilly Birds','artist','4esoPgrgPKbWa6gwU8EGmH'],['GX','artist','288ePKcM3N0VLXFIGuv4LV'],['合作曲','track','11kXCqe1JJzDtExxxEEyl1']],
- '林潔心・賴奕泓 Lazyhong':[['林潔心','artist','3wVMSx6wqCYFZ6Q6vqIFCx'],['賴奕泓','artist','4n0pWvKeByJ8apOVaU2K39']]
+ 'GX 鼓鼓呂思緯 蕭秉治 x Tilly Birds':[['Tilly Birds','artist','4esoPgrgPKbWa6gwU8EGmH'],['GX','artist','288ePKcM3N0VLXFIGuv4LV'],['合作曲','track','11kXCqe1JJzDtExxxEEyl1']]
 };
 // IG：官方 Instagram 帳號（取自官方活動頁 lineup.html 每組卡片的連結）；合作演出可用陣列列出多個帳號
 const IG={
@@ -208,7 +223,15 @@ const IG={
  'クレイジーウォウウォ!!':'crazy_wowow',
  'ねぎ塩豚丼（蔥鹽豬肉蓋飯）':'_negiton',
  'ハンブレッダーズ':'humbreaders',
- 'ひとひら':'hitohira_band'
+ 'ひとひら':'hitohira_band',
+ '芒果醬 Mango Jump':'mangojumptheband',
+ '林潔心':'ddkogi88',
+ '賴奕泓 Lazyhong':'lazyhonggg',
+ '普通隊長 Captain Ordinary':'captainpu2016',
+ '應聲倒地':'onthefloortw',
+ 'Little Shy on Allen Street':'little_shy_on_allen_street',
+ 'LOLOET':'loloet.band',
+ 'nishina':'247nishina247'
 };
 // TT：官方時程表，公布前為 null。
 // 格式 {stages:['舞台名',...], walk:{'舞台A|舞台B':步行分鐘}, slots:[['藝人名',日(1|2),'HH:MM','HH:MM','舞台名'],...]}

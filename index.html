@@ -453,14 +453,18 @@ const PUBLIC_URL=location.origin+location.pathname;
 const DAYS={1:'2/20（六）',2:'2/21（日）'};
 const code=s=>{let x=2166136261;for(const c of s){x^=c.codePointAt(0);x=Math.imul(x,16777619)>>>0}return x.toString(36).padStart(7,'0').slice(-5)};
 const BY={};A.forEach(a=>BY[code(a[0])]=a);
+// 曾經合併、後來拆開的條目：舊清單、舊分享連結、團體裡的勾選自動轉成拆開後的各組
+const SPLIT={[code('林潔心・賴奕泓 Lazyhong')]:[code('林潔心'),code('賴奕泓 Lazyhong')]};
+const fixP=p=>{const o={...p};for(const k in SPLIT)if(o[k]){for(const n of SPLIT[k])o[n]=Math.max(o[n]||0,o[k]);delete o[k]}return o};
 const KEY='emf27-picks';
 let picks={};try{picks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){picks={}}
+picks=fixP(picks);
 for(const k in picks)if(!BY[k]||![1,2].includes(picks[k]))delete picks[k];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(picks))}catch(e){}};
 let friend=null,mine=false,both=false,useDemo=false,force={};
 const encode=p=>{const w=[],m=[];for(const k in p)(p[k]===2?m:w).push(k);return 'p-'+w.join('')+'-'+m.join('')};
 const decode=s=>{const mm=/^p-([0-9a-z]*)-([0-9a-z]*)$/.exec(s||'');if(!mm)return null;const o={};
- for(const [str,v] of [[mm[1],1],[mm[2],2]])for(let i=0;i+5<=str.length;i+=5){const k=str.slice(i,i+5);if(BY[k])o[k]=v}return Object.keys(o).length?o:null};
+ for(const [str,v] of [[mm[1],1],[mm[2],2]])for(let i=0;i+5<=str.length;i+=5){const k=str.slice(i,i+5);if(BY[k])o[k]=v;for(const n of SPLIT[k]||[])o[n]=v}return Object.keys(o).length?o:null};
 const P_LABEL=['＋ 想看','★ 想看','★★ 必看'];
 const pkBtn=a=>{const k=code(a[0]),p=picks[k]||0;return `<button class="pk" data-k="${k}" data-p="${p}" aria-label="${esc(a[0])}：${p===2?'必看':p===1?'想看':'加入清單'}">${P_LABEL[p]}</button>`};
 const frTag=a=>{if(!friend)return '';const v=friend[code(a[0])];return v?`<span class="t fr">朋友${v===2?'必看':'想看'}</span>`:''};
@@ -579,7 +583,7 @@ async function openGroup(g){
   gid=g;gname=String(s.data().name||'我的團體');gowner=s.data().owner||'';gbanned=s.data().banned||{};remember();setUrl();
   gunsub=F.onSnapshot(gref(g),d=>{if(gid!==g)return;if(!d.exists()){forget(g,'「'+gname+'」已被建立者刪除。');return}
    const x=d.data();gname=String(x.name||'我的團體');gowner=x.owner||'';gbanned=x.banned||{};remember();renderGroup()},()=>{});
-  unsub=F.onSnapshot(F.collection(fb.db,'groups',g,'members'),qs=>{members={};qs.forEach(d=>members[d.id]=d.data());joined=!!members[uid];if(first){first=false;syncBack()}renderAll()},()=>{if(gid!==g)return;gErr='同步中斷，重新整理頁面試試。';renderGroup()});
+  unsub=F.onSnapshot(F.collection(fb.db,'groups',g,'members'),qs=>{members={};qs.forEach(d=>{const m=d.data();members[d.id]={...m,picks:fixP(m.picks||{})}});joined=!!members[uid];if(first){first=false;syncBack()}renderAll()},()=>{if(gid!==g)return;gErr='同步中斷，重新整理頁面試試。';renderGroup()});
  }catch(e){gErr='讀取團體失敗，請稍後再試。';renderGroup()}
 }
 async function createGroup(name,nk){
