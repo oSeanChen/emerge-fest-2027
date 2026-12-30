@@ -281,7 +281,9 @@ details.wbox{margin-top:10px}details.wbox summary{cursor:pointer;font-weight:900
 footer .fl{margin:0 0 10px}footer .fl a{font-weight:700}
 @media(max-width:600px){.olinks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding:2px max(5vw,16px) 4px}.olinks::-webkit-scrollbar{display:none}.ol{flex:none;min-height:40px;padding:0 14px;font-size:14px}}
 /* 全陣容總覽、分享圖 */
-.ovbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:1000px;min-height:52px;margin-top:18px;padding:0 20px;border-radius:14px;border:3px solid var(--ink);background:var(--butter);color:#0f3f2c;font:900 18px "Noto Sans TC",sans-serif;cursor:pointer}
+.herobtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:1000px;margin-top:18px}
+.ovbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:8px 10px;border-radius:14px;border:3px solid var(--ink);background:var(--butter);color:#0f3f2c;font:900 18px/1.25 "Noto Sans TC",sans-serif;cursor:pointer}
+.ovbtn small{font-size:13px;font-weight:700}.ovbtn.bl{background:var(--pink)}
 .ovbtn:hover{filter:brightness(1.04)}.ovbtn:focus-visible,.on:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
 .ovbg{position:fixed;inset:0;z-index:15;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 .ovbg[hidden],.imbg[hidden]{display:none}
@@ -304,7 +306,21 @@ footer .fl{margin:0 0 10px}footer .fl a{font-weight:700}
 .imbox .ovs{justify-content:center;margin:6px 0 10px}
 .imbox img{display:block;margin:0 auto;max-width:100%;max-height:56dvh;border-radius:10px;border:1px solid var(--m3)}
 .imbox p{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--soft);text-align:center}
-.ima{display:flex;gap:8px;justify-content:center;margin-top:12px}.ima .copy{margin:0}.ima [hidden]{display:none}
+.ima{display:flex;gap:8px;justify-content:center;margin-top:12px}.ima .copy{margin:0}.ima [hidden],.imbox img[hidden],.bla[hidden],.blm iframe[hidden]{display:none}.lk:disabled{opacity:.6;text-decoration:none;cursor:default}.ghost:disabled{opacity:.5}
+/* 寶藏團盲聽 */
+.blbg{display:flex;flex-direction:column}.blbg[hidden]{display:none}
+.blm{flex:1 0 auto;width:min(600px,100%);margin:0 auto;padding:14px max(4vw,14px) 12px}
+.blm h3{margin:0;font-size:clamp(22px,6vw,30px);font-weight:900;line-height:1.2}.blm .sub2{margin:4px 0 0;font-size:15px;font-weight:700;color:var(--soft)}
+.blm .desc{margin:8px 0 12px;font-size:15px;line-height:1.6}
+.blm iframe{display:block;width:100%;height:352px;border:0;border-radius:12px;background:#222}
+.blst{min-height:24px;margin:0 0 8px;font-size:14px;font-weight:700;color:var(--mag)}
+.blf{position:sticky;bottom:0;background:var(--bg);border-top:3px solid var(--ink);padding:10px max(4vw,14px) max(12px,env(safe-area-inset-bottom))}
+.blf>div{width:min(600px,100%);margin:0 auto}.bla{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.bla .pk{margin:0;min-height:50px;padding:0 6px;font-size:16px;align-self:stretch}.bla .ghost{min-height:50px;padding:0 6px;font-size:16px}
+.blx{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:700;color:var(--soft)}
+.lk{border:0;background:none;color:var(--ink);font:700 14px "Noto Sans TC",sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:36px;padding:0 4px;cursor:pointer}.lk[hidden]{display:none}
+.lk:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+@media(max-height:760px){.blm iframe{height:152px}}
 .offbar{background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;text-align:center;padding:8px 16px}.offbar[hidden]{display:none}
 @media(max-width:600px){.fbtn .xs{display:none}}
 .empty{font-weight:700;padding:20px 0;display:none}
@@ -334,7 +350,7 @@ footer a{color:var(--ink)}
     <p class="unoff">🙋 樂迷自製・非官方網站，資訊以官方公告為準</p>
     <div class="meta"><span>📅 2027/2/20（六）– 2/21（日）</span><span class="cd" id="cd" hidden></span><span>📍 台中清水鰲峰山運動公園</span><span>🎟 雙日預售 NT$3,333｜單日 NT$1,999（早鳥已售完）</span></div>
     <nav class="olinks" aria-label="官方連結"><a class="ol buy" href="https://kktix.link/ed2e57e1" target="_blank" rel="noopener">購票 KKTIX</a><a class="ol buy" href="https://s.klook.com/D1ZovNedyo" target="_blank" rel="noopener">購票 Klook</a><a class="ol" href="https://www.emerge.com.tw/?_activity_detail_0.RXAc&amp;nId=241" target="_blank" rel="noopener">官方活動頁</a><a class="ol" href="https://www.facebook.com/emergemusicfest/" target="_blank" rel="noopener">Facebook</a><a class="ol" href="https://www.instagram.com/emerge_fest/" target="_blank" rel="noopener">Instagram</a><a class="ol" href="https://linktr.ee/emergefest" target="_blank" rel="noopener">所有官方連結</a></nav>
-    <button class="ovbtn" type="button" data-ov aria-haspopup="dialog">👀 一眼看全陣容<span id="ovn"></span></button>
+    <div class="herobtns"><button class="ovbtn" type="button" data-ov aria-haspopup="dialog">👀 一眼看全陣容<small id="ovn"></small></button><button class="ovbtn bl" type="button" id="blOpen" aria-haspopup="dialog">🎁 寶藏團盲聽<small>不看人氣，邊聽邊挖團</small></button></div>
     <div class="flags" id="flags"></div>
     <details class="note"><summary>ℹ️ 整理時間 <span id="upd">2026/12/16</span>・已公布到<span id="wv">第八波</span>・資料說明</summary><p>名單和國籍以浮現祭官方活動頁為準；官方名單沒標國籍的幾組暫列台灣。分級依 Spotify 每月聽眾（<span class="upd">2026/12/9</span> 抓取）自動計算，點聽眾數可開 Spotify 藝人頁，按「▶ 試聽」可直接播放。樂風依網路上的樂團介紹與報導整理，卡片上有細分曲風；標「？」的是查不到可靠資料、暫時分類的。串流數字不等於現場人氣：像血肉果汁機、拍謝少年的歌迷有很多在 KKBOX 和現場，在這裡會被低估。</p></details>
   </div>
@@ -370,6 +386,7 @@ footer a{color:var(--ink)}
     <button class="chip" data-m="half" aria-pressed="false">半數以上想看</button></div>
   <div class="planctl">
     <button class="copy" id="shareImg" aria-haspopup="dialog">做成分享圖</button>
+    <button class="copy" id="typeImg" aria-haspopup="dialog">看我的樂風人格</button>
     <button class="ghost" id="share">複製清單連結</button>
     <button class="ghost" id="copyList">複製文字清單</button>
     <button class="ghost" id="demo" aria-pressed="false">用示意時程表試玩</button>
@@ -383,8 +400,15 @@ footer a{color:var(--ink)}
   <div class="ovh"><div><div class="ovt"><h2 id="ovT">全陣容</h2><button class="shx" type="button" id="ovX" aria-label="關閉總覽">✕</button></div>
   <div class="ovs" role="group" aria-label="分組方式"><button class="chip" data-o="tier">分級</button><button class="chip" data-o="wave">波次</button><button class="chip" data-o="nat">國籍</button><button class="chip" data-o="genre">樂風</button></div></div></div>
   <div class="ovb" id="ovB"></div></div>
+<div class="ovbg blbg" id="blbg" role="dialog" aria-modal="true" aria-labelledby="blT" tabindex="-1" hidden>
+  <div class="ovh"><div><div class="ovt"><h2 id="blT">🎁 寶藏團盲聽</h2><button class="shx" type="button" id="blX" aria-label="關閉盲聽">✕</button></div>
+  <div class="ovs" role="group" aria-label="抽哪些團"><button class="chip" data-b="small">只抽小團</button><button class="chip" data-b="all">全部都抽</button></div></div></div>
+  <div class="blm"><p class="blst" id="blS" aria-live="polite"></p><div id="blC"></div><iframe id="blF" title="Spotify 試聽" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" hidden></iframe></div>
+  <div class="blf"><div><div class="bla" id="blA"><button class="ghost" type="button" id="blN">下一組</button><button class="pk" type="button" data-v="1">★ 想看</button><button class="pk" type="button" data-v="2">★★ 必看</button></div>
+  <div class="blx"><button class="lk" type="button" id="blP">↩ 上一組</button><span id="blR"></span><button class="lk" type="button" id="blY">看我的樂風人格</button></div></div></div></div>
 <div class="imbg" id="imbg" hidden><div class="imbox" id="imbox" role="dialog" aria-modal="true" aria-labelledby="imT" tabindex="-1">
-  <div class="ovt"><h2 id="imT">我的清單分享圖</h2><button class="shx" type="button" id="imX" aria-label="關閉">✕</button></div>
+  <div class="ovt"><h2 id="imT">做成分享圖</h2><button class="shx" type="button" id="imX" aria-label="關閉">✕</button></div>
+  <div class="ovs" role="group" aria-label="圖片內容"><button class="chip" data-k="list">我的清單</button><button class="chip" data-k="type">樂風人格</button></div>
   <div class="ovs" role="group" aria-label="圖片尺寸"><button class="chip" data-s="1920">限動 9:16</button><button class="chip" data-s="1350">貼文 4:5</button></div>
   <img id="imI" alt=""><p id="imM" aria-live="polite"></p>
   <div class="ima"><button class="copy" id="imS" type="button" hidden>分享</button><button class="ghost" id="imD" type="button">下載圖片</button></div></div></div>
@@ -776,12 +800,13 @@ document.addEventListener('click',e=>{const l=e.target.closest('#list a.sp, #she
   cur=b.dataset.sp;track('試聽/'+b.dataset.n);F.src='https://open.spotify.com/embed/'+(b.dataset.t==='track'?'track':'artist')+'/'+encodeURIComponent(cur)+'?utm_source=generator';N.textContent='▶ '+b.dataset.n;dock.hidden=false;document.body.classList.add('hasdock');mark()});
  document.getElementById('dockX').addEventListener('click',close);
  new MutationObserver(mark).observe(list,{childList:true});document.addEventListener('sheetopen',mark)}
+const unlock=()=>{if(['shbg','ovbg','blbg','imbg'].every(i=>document.getElementById(i).hidden))document.body.classList.remove('noscroll')};
 // 藝人介紹視窗：點卡片打開，Esc／點背景／✕ 關閉
 {const bg=document.getElementById('shbg'),sh=document.getElementById('sheet');let cur=-1,back=null;
  const TN=Object.fromEntries(tiers.map(t=>[t.id,t.name]));
  const html=a=>{const s=SP[a[0]];return `<div class="shh"><div><h2 id="shT">${esc(a[0])}</h2><div class="tags">${tags(a)}<span class="t w">${esc(TN[tierOf(a)]||'')}</span></div></div><button class="shx" type="button" aria-label="關閉">✕</button></div>${genreLine(a)}${a[4]?`<p class="desc">${esc(a[4])}</p>`:''}${spLine(a,1)}<div class="shf">${pkBtn(a)}${gmRow(a)}</div>`};
  const open=i=>{cur=i;track('介紹/'+A[i][0]);back=document.activeElement;sh.innerHTML=html(A[i]);bg.hidden=false;document.body.classList.add('noscroll');document.dispatchEvent(new Event('sheetopen'));sh.focus()};
- const close=()=>{if(bg.hidden)return;bg.hidden=true;cur=-1;if(document.getElementById('ovbg').hidden)document.body.classList.remove('noscroll');if(back&&back.isConnected)back.focus()};
+ const close=()=>{if(bg.hidden)return;bg.hidden=true;cur=-1;unlock();if(back&&back.isConnected)back.focus()};
  window.openSheet=open;
  window.reSheet=()=>{if(cur>=0){sh.innerHTML=html(A[cur]);document.dispatchEvent(new Event('sheetopen'))}};
  list.addEventListener('click',e=>{if(e.target.closest('.pk,.play,a,.gmr,input,.igm'))return;const c=e.target.closest('[data-i]');if(c)open(+c.dataset.i)});
@@ -835,17 +860,17 @@ document.getElementById('friendbox').addEventListener('click',e=>{const id=e.tar
  else if(id==='frClose'){friend=null;both=false;try{history.replaceState(null,'',location.pathname+location.search)}catch(err){location.hash=''}refresh()}});
 let planVisible=false;try{const io=new IntersectionObserver(es=>{planVisible=es[0].isIntersecting;document.getElementById('mybar').hidden=!Object.keys(picks).length||planVisible});io.observe(document.getElementById('plan'))}catch(err){}
 // 全陣容總覽：一頁列出所有團名，點團名看介紹
-const trap=(box,e)=>{if(e.key!=='Tab')return;const f=[...box.querySelectorAll('button')].filter(b=>!b.hidden);if(!f.length)return;const a=document.activeElement,x=f[0],y=f[f.length-1];
+const trap=(box,e)=>{if(e.key!=='Tab')return;const f=[...box.querySelectorAll('button')].filter(b=>!b.disabled&&b.offsetParent);if(!f.length)return;const a=document.activeElement,x=f[0],y=f[f.length-1];
  if(e.shiftKey&&(a===x||a===box)){e.preventDefault();y.focus()}else if(!e.shiftKey&&a===y){e.preventDefault();x.focus()}};
 {const bg=document.getElementById('ovbg'),B=document.getElementById('ovB');let by='tier',back=null;
- document.getElementById('ovn').textContent=`（${A.length} 組）`;document.getElementById('ovT').textContent=`全陣容 ${A.length} 組`;
+ document.getElementById('ovn').textContent=`${A.length} 組都在這一頁`;document.getElementById('ovT').textContent=`全陣容 ${A.length} 組`;
  const waves=[...new Set(A.map(a=>a[3]))].sort((x,y)=>y-x);
  const groups={tier:()=>tiers.map(t=>[t.name,a=>tierOf(a)===t.id]),wave:()=>waves.map(w=>['第 '+w+' 波'+(w===LATEST?'・最新':''),a=>a[3]===w]),
   nat:()=>NATS.map(k=>[NAT[k]||k,a=>a[1]===k]),genre:()=>[...Object.keys(GN).map(k=>[GN[k],a=>gOf(a)[0]===k]),['樂風待補',a=>!gOf(a)[0]]]};
  const name=a=>{const p=picks[code(a[0])]||0;return `<li><button type="button" class="on ${tierOf(a)}${p?' p'+p:''}" data-i="${A.indexOf(a)}">${p?'★ ':''}${esc(a[0])}${a[1]!=='TW'&&by!=='nat'?`<small class="${a[1]}">${a[1]}</small>`:''}</button></li>`};
  const paint=()=>{document.querySelectorAll('.chip[data-o]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.o===by));
   B.innerHTML='<p class="sub">字越大代表 Spotify 每月聽眾越多；點團名看介紹和試聽，★ 是你勾選的。</p>'+groups[by]().map(([t,fn])=>{const xs=A.filter(fn).sort((x,y)=>lis(y)-lis(x));return xs.length?`<section class="ovg"><h3>${esc(t)}（${xs.length}）</h3><ul class="onl">${xs.map(name).join('')}</ul></section>`:''}).join('')};
- const close=()=>{bg.hidden=true;document.body.classList.remove('noscroll');if(back&&back.isConnected)back.focus()};
+ const close=()=>{bg.hidden=true;unlock();if(back&&back.isConnected)back.focus()};
  window.reOv=()=>{if(!bg.hidden)paint()};
  document.querySelectorAll('[data-ov]').forEach(b=>b.addEventListener('click',()=>{track('動作/全陣容總覽');back=b;paint();bg.hidden=false;bg.scrollTop=0;document.body.classList.add('noscroll');bg.focus()}));
  document.querySelectorAll('.chip[data-o]').forEach(b=>b.addEventListener('click',()=>{by=b.dataset.o;paint();bg.scrollTop=0}));
@@ -853,9 +878,23 @@ const trap=(box,e)=>{if(e.key!=='Tab')return;const f=[...box.querySelectorAll('b
  document.getElementById('ovX').addEventListener('click',close);
  document.addEventListener('keydown',e=>{if(bg.hidden||e.defaultPrevented||!document.getElementById('shbg').hidden)return;if(e.key==='Escape')close();else trap(bg,e)});
 }
+// 樂風人格：必看算 2 分、想看算 1 分，看各樂風的比例。搖滾類的團本來就多，所以跟整體陣容比，偏愛程度最高的樂風決定類型
+const TYPES={rock:['吉他開到最大聲的搖滾主場派','前奏一下就往前衝，沒有失真吉他的音樂祭不算音樂祭。'],punk:['衝撞區的常駐會員','三個和弦就夠了，開圈的時候記得把手機收好。'],
+ post:['站後排閉眼的音牆信徒','歌可以很長，話可以很少，音牆灌下來的那刻最值得。'],indie:['跟著微微搖擺的獨立流行派','適合傍晚、適合草地，旋律一出來就想把歌名記下來。'],
+ electro:['在夜色裡漂浮的電子夢遊者','燈光暗下來才正要開始，合成器一響就回不了家。'],groove:['全場最會抖的律動擔當','貝斯線負責帶路，身體負責跟上，站著不動太難了。'],
+ metal:['甩頭甩到脖子痠的重砲手','雙踏越快心越靜，隔天記得安排時間讓脖子休息。'],folk:['把土地和故事聽進去的收藏家','語言不一定全懂，但每一首都像有人在說自己的家。'],
+ idol:['揮著螢光棒的應援隊長','Call 和 Mix 都準備好了，台上台下一起完成這場演出。'],mix:['什麼都想聽的雜食探險家','沒有固定口味，只有還沒聽過的團，整個園區都是你的菜單。']};
+const isSmall=a=>['grow','small'].includes(tierOf(a));
+function myType(){const xs=A.filter(a=>picks[code(a[0])]),gx=xs.filter(a=>gOf(a)[0]);if(xs.length<3||!gx.length)return null;
+ const w={};let sum=0;gx.forEach(a=>{const v=picks[code(a[0])],g=gOf(a)[0];w[g]=(w[g]||0)+v;sum+=v});
+ const all=A.filter(a=>gOf(a)[0]),base=g=>all.filter(a=>gOf(a)[0]===g).length/all.length;
+ const bars=Object.keys(w).map(g=>({g,r:w[g]/sum})).sort((x,y)=>y.r-x.r);
+ const top=[...bars].sort((x,y)=>y.r/(base(y.g)+.15)-x.r/(base(x.g)+.15))[0].g,key=(bars.length>=5&&bars[0].r<.25)||xs.length>=A.length*.6?'mix':top;
+ const small=Math.round(xs.filter(isSmall).length/xs.length*100),nats=new Set(xs.map(a=>a[1])).size,tags=[`選了 ${xs.length} 組`,`小團 ${small}%`,`${nats} 個國家／地區`];
+ if(key!=='mix'&&key!==bars[0].g)tags.unshift('特別偏愛'+GN[key]);if(small>=80)tags.push('寶藏獵人認證');return {key,name:TYPES[key][0],desc:TYPES[key][1],bars:bars.slice(0,4),tags}}
 // 我的清單分享圖：全部在瀏覽器裡用 canvas 畫，不上傳任何資料
 {const bg=document.getElementById('imbg'),box=document.getElementById('imbox'),I=document.getElementById('imI'),M=document.getElementById('imM'),S=document.getElementById('imS'),D=document.getElementById('imD');
- let H=1920,file=null,job=0;const W=1080,PAD=72,SANS='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+ let H=1920,kind='list',file=null,job=0,opener=null;const W=1080,PAD=72,SANS='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
  // 配色跟著網站當下的淺色／深色
  const PAL={light:{bg:'#fefcf0',lat:'#0f8f5b',ink:'#0f3f2c',date:'#4a2a8f',mustH:'#d9146f',wantH:'#4a2a8f',chip:'#ffffff',chipT:'#4a2a8f',chipL:'#4a2a8f',foot:'#0f3f2c',string:'#0f3f2c'},
   dark:{bg:'#1d1236',lat:'#2fcf8a',ink:'#fbf5e3',date:'#b79cff',mustH:'#ff5fa8',wantH:'#b79cff',chip:'#2a1c4b',chipT:'#fbf5e3',chipL:'#b79cff',foot:'#0f0823',string:'#fbf5e3'}};
@@ -868,39 +907,80 @@ const trap=(box,e)=>{if(e.key!=='Tab')return;const f=[...box.querySelectorAll('b
   for(const n of names){let f=fs;c.font=`900 ${f}px ${SANS}`;let w=c.measureText(n).width+px*2;if(w>W-PAD*2){f=fs*(W-PAD*2-px*2)/(w-px*2);w=W-PAD*2}
    if(row.length&&x+w>W-PAD*2){rows.push(row);row=[];x=0}row.push({n,f,w,x});x+=w+gap}
   if(row.length)rows.push(row);return {rows,h:rows.length*(fs*1.75+gap)}}
- async function draw(h){
-  const P=PAL[isDark()?'dark':'light'];
-  const get=v=>A.filter(a=>picks[code(a[0])]===v).sort((x,y)=>lis(y)-lis(x)).map(a=>a[0]),must=get(2),want=get(1);
-  const secs=[['★★ 必看',must,'#d9146f','#ffffff',null],['★ 想看',want,P.chip,P.chipT,P.chipL]].filter(s=>s[1].length);
-  const T='我的浮現祭清單必看想看組台中清水樂迷自製非官方網站'+must.join('')+want.join('');
-  const wait=Promise.all([document.fonts.load('900 40px "Noto Sans TC"',T),document.fonts.load('700 30px "Noto Sans TC"',T),document.fonts.load('80px "DM Serif Display"','EMERGE FEST 2027')]).catch(()=>{});
+ // 共用底圖：背景、旗串、標題、頁尾
+ async function base(h,title,text,foot){const P=PAL[isDark()?'dark':'light'],FH=h===1920?230:130; // 限動底部留給 IG 的回覆列
+  const T=title+text+foot,wait=Promise.all([document.fonts.load('900 40px "Noto Sans TC"',T),document.fonts.load('700 30px "Noto Sans TC"',T),document.fonts.load('80px "DM Serif Display"','EMERGE FEST 2027')]).catch(()=>{});
   await Promise.race([wait,new Promise(r=>setTimeout(r,5000))]);
   const cv=document.createElement('canvas');cv.width=W;cv.height=h;const c=cv.getContext('2d');
   c.fillStyle=P.bg;c.fillRect(0,0,W,h);const im=await banner(P);if(im)c.drawImage(im,0,0,W,234);
   c.textBaseline='alphabetic';c.fillStyle=P.lat;c.font='84px "DM Serif Display",serif';c.fillText('EMERGE FEST 2027',PAD,336);
-  c.fillStyle=P.ink;c.font=`900 76px ${SANS}`;c.fillText('我的浮現祭清單',PAD,432);
-  c.fillStyle=P.date;c.font=`700 32px ${SANS}`;c.fillText('2027/2/20–21・台中清水',PAD,488);
-  const top=530,FH=h===1920?230:130,bottom=h-FH-40,HD=66,SG=26;let fs=88,ls; // 限動底部留給 IG 的回覆列
-  for(;;fs-=1){ls=secs.map(s=>layout(c,s[1],fs));if(fs<=14||ls.reduce((n,l)=>n+l.h+HD,0)+SG*(secs.length-1)<=bottom-top)break}
-  let y=top;secs.forEach((s,i)=>{c.fillStyle=i===0&&must.length?P.mustH:P.wantH;c.font=`900 36px ${SANS}`;c.fillText(`${s[0]}（${s[1].length} 組）`,PAD,y+38);y+=HD;
-   for(const row of ls[i].rows){for(const t of row){rr(c,PAD+t.x,y,t.w,fs*1.75,fs*.5);c.fillStyle=s[2];c.fill();if(s[4]){c.strokeStyle=s[4];c.lineWidth=3;c.stroke()}
-     c.fillStyle=s[3];c.font=`900 ${t.f}px ${SANS}`;c.textBaseline='middle';c.fillText(t.n,PAD+t.x+fs*.62,y+fs*.9);c.textBaseline='alphabetic'}y+=fs*1.75+fs*.36}y+=SG});
   c.fillStyle=P.foot;c.fillRect(0,h-FH,W,FH);c.fillStyle='#f6d98a';c.font=`900 34px ${SANS}`;c.fillText((location.host+location.pathname).replace(/\/(index\.html)?$/,''),PAD,h-FH+56);
-  c.fillStyle='#fefcf0';c.font=`700 24px ${SANS}`;c.fillText('排一份自己的清單｜樂迷自製・非官方網站',PAD,h-FH+96);
+  c.fillStyle='#fefcf0';c.font=`700 24px ${SANS}`;c.fillText(foot,PAD,h-FH+96);
+  return {P,FH,cv,c}}
+ // 畫一組團名標籤，回傳結束的 y
+ function chips(c,l,fs,y,fill,ink,line){for(const row of l.rows){for(const t of row){rr(c,PAD+t.x,y,t.w,fs*1.75,fs*.5);c.fillStyle=fill;c.fill();if(line){c.strokeStyle=line;c.lineWidth=3;c.stroke()}
+   c.fillStyle=ink;c.font=`900 ${t.f}px ${SANS}`;c.textBaseline='middle';c.fillText(t.n,PAD+t.x+fs*.62,y+fs*.9);c.textBaseline='alphabetic'}y+=fs*1.75+fs*.36}return y}
+ const mine=v=>A.filter(a=>picks[code(a[0])]===v).sort((x,y)=>lis(y)-lis(x)).map(a=>a[0]);
+ async function drawList(h){const must=mine(2),want=mine(1),{P,FH,cv,c}=await base(h,'我的浮現祭清單','2027/2/20–21・台中清水★必看想看（組）'+must.join('')+want.join(''),'排一份自己的清單｜樂迷自製・非官方網站');
+  c.fillStyle=P.ink;c.font=`900 76px ${SANS}`;c.fillText('我的浮現祭清單',PAD,432);c.fillStyle=P.date;c.font=`700 32px ${SANS}`;c.fillText('2027/2/20–21・台中清水',PAD,488);
+  const secs=[['★★ 必看',must,'#d9146f','#ffffff',null,P.mustH],['★ 想看',want,P.chip,P.chipT,P.chipL,P.wantH]].filter(s=>s[1].length);
+  const top=530,bottom=h-FH-40,HD=66,SG=26;let fs=88,ls;
+  for(;;fs-=1){ls=secs.map(s=>layout(c,s[1],fs));if(fs<=14||ls.reduce((n,l)=>n+l.h+HD,0)+SG*(secs.length-1)<=bottom-top)break}
+  let y=top;secs.forEach((s,i)=>{c.fillStyle=s[5];c.font=`900 36px ${SANS}`;c.fillText(`${s[0]}（${s[1].length} 組）`,PAD,y+38);y=chips(c,ls[i],fs,y+HD,s[2],s[3],s[4])+SG});
   return cv}
- async function make(){const j=++job;document.querySelectorAll('.chip[data-s]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s===H));M.textContent='製作中…';D.disabled=S.disabled=true;
+ const wrap=(c,t,w)=>{const o=[];let l='';for(const ch of t){if(l&&c.measureText(l+ch).width>w&&!'，。、！'.includes(ch)){o.push(l);l=''}l+=ch}if(l)o.push(l);return o};
+ async function drawType(h){const t=myType(),must=mine(2),big=h===1920,G=t.bars.map(b=>GN[b.g]).join('');
+  const {P,FH,cv,c}=await base(h,'我的浮現祭樂風人格',t.name+t.desc+G+t.tags.join('')+'一定要看0123456789%'+must.join(''),'測你的樂風人格｜樂迷自製・非官方網站');
+  c.fillStyle=P.date;c.font=`900 44px ${SANS}`;c.fillText('我的浮現祭樂風人格',PAD,big?430:404);
+  let y=big?470:424;let fs=big?104:92;c.fillStyle=P.mustH;for(;;fs--){c.font=`900 ${fs}px ${SANS}`;if(fs<=60||c.measureText(t.name).width<=W-PAD*2)break}y+=fs*1.18;c.fillText(t.name,PAD,y);
+  y+=big?34:20;c.fillStyle=P.ink;const ds=big?40:34;c.font=`700 ${ds}px ${SANS}`;for(const l of wrap(c,t.desc,W-PAD*2)){y+=ds*1.5;c.fillText(l,PAD,y)}
+  y+=big?70:38;const RH=big?92:64,cols=['#d9146f',P.wantH,P.lat,isDark()?'#ff9a66':'#c2521d'],LW=360,BW=W-PAD*2-LW-120;
+  t.bars.forEach((b,i)=>{const fz=big?36:31,bh=big?40:30;c.textBaseline='middle';c.fillStyle=P.ink;c.font=`900 ${fz}px ${SANS}`;c.fillText(GN[b.g],PAD,y+RH/2,LW-20);
+   const bw=Math.max(bh,BW*b.r/t.bars[0].r);rr(c,PAD+LW,y+(RH-bh)/2,bw,bh,bh/2);c.fillStyle=cols[i];c.fill();c.fillStyle=P.ink;c.fillText(Math.round(b.r*100)+'%',PAD+LW+bw+16,y+RH/2);c.textBaseline='alphabetic';y+=RH});
+  y+=big?40:22;const ts=big?38:31,tl=layout(c,t.tags,ts);y=chips(c,tl,ts,y,P.chip,P.chipT,P.chipL);
+  const lim=h-FH-30;if(must.length&&lim-y>190){y+=40;c.fillStyle=P.mustH;c.font=`900 38px ${SANS}`;c.fillText('★★ 一定要看',PAD,y+30);y+=62;let f=52,l;for(;;f--){l=layout(c,must,f);if(y+l.h<=lim)break;if(f<=30){l.rows=l.rows.slice(0,Math.floor((lim-y)/(f*2.11)));break}}chips(c,l,f,y,'#d9146f','#ffffff',null)}
+  return cv}
+ const draw=h=>kind==='type'?drawType(h):drawList(h);
+ async function make(){const j=++job;document.querySelectorAll('.chip[data-s]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s===H));document.querySelectorAll('.chip[data-k]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===kind));
+  if(kind==='type'&&!myType()){file=null;I.removeAttribute('src');I.alt='';I.hidden=true;S.hidden=true;D.disabled=true;M.textContent='至少勾 3 組想看的團，才看得出你的樂風人格。';return}I.hidden=false;M.textContent='製作中…';D.disabled=S.disabled=true;
   try{const cv=await draw(H),blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(j!==job)return;
-   file=new File([blob],`emerge-fest-2027-${H===1920?'story':'post'}.png`,{type:'image/png'});I.src=cv.toDataURL('image/png');I.alt='我的浮現祭清單分享圖';
+   file=new File([blob],`emerge-fest-2027-${kind}-${H===1920?'story':'post'}.png`,{type:'image/png'});I.src=cv.toDataURL('image/png');const t=kind==='type'&&myType();I.alt=t?`我的浮現祭樂風人格：${t.name}。${t.desc}${t.bars.map(b=>GN[b.g]+' '+Math.round(b.r*100)+'%').join('、')}`:'我的浮現祭清單分享圖';
    S.hidden=!(navigator.canShare&&navigator.canShare({files:[file]}));M.textContent='長按圖片也能儲存，配色跟著網站深淺色';D.disabled=S.disabled=false}
   catch(e){if(j===job)M.textContent='圖片做不出來，換個瀏覽器（Safari 或 Chrome）試試。'}}
- const close=()=>{bg.hidden=true;job++;document.body.classList.remove('noscroll');document.getElementById('shareImg').focus()};
- document.getElementById('shareImg').addEventListener('click',()=>{const msg=document.getElementById('planmsg');if(!Object.keys(picks).length){msg.textContent='先勾選幾組想看的藝人，再做分享圖。';return}
-  msg.textContent='';track('動作/做分享圖');I.removeAttribute('src');bg.hidden=false;document.body.classList.add('noscroll');box.focus();make()});
+ const close=()=>{bg.hidden=true;job++;unlock();if(opener)opener.focus()};
+ window.openImg=(k,from)=>{kind=k;opener=from;track(k==='type'?'動作/樂風人格':'動作/做分享圖');I.removeAttribute('src');bg.hidden=false;document.body.classList.add('noscroll');box.focus();make()};
+ for(const [id,k,min,txt] of [['shareImg','list',1,'先勾選幾組想看的藝人，再做分享圖。'],['typeImg','type',3,'至少勾 3 組想看的團，才看得出你的樂風人格。不知道選誰的話，試試頁首的「寶藏團盲聽」。']])
+  document.getElementById(id).addEventListener('click',e=>{const msg=document.getElementById('planmsg');if(Object.keys(picks).length<min){msg.textContent=txt;return}msg.textContent='';openImg(k,e.currentTarget)});
+ document.querySelectorAll('.chip[data-k]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.k;make()}));
  document.querySelectorAll('.chip[data-s]').forEach(b=>b.addEventListener('click',()=>{H=+b.dataset.s;make()}));
  S.addEventListener('click',async()=>{track('動作/分享圖片');try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')M.textContent='沒辦法直接分享，請長按圖片儲存。'}});
  D.addEventListener('click',()=>{track('動作/下載圖片');const u=URL.createObjectURL(file),l=document.createElement('a');l.href=u;l.download=file.name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)});
  document.getElementById('imX').addEventListener('click',close);bg.addEventListener('click',e=>{if(e.target===bg)close()});
- document.addEventListener('keydown',e=>{if(bg.hidden)return;if(e.key==='Escape')close();else trap(box,e)});
+ document.addEventListener('keydown',e=>{if(bg.hidden)return;if(e.key==='Escape'){e.preventDefault();close()}else trap(box,e)});
+}
+// 寶藏團盲聽：隨機抽一組，只給介紹和試聽，選完才揭曉聽眾數；聽過的記在這台裝置，不重複抽
+{const bg=document.getElementById('blbg'),C=document.getElementById('blC'),F=document.getElementById('blF'),S=document.getElementById('blS'),R=document.getElementById('blR'),Y=document.getElementById('blY'),SK='emf27-heard',$=i=>document.getElementById(i);
+ let pool='small',cur=null,hist=[],heard=new Set(ld(SK,[])),back=null;
+ const inPool=a=>SP[a[0]]&&(pool==='all'||isSmall(a)),left=()=>A.filter(a=>inPool(a)&&!picks[code(a[0])]&&!heard.has(code(a[0])));
+ const show=a=>{cur=a;document.querySelectorAll('.chip[data-b]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===pool));
+  const n=Object.keys(picks).length;Y.textContent=n>=3?'看我的樂風人格':`再選 ${3-n} 組看樂風人格`;Y.disabled=n<3;$('blP').hidden=!hist.length;$('blA').hidden=!a;
+  if(!a){F.hidden=true;F.removeAttribute('src');R.textContent='';C.innerHTML=`<h3>${pool==='small'?'小團':'全部的團'}都聽過一輪了 🎉</h3><p class="desc">太厲害了！可以去看看你的樂風人格，或再聽一輪沒選的團。</p><button class="copy" type="button" id="blAgain">沒選的再聽一輪</button>`;return}
+  const g=gOf(a),p=picks[code(a[0])]||0;R.textContent=`還有 ${left().length} 組`;
+  C.innerHTML=`<h3>${esc(a[0])}</h3><p class="sub2">${esc([NAT[a[1]],g[2]||GN[g[0]]].filter(Boolean).join(' · '))}</p>${a[4]?`<p class="desc">${esc(a[4])}</p>`:''}`;
+  document.querySelectorAll('#blA .pk').forEach(b=>b.dataset.p=+b.dataset.v===p?p:0);
+  const u='https://open.spotify.com/embed/artist/'+encodeURIComponent(SP[a[0]][0])+'?utm_source=generator';F.hidden=false;if(F.getAttribute('src')!==u)F.src=u;bg.scrollTop=0};
+ const draw=()=>{const xs=left();show(xs.length?xs[Math.floor(Math.random()*xs.length)]:null)};
+ const done=()=>{heard.add(code(cur[0]));sv(SK,[...heard]);hist.push(cur)};
+ const close=()=>{bg.hidden=true;F.removeAttribute('src');unlock();if(back)back.focus()};
+ $('blOpen').addEventListener('click',e=>{track('動作/寶藏團盲聽');back=e.currentTarget;if(!$('dock').hidden)$('dockX').click();hist=[];S.textContent='按播放聽聽看，選完再告訴你他們有多少聽眾。';bg.hidden=false;document.body.classList.add('noscroll');bg.focus();draw()});
+ $('blN').addEventListener('click',()=>{done();S.textContent='';draw()});
+ $('blP').addEventListener('click',()=>{const a=hist.pop();if(!a)return;heard.delete(code(a[0]));sv(SK,[...heard]);S.textContent='';show(a)});
+ document.querySelectorAll('#blA .pk').forEach(b=>b.addEventListener('click',()=>{const a=cur,v=+b.dataset.v;if(picks[code(a[0])]===v){delete picks[code(a[0])];refresh();S.textContent='已取消：'+a[0];show(a);return}picks[code(a[0])]=v;track((v===2?'必看/':'想看/')+a[0]);done();refresh();
+  S.textContent=`已加入${v===2?'必看':'想看'}：${a[0]}，每月聽眾 ${fmt(lis(a))}${lis(a)<10000?' 人，挖到寶了 🎁':''}`;draw()}));
+ document.querySelectorAll('.chip[data-b]').forEach(b=>b.addEventListener('click',()=>{pool=b.dataset.b;if(cur&&inPool(cur))show(cur);else draw()}));
+ C.addEventListener('click',e=>{if(e.target.id!=='blAgain')return;heard.clear();hist=[];sv(SK,[]);if(left().length)draw();else S.textContent='這一區的團你全都選了，沒有剩下的可以抽 👏'});
+ Y.addEventListener('click',()=>openImg('type',Y));$('blX').addEventListener('click',close);
+ document.addEventListener('keydown',e=>{if(bg.hidden||e.defaultPrevented||!$('imbg').hidden)return;if(e.key==='Escape')close();else trap(bg,e)});
 }
 // 離線：註冊 sw.js；斷線時顯示提示，連回來後自動重連團體
 {const bar=document.getElementById('offbar'),upd=()=>{bar.hidden=navigator.onLine!==false};upd();
