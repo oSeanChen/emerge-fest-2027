@@ -46,7 +46,7 @@ LAYOUT: 天際線海報首屏 → 篩選列 → 依聽眾分級卡片牆 → 備
 .play{border:0;background:#1db954;color:#0b2a17}.play:hover{filter:brightness(1.08)}.play[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .ig{border:2px solid var(--mag);color:var(--mag);background:transparent}.ig:hover{background:var(--mag);color:var(--onc)}
 .igm{position:relative}.igm summary{list-style:none}.igm summary::-webkit-details-marker{display:none}
-.igl{position:absolute;z-index:4;left:0;bottom:calc(100% + 6px);display:flex;flex-direction:column;min-width:190px;padding:6px;background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.igl{position:absolute;z-index:4;right:0;bottom:calc(100% + 6px);display:flex;flex-direction:column;min-width:190px;padding:6px;background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .igl a{display:block;padding:9px 10px;border-radius:8px;color:var(--ink);font:700 14px "Noto Sans TC",sans-serif;text-decoration:none;white-space:nowrap}.igl a:hover,.igl a:focus-visible{background:var(--mag);color:var(--onc);outline:0}
 .tier.top .ig{border-color:#b0105a;color:#b0105a}.tier.top .ig:hover{background:#b0105a;color:#fff}.tier.top .play[aria-pressed=true]{background:#0f3f2c;color:#fff}
 .play:focus-visible,.ig:focus-visible,.dock button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
@@ -441,9 +441,12 @@ let f='ALL',q='';
 const list=document.getElementById('list'),empty=document.getElementById('empty');
 let view='tier',gf='ALL';
 const igLink=a=>{const v=IG[a[0]];if(!v)return '';return [].concat(v).map(h=>`<a class="ig" href="https://www.instagram.com/${esc(h)}/" target="_blank" rel="noopener" aria-label="${esc(a[0])} 的 Instagram @${esc(h)}（另開視窗）">IG${[].concat(v).length>1?' @'+esc(h):''}</a>`).join('')};
+// 卡片上的 IG：單一帳號直接連過去；合作演出有多個帳號時，點開小選單再選
+const igCard=a=>{const v=[].concat(IG[a[0]]||[]);if(v.length<2)return igLink(a);
+ return `<details class="igm"><summary class="ig" aria-label="${esc(a[0])} 的 Instagram，共 ${v.length} 個帳號">IG ▾</summary><div class="igl">${v.map(h=>`<a href="https://www.instagram.com/${esc(h)}/" target="_blank" rel="noopener">@${esc(h)}</a>`).join('')}</div></details>`};
 const playBtns=a=>{const s=SP[a[0]];if(!s)return '';return (SPX[a[0]]||[[null,'artist',s[0]]]).map(([l,t,id])=>`<button class="play" type="button" data-sp="${esc(id)}" data-t="${t==='track'?'track':'artist'}" data-n="${esc(l?l+'｜'+a[0]:a[0])}" aria-label="試聽 ${esc(l||a[0])}">▶ ${l?esc(l):'試聽'}</button>`).join('')};
-const spLine=(a,withIG)=>{const s=SP[a[0]];if(!s)return withIG&&IG[a[0]]?`<div class="spr"><span class="acts">${igLink(a)}</span></div>`:'';
- return `<div class="spr"><a class="sp" href="https://open.spotify.com/artist/${esc(s[0])}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><b>${fmt(s[1])}</b><span class="spl">每月聽眾${s[2]?'・待確認':''}</span></a><span class="acts">${playBtns(a)}${withIG?igLink(a):''}</span></div>`};
+const spLine=(a,sheet)=>{const s=SP[a[0]],ig=sheet?igLink(a):igCard(a);if(!s)return ig?`<div class="spr"><span class="acts">${ig}</span></div>`:'';
+ return `<div class="spr"><a class="sp" href="https://open.spotify.com/artist/${esc(s[0])}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><b>${fmt(s[1])}</b><span class="spl">每月聽眾${s[2]?'・待確認':''}</span></a><span class="acts">${playBtns(a)}${ig}</span></div>`};
 const genreLine=a=>{const [g,u,d]=gOf(a);const t=d||(g?GN[g]:'');return t?`<p class="sub2">${esc(t)}${u?' <span class="unc" title="資料不足，暫時分類">？</span>':''}</p>`:''};
 const tags=(a,withG)=>{const [g,u]=gOf(a);return `<span class="meta">${[NAT[a[1]],withG&&g?GN[g]+(u?'？':''):'','第'+a[3]+'波'].filter(Boolean).join(' · ')}</span>${a[3]===LATEST?'<span class="t nw">NEW</span>':''}`};
 
@@ -781,11 +784,14 @@ document.addEventListener('click',e=>{const l=e.target.closest('#list a.sp, #she
  const close=()=>{if(bg.hidden)return;bg.hidden=true;cur=-1;if(document.getElementById('ovbg').hidden)document.body.classList.remove('noscroll');if(back&&back.isConnected)back.focus()};
  window.openSheet=open;
  window.reSheet=()=>{if(cur>=0){sh.innerHTML=html(A[cur]);document.dispatchEvent(new Event('sheetopen'))}};
- list.addEventListener('click',e=>{if(e.target.closest('.pk,.play,a,.gmr,input'))return;const c=e.target.closest('[data-i]');if(c)open(+c.dataset.i)});
+ list.addEventListener('click',e=>{if(e.target.closest('.pk,.play,a,.gmr,input,.igm'))return;const c=e.target.closest('[data-i]');if(c)open(+c.dataset.i)});
  bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('.shx'))close()});
  document.addEventListener('keydown',e=>{if(bg.hidden)return;if(e.key==='Escape'){e.preventDefault();close();return}
   if(e.key==='Tab'){const f=[...sh.querySelectorAll('button,a[href]')];if(!f.length)return;const fi=f[0],la=f[f.length-1];if(e.shiftKey&&(document.activeElement===fi||document.activeElement===sh)){e.preventDefault();la.focus()}else if(!e.shiftKey&&document.activeElement===la){e.preventDefault();fi.focus()}}});
 }
+// 卡片上的 IG 小選單：點別處或按 Esc 收起
+const shutIg=t=>document.querySelectorAll('.igm[open]').forEach(d=>{if(!t||!d.contains(t))d.open=false});
+document.addEventListener('click',e=>shutIg(e.target));document.addEventListener('keydown',e=>{if(e.key==='Escape')shutIg()});
 // 頁首三角旗擺動
 document.querySelectorAll('svg.tent path').forEach((p,i)=>{if(/^M\d+ 18L/.test(p.getAttribute('d')||'')){p.classList.add('flagp');p.style.animationDelay=(-(i*.37)%2.8)+'s'}});
 // 倒數計時（台灣時間 2027/2/20 開幕）
@@ -806,7 +812,7 @@ document.getElementById('copyList').addEventListener('click',()=>track('動作/�
 document.getElementById('grp').addEventListener('submit',e=>{const id=e.target.id;if(id==='gNew')track('動作/建立團體');else if(id==='gJoin')track('動作/加入團體')});
 document.getElementById('themeBtn').addEventListener('click',()=>track('動作/切換深淺色'));
 document.addEventListener('click',e=>{const a=e.target.closest('#list a.sp, #sheet a.sp');if(a){const c=a.closest('[data-i]');track('開Spotify/'+(c?A[+c.dataset.i][0]:(document.getElementById('shT')||{}).textContent||''))}
- const g=e.target.closest('a.ig');if(g)track('IG/'+(document.getElementById('shT')||{}).textContent);
+ const g=e.target.closest('a.ig,.igl a');if(g){const c=g.closest('#list [data-i]');track('IG/'+(c?A[+c.dataset.i][0]:(document.getElementById('shT')||{}).textContent||''))}
  const fl=e.target.closest('.flag[data-nat]');if(fl)track('篩選國籍/'+fl.dataset.nat);
  const ch=e.target.closest('.chip[data-g]');if(ch&&ch.dataset.g!=='ALL')track('篩選樂風/'+ch.dataset.g)});
 document.getElementById('share').addEventListener('click',async()=>{track('動作/複製清單連結');
